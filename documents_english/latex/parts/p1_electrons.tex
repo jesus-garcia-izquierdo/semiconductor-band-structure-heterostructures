@@ -1,0 +1,237 @@
+\parte{1}{System of N electrons}
+\autoalto
+\noindent\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{1}{Crystalline solid: scenario}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[cpre,fill=cpre!10,line width=.8pt,rounded corners=1mm] (-2.3,.1) rectangle (-.35,1.9);\node[align=center,text width=1.8cm] at (-1.32,1){\niv{reservoir}\\$T,\ \mu$};
+\draw[gris,line width=.8pt,rounded corners=1mm] (0,-.1) rectangle (5,2.1);
+\foreach \x in {.5,1.5,2.5,3.5,4.5}\foreach \y in {.4,1.6}\node[circle,fill=cofe,inner sep=1.7pt] at (\x,\y){};
+\foreach \x/\y in {1/1.1,2.1/.9,3/1.2,4/.8,2.9/.35,1.2/1.75,4.1/1.75}\node[circle,fill=cdem,inner sep=1pt] at (\x,\y){};
+\draw[<->,line width=.8pt] (-.35,1)--(0,1);
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+\textbf{Objects}: valence \ele{electrons} and \ion{ions}.\ \ \textbf{Field}: \cam{potential} of the ions and from outside.\ \ \textbf{Coupling}: the charge, $-e\phi$.\ \ \textbf{Observables}: energies, densities, current.
+\end{blq}\vfill
+\begin{blq}{2}{Hamiltonian: terms}
+\[\hat H=\underbrace{\hat T_e}_{\text{electrons}}+\underbrace{\hat T_I}_{\text{ions}}+\underbrace{\hat V_{eI}}_{\text{attraction}}+\underbrace{\hat V_{ee}}_{\text{repulsion}}+\underbrace{\hat V_{II}}_{\text{repulsion}}\]
+Unknown: $\Psi(\vr_1,\dots,\vr_N;\vR_1,\dots,\vR_M)$, a function of $3(N+M)$ variables. With 10 points per variable and only 10 electrons this is already $10^{30}$ numbers.
+\end{blq}\vfill
+\begin{blq}{3}{Approximations: order in which they are applied}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={align=center,font=\sffamily\scriptsize}]
+\node[caja=gris,text width=6.6cm](a) at (0,0){electrons and ions, all coupled};
+\node[caja=cofe,text width=6.6cm](b) at (0,-1.35){\ion{fixed ions}: $N$ interacting electrons};
+\node[caja=cest,text width=6.6cm](c) at (0,-2.7){\cam{mean potential}: $N$ independent electrons};
+\node[caja=cdem,text width=6.6cm](d) at (0,-4.05){\ele{one electron}: $\hat h\,\psi_\alpha=E_\alpha\psi_\alpha$};
+\draw[fl](a)--node[right]{adiabatic, $m\ll M$}(b);\draw[fl](b)--node[right]{mean field}(c);\draw[fl](c)--node[right]{separation of variables}(d);
+\end{tikzpicture}\end{adjustbox}
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{4}{Adiabatic approximation: scales}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c}
+&\ele{electrons}&\ion{ions}\\\hline
+mass&$m$&$M\sim10^4$ to $10^5\,m$\\
+typical energy&1 to 10 eV&10 to 50 meV\\
+typical time&$10^{-16}$ s&$10^{-13}$ s\\
+\end{tabular}\end{adjustbox}\par\raggedright\vspace{1mm}
+Electrons respond a thousand times faster. For them the ions are fixed at $\vR^0$ and their attraction is an external potential $U_I(\vr)$.
+\end{blq}\vfill
+\begin{blq}{5}{Mean field: substitution}
+\[\hat V_{ee}\ \longrightarrow\ \sum_i V_H(\vr_i),\qquad V_H(\vr)=\frac{e^2}{4\pi\varepsilon_0}\int\frac{n(\vr')}{|\vr-\vr'|}\,\dd^3r'\]
+Each \ele{electron} feels the \emph{mean} density of the others and not their instantaneous position. Correlations are neglected.
+\end{blq}\vfill
+\begin{blq}{6}{Self-consistency: cycle}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={align=center}]
+\node[caja=cest](a) at (0,0){\cam{potential} $U$};\node[caja=cdem](b) at (3.6,0){states $\psi_\alpha,E_\alpha$};
+\node[caja=cpre](c) at (3.6,-1.5){occupation $f_\alpha$};\node[caja=cdem](d) at (0,-1.5){density $n(\vr)$};
+\draw[fl](a)--node[above,font=\sffamily\tiny]{Schrödinger}(b);\draw[fl](b)--(c);\draw[fl](c)--(d);\draw[fl](d)--node[left,font=\sffamily\tiny]{Poisson}(a);
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+It is repeated until the output potential coincides with the input one.
+\end{blq}\vfill
+\begin{blq}{7}{Mean field: what is lost}
+\key{Exchange} and \key{correlation} are left out. They matter in magnetism, superconductivity or Mott insulators. In a semiconductor they correct the numbers, not the band picture.
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{8}{Ideal system: energy}
+\[\hat H=\sum_{i=1}^N\hat h(i)\ \Rightarrow\ E=\sum_\alpha n_\alpha E_\alpha,\qquad N=\sum_\alpha n_\alpha\]
+The $N$-body problem reduces to solving the one-electron equation \emph{once} and then distributing the $N$ electrons among its states.
+\end{blq}\vfill
+\begin{blq}{9}{Slater determinant: two electrons}
+\[\Psi=\frac1{\sqrt2}\begin{vmatrix}\psi_\alpha(1)&\psi_\beta(1)\\\psi_\alpha(2)&\psi_\beta(2)\end{vmatrix}\]
+Exchanging electrons means permuting rows: the sign changes. If $\alpha=\beta$ two columns are equal and $\Psi=0$. This is the \key{exclusion principle}.
+\end{blq}\vfill
+\begin{blq}{10}{Ground state: occupation}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=.52cm]
+\foreach \y in {0,...,6}\draw[gris,line width=.8pt] (0,\y)--(3,\y);
+\foreach \y in {0,...,3}{\node[circle,fill=cdem,inner sep=1.5pt] at (1.2,\y){};\node[circle,fill=cdem,inner sep=1.5pt] at (1.8,\y){};}
+\draw[gui,cpre](-.3,3.5)--(3.4,3.5);\node[anchor=west] at (3.4,3.5){\niv{$\EF$}};
+\draw[eje](-.5,-.4)--(-.5,6.6)node[left]{$E$};\node[anchor=west,align=left] at (4.2,5.3){empty, $n_\alpha=0$};\node[anchor=west,align=left] at (4.2,1.5){occupied, $n_\alpha=1$\\($\uparrow$ and $\downarrow$ per level)};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+The $N$ electrons fill the states of lowest energy. The last occupied energy is the \niv{Fermi energy}.
+\end{blq}\vfill
+\begin{blq}{11}{System of N electrons: what remains to be done}
+\textbf{1.} How are states occupied at $T>0$? Part 2.\ \ \textbf{2.} Which energies $E_\alpha$ does a crystal have? Part 3.\ \ \textbf{3.} What happens on adding \ion{dopants} and interfaces? Parts 4 and 5.\ \ \textbf{4.} Numbers of a real structure. Part 6.
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{escenario}{Physical scenario}
+\definicion
+The \key{physical scenario} is the description of the system before any equation is written: which objects form it, which fields act on them, through which property they couple to those fields and which quantities are to be measured. Stating it first prevents hypotheses from appearing later without justification.
+
+The system studied here is a macroscopic crystalline solid, with about $10^{22}$ cells per cubic centimetre, in equilibrium at temperature $T$ and connected to metallic contacts.
+
+\elementos{Objects, field, coupling and observables}
+The \key{objects} are of two kinds. The \ele{valence electrons} are identical fermions of spin $1/2$, charge $-e$ and mass $m$. The \ion{ions} are the nuclei together with the inner electrons, which are tightly bound and take no part in conduction.
+
+The \key{field} is the electrostatic potential. One part is created by the ions and has the periodicity of the lattice. Another part, which varies slowly in space, is created by impurities, interfaces or an applied voltage. The \key{coupling} is the charge: an electron at a point of potential $\phi(\vr)$ has potential energy $-e\,\phi(\vr)$.
+
+The \key{observables} are the allowed energies, the electron density $n(\vr)$ and, from both, the electrical response. The contacts act as a \key{reservoir}, which exchanges energy and electrons with the solid and fixes its temperature $T$ and its \niv{chemical potential} $\mu$.
+
+\propiedades{Thermodynamic limit}
+With so many particles, the relative fluctuations of an extensive quantity are of order $1/\sqrt N\sim10^{-11}$. The mean value of an observable coincides for all purposes with the result of a measurement, and it is therefore enough to compute mean values.
+
+\conexiones
+Once the objects and the coupling are defined, the total energy of the system can be written down. It is the \verc{hamiltoniano}.
+
+\preguntas
+\preg{Why are not all electrons counted?}{The inner ones form closed shells with energies of hundreds of eV. At the energies of interest, below a few eV, they cannot change state.}
+
+\concepto{hamiltoniano}{Hamiltonian of the solid}
+\definicion
+The \key{Hamiltonian of the solid} is the total energy operator of all electrons and ions. It is the most general starting point, because it contains all the physics of the scenario \ver{escenario} and no approximation other than non-relativistic velocities.
+
+\elementos{Kinetic energy and Coulomb interaction}
+Each particle contributes its kinetic energy, $-\hbar^2\nabla^2/2m$ for an electron. Each pair of charges $q_1,q_2$ contributes the Coulomb energy $q_1q_2/4\pi\varepsilon_0r_{12}$. Adding all contributions gives
+\begin{equation}
+\begin{aligned}\hat H=&-\sum_i\frac{\hbar^2\nabla_i^2}{2m}-\sum_I\frac{\hbar^2\nabla_I^2}{2M_I}+\sum_{i}\sum_I v_{I}(\vr_i-\vR_I)\\&+\frac12\sum_{i\neq j}\frac{e^2}{4\pi\varepsilon_0|\vr_i-\vr_j|}+\hat V_{II}\end{aligned}\label{eq:H}
+\end{equation}
+where $i$ runs over the electrons, $I$ over the ions and $v_I$ is the attraction exerted by ion $I$. The factor $1/2$ avoids counting each pair twice.
+
+\propiedades{No direct solution}
+The first three terms are \key{one-body observables}: each summand depends on the coordinates of a single electron. The fourth is a \key{two-body} observable, since each summand mixes two electrons. This term is what prevents the separation of variables.
+
+The wave function $\Psi(\vr_1,\dots,\vr_N)$ depends on all coordinates at once. Storing it with only 10 points per coordinate would take $10^{3N}$ numbers, which is $10^{30}$ for 10 electrons. No computer can solve the problem directly, and the Hamiltonian must be simplified on physical grounds.
+
+\conexiones
+Each of the two simplifications that follow deals with one term of \eqref{eq:H}. The \verc{adiabatica} removes the motion of the ions, and the \verc{campomedio} turns the two-body term into a one-body term.
+
+\preguntas
+\preg{Where is the spin?}{It does not appear in \eqref{eq:H}, because the Coulomb energy does not depend on it. It enters when the many-electron state is built \ver{slater} and when states are counted.}
+
+\concepto{adiabatica}{Adiabatic approximation}
+\definicion
+The \key{adiabatic approximation}, or Born-Oppenheimer approximation, consists in solving the motion of the electrons with the ions fixed at given positions.
+
+It rests on the difference in mass. An ion weighs between $10^4$ and $10^5$ times more than an electron. The forces acting on both are of the same order, so the accelerations of the ions are much smaller. While an ion moves an appreciable fraction of the interatomic distance, the electrons have had time to readjust many times.
+
+\elementos{Ionic potential}
+With the ions at their equilibrium positions $\vR^0_I$, their kinetic energy disappears and $\hat V_{II}$ becomes a constant. The attraction on each electron remains as a known external potential
+\begin{equation}
+U_I(\vr)=\sum_Iv_I(\vr-\vR_I^0).
+\end{equation}
+The Hamiltonian reduces to that of $N$ electrons that repel each other in the presence of $U_I$.
+
+\propiedades{Validity}
+Electronic energies are of order 1 to 10 eV, and those of the lattice vibrations, 10 to 50 meV. The approximation is good when the separation between the relevant electronic levels is much larger than the vibration energy.
+
+The vibrations are not forgotten altogether. They are reintroduced later as a perturbation, the electron-phonon interaction, which is responsible for part of the resistivity.
+
+\conexiones
+The second term of the \verc{hamiltoniano} has been removed. What remains is the repulsion between electrons, which is the main obstacle and is treated by means of the mean field.
+
+\preguntas
+\preg{Are the ions really at rest?}{No. They vibrate around $\vR_I^0$ even at zero temperature. The approximation only states that the electrons adapt to every position of the ions as if that position were permanent.}
+
+\concepto{campomedio}{Mean-field approximation}
+\definicion
+The \key{mean-field approximation}, in its simplest version called the \key{Hartree} approximation, replaces the instantaneous repulsion between pairs of electrons by the repulsion of each electron with the mean density of all the others.
+
+\elementos{Neglected fluctuations}
+The repulsion depends on the product of densities at two points, $\hat n(\vr)\hat n(\vr')$. We write each density as its mean value plus a fluctuation, $\hat n=\med n+\delta\hat n$, and multiply
+\[\hat n\,\hat n'=\med{n}\hat n'+\hat n\med{n'}-\med n\med{n'}+\delta\hat n\,\delta\hat n'.\]
+The hypothesis is to neglect the last term, which is the product of two fluctuations. The first two are equal by symmetry and cancel the factor $1/2$ of \eqref{eq:H}. What remains depends on the coordinates of a single electron.
+
+\begin{formula}{Hartree potential}
+\begin{equation}V_H(\vr)=\frac{e^2}{4\pi\varepsilon_0}\int\frac{n(\vr')}{|\vr-\vr'|}\,\dd^3r'\label{eq:VH}\end{equation}
+It is the energy of an electron in the potential created by the charge distribution $-e\,n(\vr')$.
+\end{formula}
+
+The total potential felt by an electron is $U=U_I+V_H$. The mean density $n(\vr)$ of \eqref{eq:VH} is written without brackets from here on.
+
+\propiedades{Self-consistency}
+The potential $V_H$ depends on the density, and the density is computed with the states produced by that potential. Neither is known beforehand. One starts from a trial density, computes the potential, obtains the states and with them a new density. The cycle is repeated until the density stops changing, and the solution is then said to be \key{self-consistent}.
+
+Instead of evaluating the integral \eqref{eq:VH}, it is convenient to use the equivalent differential equation. The electrostatic potential of a charge density $\rho$ satisfies the \key{Poisson equation}, $\nabla^2\phi=-\rho/\varepsilon_0$, with $V_H=-e\phi$.
+
+\conexiones
+It is the same procedure as in the Weiss model of ferromagnetism, where each spin feels the mean magnetisation of the others. Here the mean quantity is the density. The result is a set of electrons that no longer interact with each other, that is, a \verc{ideal}.
+
+\preguntas
+\preg{What has been lost?}{Two effects. Exchange, which arises from the antisymmetry of the state and keeps electrons of equal spin apart. Correlation, which is the tendency of electrons to avoid each other because of their instantaneous repulsion. Both can be added to $U$ as an additional potential that depends on $n$, as is done in density functional theory.}
+
+\concepto{ideal}{System of N non-interacting electrons}
+\definicion
+A \key{system of $N$ non-interacting electrons}, or ideal system, is one whose Hamiltonian is a sum of identical terms, each referring to a single electron.
+\begin{equation}
+\hat H=\sum_{i=1}^N\hat h(i),\qquad\hat h=-\frac{\hbar^2}{2m}\nabla^2+U(\vr)\label{eq:h}
+\end{equation}
+Non-interacting does not mean that the repulsion has been ignored. Its mean effect is included in $U$, and the system is a fictitious ideal system that reproduces the density of the real one.
+
+\elementos{One-electron equation}
+The solutions of the Schrödinger equation of one electron
+\begin{equation}
+\hat h\,\psi_\alpha(\vr)=E_\alpha\,\psi_\alpha(\vr)\label{eq:uno}
+\end{equation}
+are the \key{single-particle states}. The index $\alpha$ gathers all the quantum numbers needed to tell them apart, including the spin $\sigma=\uparrow,\downarrow$. The number of electrons in state $\alpha$ is its \key{occupation} $n_\alpha$.
+
+\propiedades{Additivity of the energy}
+Since $\hat H$ is a sum, the product $\psi_\alpha(\vr_1)\psi_\beta(\vr_2)\cdots$ is an eigenstate with energy $E_\alpha+E_\beta+\cdots$. Grouping the electrons that share a state
+\begin{equation}
+E=\sum_\alpha n_\alpha E_\alpha,\qquad N=\sum_\alpha n_\alpha.\label{eq:aditiva}
+\end{equation}
+A problem with $3N$ variables has become one with 3. The same holds for any one-body observable, whose total value is the sum of the values of each occupied state.
+
+\conexiones
+The result rests on the \verc{adiabatica} and on the \verc{campomedio}. It remains to find which values $n_\alpha$ can take, and the answer lies in the fact that electrons are indistinguishable.
+
+\preguntas
+\preg{Can the $E_\alpha$ be added to obtain the energy of the real system?}{Not exactly. Each $E_\alpha$ includes the repulsion with all the others, and adding them counts each pair twice. The Hartree energy is $\sum_\alpha n_\alpha E_\alpha-\frac12\int V_H\,n\,\dd^3r$. The correction does not affect the states or the densities.}
+
+\concepto{slater}{Slater determinant}
+\definicion
+A \key{Slater determinant} is the state of $N$ independent electrons that has the antisymmetry required of fermions.
+
+The product of single-particle states is not acceptable, because it tells which electron is in each state, and electrons are indistinguishable. The principle of indistinguishability requires the wave function to change sign when two fermions are exchanged.
+
+\elementos{Construction}
+For two electrons it is enough to subtract the two possible products
+\[\Psi(1,2)=\frac{\psi_\alpha(1)\psi_\beta(2)-\psi_\beta(1)\psi_\alpha(2)}{\sqrt2}.\]
+This expression is a determinant of dimension 2. For $N$ electrons
+\begin{equation}
+\Psi=\frac1{\sqrt{N!}}\begin{vmatrix}\psi_{\alpha_1}(1)&\cdots&\psi_{\alpha_N}(1)\\\vdots&&\vdots\\\psi_{\alpha_1}(N)&\cdots&\psi_{\alpha_N}(N)\end{vmatrix}.
+\end{equation}
+Each row corresponds to an electron and each column to a state. The factor $1/\sqrt{N!}$ normalises the sum of the $N!$ terms.
+
+\propiedades{Exclusion principle}
+If two columns are equal, the determinant vanishes. There is no state with two electrons in the same $\alpha$, hence
+\begin{equation}
+n_\alpha\in\{0,1\}.\label{eq:pauli}
+\end{equation}
+The \key{Pauli exclusion principle} is thus a consequence of antisymmetry. A determinant is completely described by the list of occupations $\ket{n_1,n_2,n_3,\dots}$, which is called a \key{Fock state}. With it there is no need to write the wave function again.
+
+The state of lowest energy is obtained by filling the $N$ lowest states. The highest occupied energy is the \niv{Fermi energy} $\EF$.
+
+\conexiones
+The occupations \eqref{eq:pauli} together with the additive energy \eqref{eq:aditiva} define the system completely at zero temperature. At finite temperature each list of occupations appears with a certain probability, which is given by the \verc{macro}.
+
+\preguntas
+\preg{Why do two electrons fit in each level?}{The spin is part of the index $\alpha$. The states $(\vk,\uparrow)$ and $(\vk,\downarrow)$ are different even if they have the same energy.}
+
+\begin{cadena}[Summary of the part]
+Full Hamiltonian \flecha fixed ions \flecha mean repulsion \flecha separable Hamiltonian \flecha one-electron states $\psi_\alpha$ with energy $E_\alpha$ \flecha occupations 0 or 1.
+\end{cadena}
+
+\anexo
+\ejer{1. Degeneracy.} Four independent electrons occupy a system with levels $E_1=1$, $E_2=2$ and $E_3=4$ eV, each with two spin states. In the ground state there are two electrons in $E_1$ and two in $E_2$, with energy $2\cdot1+2\cdot2=6$ eV and $\EF=2$ eV. The first excited state takes an electron from $E_2$ to $E_3$, with energy 8 eV. There are $2\times2=4$ ways of doing it, according to the spin of the electron that leaves and that of the state it reaches.
+
+\ejer{2. Why the simple product fails.} On exchanging the electrons, the product $\psi_\alpha(1)\psi_\beta(2)$ gives $\psi_\alpha(2)\psi_\beta(1)$, which is not the same state with the sign changed. It also assigns a non-zero probability to $\alpha=\beta$, which Pauli forbids. The antisymmetric combination corrects both defects.
+
+\ejer{3. Error of the mean field.} In a hydrogen atom there is a single electron and no repulsion. However, \eqref{eq:VH} gives a non-zero value, since $n(\vr)=|\psi|^2$. The electron repels itself. This \emph{self-interaction} error is relatively large with one electron and negligible when the charge comes from many extended electrons, which is the case of a solid.
+\end{multicols}

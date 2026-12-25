@@ -1,0 +1,254 @@
+\parte{2}{Statistics of the electron gas}
+\autoalto
+\noindent\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{1}{Grand-canonical ensemble: definition}
+The \niv{reservoir} fixes $T$ and $\mu$. The energy and the number of \ele{electrons} fluctuate. The least biased probability is
+\[p\propto\ee^{-\beta(E-\mu N)},\qquad\beta=1/\kT\]
+\end{blq}\vfill
+\begin{blq}{2}{Factorisation: independent states}
+\[E-\mu N=\sum_\alpha n_\alpha(E_\alpha-\mu)\Rightarrow\ p=\prod_\alpha p_\alpha(n_\alpha)\]
+Each state behaves as a system of its own with two possibilities, empty ($n_\alpha=0$, weight 1) or occupied ($n_\alpha=1$, weight $\ee^{-\beta(E_\alpha-\mu)}$).
+\end{blq}\vfill
+\begin{blq}{3}{Fermi-Dirac distribution: shape}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1.55cm]
+\draw[eje](-2.6,0)--(2.8,0)node[below left]{$E$};\draw[eje](-2.6,0)--(-2.6,1.25)node[left]{$f$};
+\draw[cur,gris!70](-2.6,1)--(0,1)--(0,0)--(2.5,0);
+\draw[cur,cdem]plot[domain=-2.6:2.5,samples=60](\x,{1/(1+exp(\x/.32))});
+\draw[gui,cpre](0,0)--(0,1.15);\node[below]at(0,0){\niv{$\mu$}};\draw[gui](-2.6,.5)--(0,.5);\node[left]at(-2.6,.5){$\frac12$};\node[left]at(-2.6,1){1};
+\draw[<->](-.64,1.08)--(.64,1.08);\node[above]at(.95,1.05){$\sim4\kT$};
+\end{tikzpicture}\end{adjustbox}\par
+\fm{f(E)=\dfrac1{\ee^{(E-\mu)/\kT}+1}}
+\end{blq}\vfill
+\begin{blq}{4}{Fermi level: meaning}
+Energy at which a state would have probability $1/2$ of being occupied. In equilibrium it is \niv{unique and flat} throughout the system. In solid-state physics $\mu$ is written $\EF$.
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{5}{Density of states: from sum to integral}
+\[g(E)=\frac1V\sum_\alpha\delta(E-E_\alpha)\]\[\frac{\med A}V=\int g(E)\,f(E)\,A(E)\,\dd E\]
+$A=1$ gives the density $n$. $A=E$ gives the energy. The system enters through $g$ and the temperature through $f$.
+\end{blq}\vfill
+\begin{blq}{6}{Allowed states: counting in $\vk$}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}\clip(-1.75,-1.5)rectangle(1.75,1.5);\fill[cdem!14](0,0)circle(1.17);\foreach\x in{-6,...,6}\foreach\y in{-5,...,5}\fill[gris](\x*.29,\y*.29)circle(.7pt);\end{scope}
+\draw[cdem,line width=1pt](0,0)circle(1.17);\draw[->,cdem,line width=.8pt](0,0)--(.83,.83);\node at(.2,.6){$k$};
+\draw[eje](-1.8,0)--(1.95,0)node[below]{$k_x$};\draw[eje](0,-1.5)--(0,1.65)node[left]{$k_y$};
+\node[anchor=west,align=left]at(2.2,.3){spacing $2\pi/L$\\[2pt]states $=2\times\dfrac{\text{volume}}{(2\pi/L)^d}$\\[2pt]the 2 is the spin};
+\end{tikzpicture}\end{adjustbox}
+\end{blq}\vfill
+\begin{blq}{7}{Density of states: dimension}
+\centering\renewcommand\arraystretch{1.5}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{c|c|c}
+$d$&$g(E)$, with $E$ from $E_0$&shape\\\hline
+3&$\dfrac1{2\pi^2}\Big(\dfrac{2m}{\hbar^2}\Big)^{3/2}\sqrt{E}$&\begin{tikzpicture}[x=.9cm,y=.42cm]\draw[gris](0,1)|-(1,0);\draw[cur,cdem]plot[domain=0:1,samples=30](\x,{sqrt(\x)});\end{tikzpicture}\\\hline
+2&$\dfrac{m}{\pi\hbar^2}$&\begin{tikzpicture}[x=.9cm,y=.42cm]\draw[gris](0,1)|-(1,0);\draw[cur,cdem](0,0)--(0,.7)--(1,.7);\end{tikzpicture}\\\hline
+1&$\dfrac1{\pi\hbar}\sqrt{\dfrac{2m}{E}}$&\begin{tikzpicture}[x=.9cm,y=.42cm]\draw[gris](0,1)|-(1,0);\draw[cur,cdem]plot[domain=.04:1,samples=30](\x,{.2/sqrt(\x)});\end{tikzpicture}\\
+\end{tabular}\end{adjustbox}
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{8}{Free electron gas: quantities}
+\centering\renewcommand\arraystretch{1.35}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c}
+&3D&2D\\\hline
+$k_F$&$(3\pi^2n)^{1/3}$&$(2\pi n_s)^{1/2}$\\
+$\EF-E_0$&$\hbar^2k_F^2/2m$&$n_s\,\pi\hbar^2/m$\\
+example&Cu: 7.0 eV&GaAs: 13 meV\\
+\end{tabular}\end{adjustbox}\par\raggedright\vspace{1mm}
+In a metal $T_F\sim10^5$ K. At room temperature only the \ele{electrons} within about $\kT$ of \niv{$\EF$} take part.
+\end{blq}\vfill
+\begin{blq}{9}{Regimes: degenerate and non-degenerate}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c}
+&degenerate&non-degenerate\\\hline
+condition&$\mu-E_0\gg\kT$&$E_0-\mu\gg\kT$\\
+$f(E)$&step&$\ee^{-(E-\mu)/\kT}$\\
+example&metal, 2DEG at 4 K&semiconductor\\
+\end{tabular}\end{adjustbox}
+\end{blq}\vfill
+\begin{blq}{10}{Non-degenerate limit: effective density}
+\[n=N_c\,\ee^{-(E_0-\mu)/\kT},\qquad N_c=\frac2{\Lambda^3},\quad\Lambda=\sqrt{\frac{2\pi\hbar^2}{m\kT}}\]
+The whole band is equivalent to $N_c$ states located at the edge $E_0$. $\Lambda$ is the \key{thermal wavelength}. The approximation holds if $\Lambda$ is smaller than the distance between electrons.
+\end{blq}\vfill
+\begin{blq}{11}{Procedure: computing a density}
+\textbf{1.} One-electron energies, $E_\alpha$.\ \ \textbf{2.} Counting, $g(E)$.\ \ \textbf{3.} Occupation, $f(E)$.\ \ \textbf{4.} Integral $\int gf\,\dd E$.\ \ \textbf{5.} The value of \niv{$\EF$} is adjusted so that the number of electrons is correct.
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{macro}{Grand-canonical ensemble}
+\definicion
+The \key{grand-canonical ensemble} is the set of possible states of a system that exchanges energy and particles with a reservoir, together with the probability of each one.
+
+The solid of the \verc{escenario} is connected to contacts. Only two data are known about it, the mean values of the energy and of the number of electrons. A probability $p_s$ must be assigned to each many-electron state $s$ without adding information that is not available.
+
+\elementos{Entropy and constraints}
+The missing information is measured by the entropy, $S=-k_B\sum_sp_s\ln p_s$. The least biased distribution is the one that maximises it while respecting the known data, $\sum p_s=1$, $\sum p_sE_s=\med E$ and $\sum p_sN_s=\med N$. With one Lagrange multiplier for each constraint, $\lambda$, $\beta$ and $-\beta\mu$, the condition of maximum is
+\[-\ln p_s-1-\lambda-\beta E_s+\beta\mu N_s=0.\]
+Solving for $p_s$ and normalising
+\begin{equation}
+p_s=\frac{\ee^{-\beta(E_s-\mu N_s)}}{\mathcal Z},\qquad\mathcal Z=\sum_s\ee^{-\beta(E_s-\mu N_s)}.\label{eq:macro}
+\end{equation}
+
+\propiedades{Temperature and chemical potential}
+The multipliers have a physical meaning. Comparison with thermodynamics gives $\beta=1/\kT$. The \niv{chemical potential} $\mu$ is the energy needed to add one electron to the system at constant entropy. Two systems in contact exchange electrons until their chemical potentials are equal, just as they exchange heat until their temperatures are equal.
+
+\conexiones
+Expression \eqref{eq:macro} holds for any system in equilibrium with a reservoir, interacting or not. Applied to an ideal system \ver{ideal} it becomes much simpler and leads to the Fermi-Dirac distribution.
+
+\preguntas
+\preg{Why is the number of electrons not fixed?}{It could be, but the constraint $\sum n_\alpha=N$ couples all the occupations and complicates the calculation. In the thermodynamic limit both descriptions give the same mean values.}
+
+\concepto{fd}{Fermi-Dirac distribution}
+\definicion
+The \key{Fermi-Dirac distribution} is the mean occupation of a state of energy $E$ in an ideal system of fermions in equilibrium.
+
+\elementos{Factorisation of the probability}
+In an ideal system the energy and the number of electrons are sums over states \eqref{eq:aditiva}, so that
+\[\ee^{-\beta(E_s-\mu N_s)}=\prod_\alpha\ee^{-\beta(E_\alpha-\mu)n_\alpha}.\]
+The exponential of a sum is a product, and the occupations of different states are statistically independent. Each state can be studied separately.
+
+By the exclusion principle \eqref{eq:pauli} a state has only two possibilities. Empty has weight 1. Occupied has weight $x=\ee^{-\beta(E-\mu)}$. The probability of finding it occupied is $x/(1+x)$.
+
+\begin{formula}{Fermi-Dirac distribution}
+\begin{equation}f(E)=\frac1{\ee^{(E-\mu)/\kT}+1}\label{eq:fd}\end{equation}
+\end{formula}
+
+\propiedades{Step and thermal width}
+Far below $\mu$ the states are full, far above they are empty and at $E=\mu$ the occupation is $1/2$. At zero temperature $f$ is a step. At finite temperature the transition takes an interval of about $4\kT$, which is 1.4 meV at 4.2 K and 103 meV at 300 K.
+
+\grafica{fermi}{Mean occupation at three temperatures. The region where $f$ is neither 0 nor 1 widens in proportion to $T$.}
+
+In solid-state physics $\mu$ is called the \niv{Fermi level} and is written $\EF$ at any temperature. This usage is followed from here on.
+
+\conexiones
+It generalises to $T>0$ the filling of the lowest states of the \verc{slater}. To go from the occupation of one state to the electron density, one must know how many states there are at each energy.
+
+\preguntas
+\preg{Must there be a state at $E=\EF$?}{No. In a semiconductor the Fermi level usually lies in a region without states. It is a parameter of the distribution, not an energy level.}
+
+\concepto{dos}{Density of states}
+\definicion
+The \key{density of states} $g(E)$ is the number of single-particle states per unit energy and volume. It is abbreviated DOS.
+
+A crystal has of order $10^{23}$ states, so close in energy that they form a continuum. Sums over states are unmanageable, but all that is needed from them is how many states share each energy.
+
+\elementos{Formal definition}
+A Dirac delta counts a state when the energy coincides with that of the state, so that
+\begin{equation}
+g(E)=\frac1V\sum_\alpha\delta(E-E_\alpha).\label{eq:dos}
+\end{equation}
+This is equivalent to differentiating the number of states with energy below $E$, which we call $\mathcal N(E)$
+\begin{equation}
+g(E)=\frac1V\frac{\dd\mathcal N}{\dd E}.\label{eq:dosN}
+\end{equation}
+This second form is the one used in practice, because counting states below an energy is usually simple.
+
+\propiedades{Mean values}
+Let $A$ be a one-body observable that takes the value $A(E)$ in a state of energy $E$. Its mean value is $\sum_\alpha f(E_\alpha)A(E_\alpha)$. On inserting \eqref{eq:dos} the sum becomes an integral.
+
+\begin{formula}{Mean value of a one-body observable}
+\begin{equation}\frac{\med A}V=\int g(E)\,f(E)\,A(E)\,\dd E\label{eq:medio}\end{equation}
+In particular, the electron density is $n=\int g(E)f(E)\,\dd E$.
+\end{formula}
+
+The two parts of the problem are separated in the integrand. The function $g$ depends only on the energies, that is, on the quantum mechanics of one electron. The function $f$ depends only on the temperature and the Fermi level. At low temperature the properties of a solid depend almost exclusively on the value of $g$ at $\EF$.
+
+\conexiones
+It combines the one-electron equation of the \verc{ideal} with the statistics of the \verc{fd}. The first case that can be computed completely is that of the free electron.
+
+\preguntas
+\preg{Does it include spin?}{Here it does, because $\alpha$ contains it. Some texts define $g$ per spin, and then an additional factor 2 appears in the integrals.}
+
+\concepto{libre}{Free electron gas}
+\definicion
+The \key{free electron gas} is the ideal system with $U(\vr)=0$ inside a box of side $L$. It is the simplest model of a metal and the reference with which the others are compared.
+
+\elementos{Plane waves and allowed states}
+With $U=0$ equation \eqref{eq:uno} is solved by plane waves $\psi_\vk=\ee^{\ii\vk\cdot\vr}/\sqrt V$, with energy
+\begin{equation}
+E(\vk)=\frac{\hbar^2k^2}{2m}.\label{eq:libre}
+\end{equation}
+The vector $\vk$ cannot be arbitrary. If periodic boundary conditions are imposed, $\psi(x+L)=\psi(x)$, then $\ee^{\ii k_xL}=1$ is required, and therefore $k_x=2\pi n_x/L$ with $n_x$ an integer. In the space of vectors $\vk$ the states form a mesh in which each point takes a volume $(2\pi/L)^3$.
+
+\propiedades{Density of states and Fermi energy}
+The states with energy below $E$ are the mesh points inside the sphere of radius $k=\sqrt{2mE}/\hbar$. Counting two spin states per point
+\[\mathcal N(E)=2\,\frac{\frac43\pi k^3}{(2\pi/L)^3}=\frac V{3\pi^2}\Big(\frac{2mE}{\hbar^2}\Big)^{3/2}.\]
+Differentiating according to \eqref{eq:dosN}
+\begin{equation}
+g_{3D}(E)=\frac1{2\pi^2}\Big(\frac{2m}{\hbar^2}\Big)^{3/2}\sqrt E.\label{eq:g3}
+\end{equation}
+At zero temperature the states are filled up to a radius $k_F$. Setting $\mathcal N(\EF)=N$ gives $k_F=(3\pi^2n)^{1/3}$.
+
+\ejemplo{Copper}
+With $n=8.5\times10^{22}$ cm$^{-3}$ one finds $k_F=13.6$ nm$^{-1}$ and $\EF=7.0$ eV. Expressed as a temperature, $T_F=\EF/k_B\approx8\times10^4$ K. At 300 K the gas is almost in its ground state.
+
+\conexiones
+The energy \eqref{eq:libre} will change when the potential of the ions is included \ver{casilibre}, but the counting of vectors $\vk$ will remain the same. Before that, it is useful to see what happens if the motion is restricted to fewer dimensions.
+
+\preguntas
+\preg{Is the periodic condition not artificial?}{It is, but in a macroscopic solid the result does not depend on what is imposed at the surface. The periodic condition is chosen because it gives travelling waves, suitable for describing currents.}
+
+\concepto{dimension}{Dimensionality}
+\definicion
+The \key{dimensionality} of an electron gas is the number $d$ of directions in which the electrons move freely. In the others they are confined and their energy is fixed.
+
+\elementos{Counting in d dimensions}
+The reasoning for the \verc{libre} is repeated with a circle instead of a sphere if $d=2$, or a segment if $d=1$. The number of states grows as $k^d$, and since $k\propto\sqrt E$, one has $\mathcal N\propto E^{d/2}$. Differentiating
+\begin{equation}
+g(E)\propto(E-E_0)^{d/2-1},\label{eq:escala}
+\end{equation}
+where $E_0$ is the confinement energy, above which there are states.
+
+\ejemplo{Two dimensions}
+The states below $E$ fill a circle of area $\pi k^2$. Per unit area there are $2\pi k^2/(2\pi)^2=k^2/2\pi=m(E-E_0)/\pi\hbar^2$ states, and the derivative is constant
+\begin{equation}
+g_{2D}=\frac m{\pi\hbar^2}.\label{eq:g2}
+\end{equation}
+
+\propiedades{Behaviour at the edge}
+In 3D the density of states vanishes at the edge, in 2D it starts with a finite jump and in 1D it diverges. The lower the dimension, the more states accumulate near $E_0$.
+
+\grafica{dos}{Density of states of a parabolic band in one, two and three dimensions. The shaded area marks the states occupied at zero temperature.}
+
+In 2D, since $g$ is constant, the relation between density and Fermi energy is linear. If $n_s$ is the number of electrons per unit area
+\begin{equation}
+n_s=g_{2D}\,(\EF-E_0),\qquad k_F=\sqrt{2\pi n_s}.\label{eq:ns0}
+\end{equation}
+
+\conexiones
+Formula \eqref{eq:ns0} will allow the density of the two-dimensional gas to be read from the band diagram \ver{r_sub}. The case opposite to the degenerate one appears when the Fermi level lies below $E_0$.
+
+\preguntas
+\preg{How can a 2D gas exist in a three-dimensional world?}{It is enough that confinement in the third direction separates the levels so much that only the first is occupied. The electron keeps some extension in that direction, but it cannot change state in it \ver{subbanda}.}
+
+\concepto{nodeg}{Non-degenerate limit}
+\definicion
+The \key{non-degenerate limit} is the regime in which the occupation of every state is much smaller than 1. It occurs when $\EF$ is several $\kT$ below the first available state, $E_0-\EF\gg\kT$.
+
+\elementos{Boltzmann approximation}
+Under these conditions the exponential of \eqref{eq:fd} is very large and the $+1$ of the denominator can be neglected
+\begin{equation}
+f(E)\approx\ee^{-(E-\EF)/\kT}.
+\end{equation}
+The exclusion principle is no longer noticeable, because it is very unlikely that two electrons coincide in the same state.
+
+\propiedades{Effective density of states}
+This approximation and the density of states \eqref{eq:g3}, measured from $E_0$, are inserted in the integral of the density. With the change $x=(E-E_0)/\kT$ the integral $\int_0^\infty\sqrt x\,\ee^{-x}\dd x=\sqrt\pi/2$ appears, and the result is
+
+\begin{formula}{Density in the non-degenerate limit}
+\begin{equation}n=N_c\,\ee^{-(E_0-\EF)/\kT},\quad N_c=2\Big(\frac{m\kT}{2\pi\hbar^2}\Big)^{3/2}\label{eq:nc}\end{equation}
+\end{formula}
+
+Everything happens as if, instead of a continuum, there were $N_c$ states per unit volume located at $E_0$. This is why $N_c$ is called the \key{effective density of states}. It can be written as $N_c=2/\Lambda^3$, where $\Lambda=(2\pi\hbar^2/m\kT)^{1/2}$ is the thermal wavelength.
+
+\conexiones
+The condition $n\ll N_c$ is equivalent to $\Lambda$ being smaller than the mean distance between electrons, which is the criterion of validity of classical statistics. This limit describes the electrons of a semiconductor \ver{intrinseco}. It is now known how states are filled, and it remains to find the energies of an electron inside a crystal.
+
+\preguntas
+\preg{When does it cease to hold?}{When $\EF$ comes closer than about $3\kT$ to $E_0$. In that case the full integral is evaluated numerically, as is done in the calculations of part 6.}
+
+\begin{cadena}[Summary of the part]
+Reservoir with $T$ and $\mu$ \flecha probability $\ee^{-\beta(E-\mu N)}$ \flecha independent states \flecha occupation $f(E)$ \flecha counting $g(E)$ \flecha density $n=\int gf\,\dd E$.
+\end{cadena}
+
+\anexo
+\ejer{1. Active electrons.} Find the fraction of electrons of a metal that can absorb thermal energy at 300 K with $\EF=7$ eV. Only those within about $\kT=0.026$ eV of $\EF$ take part. The density of states is $g(\EF)=3n/2\EF$, and the fraction is $g(\EF)\kT/n=3\kT/2\EF\approx0.006$. Less than 1\porc{} of the electrons contribute to the heat capacity.
+
+\ejer{2. Two-dimensional gas in GaAs.} In GaAs electrons behave as if their mass were $0.067\,m$, which is justified in \ver{masa}. Formula \eqref{eq:g2} gives $g_{2D}=2.80\times10^{10}$ cm$^{-2}$ meV$^{-1}$. With $n_s=3.6\times10^{11}$ cm$^{-2}$, the Fermi energy is $n_s/g_{2D}=13$ meV, which corresponds to 150 K. At 4.2 K the gas is strongly degenerate.
+
+\ejer{3. Occupation far from the Fermi level.} At 300 K, a state 0.3 eV above $\EF$ has $f=1/(\ee^{0.3/0.02585}+1)=9.1\times10^{-6}$. The Boltzmann approximation gives the same value with a relative error of $10^{-5}$.
+\end{multicols}

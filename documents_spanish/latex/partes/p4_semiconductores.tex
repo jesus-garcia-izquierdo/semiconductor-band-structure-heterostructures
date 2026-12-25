@@ -1,0 +1,247 @@
+\parte{4}{Semiconductores}
+\autoalto
+\noindent\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{1}{Portadores: electrón y hueco}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[cur,cdem]plot[domain=-1.35:1.35](\x,{1.55+.65*\x*\x});\draw[cur,cing]plot[domain=-1.6:1.6](\x,{.6-.35*\x*\x});
+\foreach\x in{-1.2,-.8,-.4,.8,1.2}\node[circle,fill=cdem,inner sep=1.2pt]at(\x,{.6-.35*\x*\x}){};
+\node[circle,draw=cing,fill=white,line width=.8pt,inner sep=1.4pt]at(.4,.544){};\node[circle,fill=cdem,inner sep=1.4pt]at(.4,1.654){};\draw[fl](.4,.7)--(.4,1.55);
+\node[anchor=west,align=left]at(1.9,2){\ele{electrón}: carga $-e$, masa $m_e^*$};\node[anchor=west,align=left]at(1.9,.45){\hue{hueco}: carga $+e$, masa $m_h^*$};\node[anchor=west]at(1.9,1.2){gap $E_g=\EC-\EV$};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+El \hue{hueco} es el conjunto de una banda llena a la que le falta un electrón.
+\end{blq}\vfill
+\begin{blq}{2}{Densidades: distancia al nivel de Fermi}
+\[n=N_c\,\ee^{-(\EC-\EF)/\kT}\qquad p=N_v\,\ee^{-(\EF-\EV)/\kT}\]
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[cur,cdem](0,1.3)--(4.2,1.3)node[right]{$\EC$};\draw[cur,cing](0,0)--(4.2,0)node[right]{$\EV$};\draw[cpre,line width=.9pt,dashed](0,.9)--(4.2,.9)node[right]{$\EF$};
+\draw[<->](1,.9)--(1,1.3);\node[right]at(1,1.1){decide $n$};\draw[<->](2.8,0)--(2.8,.9);\node[right]at(2.8,.45){decide $p$};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Si \niv{$\EF$} sube, hay más \ele{electrones} y menos \hue{huecos}.
+\end{blq}\vfill
+\begin{blq}{3}{Ley de acción de masas}
+\fm{np=n_i^2=N_cN_v\,\ee^{-E_g/\kT}}\ \ No depende de \niv{$\EF$} ni del dopaje.\\[2pt]
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c}
+a 300 K&$E_g$ (eV)&$n_i$ (cm$^{-3}$)\\\hline
+Si&1,12&$8\times10^9$\\
+GaAs&1,42&$2\times10^6$\\
+Al$_{0,3}$Ga$_{0,7}$As&1,80&$2\times10^3$\\
+\end{tabular}\end{adjustbox}
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{4}{Dopaje: donadores y aceptores}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach\x/\t in{0/tipo $n$,4/tipo $p$}{\draw[cur,cdem](\x,1.5)--(\x+2.6,1.5);\draw[cur,cing](\x,0)--(\x+2.6,0);\node at(\x+1.3,-.35){\textbf{\t}};}
+\foreach\x in{.3,.8,1.3,1.8,2.3}{\draw[cofe,line width=1pt](\x-.13,1.25)--(\x+.13,1.25);\node[cofe]at(\x,1.02){\tiny$+$};\draw[cofe,line width=1pt](\x+3.87,.25)--(\x+4.13,.25);\node[cofe]at(\x+4,.48){\tiny$-$};}
+\node[right]at(2.6,1.5){$\EC$};\node[right]at(2.6,1.2){$E_D$};\node[right]at(6.6,0){$\EV$};\node[right]at(6.6,.3){$E_A$};
+\draw[fl](1.05,1.3)--(1.05,1.95);\node[circle,fill=cdem,inner sep=1.3pt]at(1.05,2.02){};\node[right]at(1.1,2){electrón cedido};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+\ion{Donador}: átomo con un electrón de más (P en Si, Si en GaAs). \ion{Aceptor}: con uno de menos (B en Si).
+\end{blq}\vfill
+\begin{blq}{5}{Impureza hidrogenoide: escalas}
+\[E_d=13.6\text{ eV}\,\frac{m^*/m}{\varepsilon_r^2}\qquad a^*=0.053\text{ nm}\,\frac{\varepsilon_r}{m^*/m}\]
+En GaAs, $E_d=5.5$ meV y $a^*=10$ nm. El electrón está muy poco ligado y basta la agitación térmica para liberarlo.
+\end{blq}\vfill
+\begin{blq}{6}{Semiconductor dopado: tres regímenes}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[eje](0,0)--(6.6,0)node[below left]{$1/T$};\draw[eje](0,0)--(0,2.3)node[right]{$\ln n$};
+\draw[cur,cdem](.3,2.2)--(1.2,1.4)--(3.7,1.4)--(6,.35);\draw[gui](1.2,0)--(1.2,1.4);\draw[gui](3.7,0)--(3.7,1.4);
+\node at(.95,2.1)[right]{intrínseco, pendiente $E_g/2$};\node at(2.45,1.62){saturación, $n=N_D$};\node[align=left]at(5.6,1.35){congelación\\$E_d/2$};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+La \key{saturación} es el régimen útil: la densidad la fija el dopaje y no la temperatura.
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{7}{Función envolvente: separación de escalas}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=.62cm]
+\draw[line width=.7pt,gris]plot[domain=0:7.4,samples=300](\x,{exp(-(\x-3.7)^2/3)*cos(1100*\x)});
+\draw[cur,cdem]plot[domain=0:7.4,samples=80](\x,{exp(-(\x-3.7)^2/3)});
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Gris: función de Bloch, varía en 0,5 nm. \ele{Azul}: envolvente, varía en decenas de nm. La red queda contenida en $m^*$ y en $\EC$:
+\[\Big[-\frac{\hbar^2}{2m^*}\nabla^2+\EC(\vr)\Big]F(\vr)=E\,F(\vr)\]
+\end{blq}\vfill
+\begin{blq}{8}{Curvatura de bandas: relación con la carga}
+\[\EC(z)=\EC^0-e\phi(z)\quad\Rightarrow\quad\frac{\dd^2\EC}{\dd z^2}=\frac{e\rho}{\varepsilon}\]
+\centering\renewcommand\arraystretch{1.5}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|l|c}
+carga $\rho(z)$&forma de $\EC(z)$&\\\hline
+nula&recta&\begin{tikzpicture}[x=1cm,y=.4cm]\draw[cur,cest](0,0)--(1.2,.7);\end{tikzpicture}\\\hline
+\ion{positiva} uniforme&parábola hacia arriba&\begin{tikzpicture}[x=1cm,y=.4cm]\draw[cur,cest]plot[domain=0:1.2](\x,{2*(\x-.6)^2});\end{tikzpicture}\\\hline
+\ele{negativa} uniforme&parábola hacia abajo&\begin{tikzpicture}[x=1cm,y=.4cm]\draw[cur,cest]plot[domain=0:1.2](\x,{.72-2*(\x-.6)^2});\end{tikzpicture}\\\hline
+lámina \ele{negativa}&cambio de pendiente&\begin{tikzpicture}[x=1cm,y=.4cm]\draw[cur,cest](0,0)--(.6,.75)--(1.2,.9);\end{tikzpicture}\\
+\end{tabular}\end{adjustbox}
+\end{blq}\vfill
+\begin{blq}{9}{Diagrama de bandas: cómo se lee}
+\textbf{1.º} \niv{$\EF$} plano significa equilibrio.\ \ \textbf{2.º} La distancia de $\EC$ a \niv{$\EF$} da la densidad de \ele{electrones}.\ \ \textbf{3.º} La pendiente de $\EC$ da el \cam{campo}, $\dd\EC/\dd z=eF_z$.\ \ \textbf{4.º} La curvatura da la \ion{carga}.
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{hueco}{Hueco}
+\definicion
+Un \hue{hueco} es la descripción, como si fuera una partícula, de una banda de valencia llena a la que le falta un electrón.
+
+Seguir el movimiento de $10^{23}$ electrones para saber qué hace una banda casi llena no es práctico. Resulta mucho más sencillo describir los pocos estados vacíos.
+
+\elementos{Carga y masa}
+Una banda llena no transporta corriente \ver{clasif}. Si le falta el electrón de velocidad $v$, la corriente total es la de la banda llena menos la de ese electrón, $0-(-e)v=+ev$. El conjunto transporta corriente como una partícula de carga $+e$ y velocidad $v$.
+
+En el máximo de la banda, la masa \eqref{eq:masa} del electrón es negativa. Un campo $\mathbf F$ le produce una aceleración $-e\mathbf F/m^*=e\mathbf F/|m^*|$. Esa es la aceleración de una partícula de carga $+e$ y masa positiva $m_h^*=|m^*|$.
+
+\propiedades{Energía y ocupación}
+Hace falta energía para llevar un electrón desde un estado profundo de la banda hasta arriba, así que la energía de un hueco crece hacia abajo en el diagrama. La probabilidad de que un estado esté vacío es
+\begin{equation}
+1-f(E)=\frac1{\ee^{(\EF-E)/\kT}+1},
+\end{equation}
+que es de nuevo una distribución de Fermi-Dirac con las energías invertidas. Los huecos forman, por tanto, otro gas ideal de fermiones.
+
+\conexiones
+Un semiconductor contiene así dos gases, los \ele{electrones} de la banda de conducción y los \hue{huecos} de la de valencia. Ambos se llaman \key{portadores}. Sus densidades se calculan con la estadística de la parte 2.
+
+\preguntas
+\preg{¿Es un positrón?}{No. El hueco solo existe dentro del cristal y resume el comportamiento de los electrones que quedan en la banda.}
+
+\concepto{intrinseco}{Semiconductor intrínseco}
+\definicion
+Un \key{semiconductor intrínseco} es un semiconductor puro, en el que todos los portadores proceden de la excitación térmica de electrones a través del gap.
+
+\elementos{Densidades de electrones y huecos}
+En las proximidades de $\EC$ y de $\EV$ las bandas son parabólicas \ver{masa}, y las densidades de estados tienen la forma \eqref{eq:g3} con las masas $m_e^*$ y $m_h^*$. Si $\EF$ está dentro del gap y a más de unos $3\kT$ de ambos bordes se aplica el \verc{nodeg}. La fórmula \eqref{eq:nc} da
+\begin{equation}
+n=N_c\,\ee^{-(\EC-\EF)/\kT},\quad p=N_v\,\ee^{-(\EF-\EV)/\kT}.\label{eq:np}
+\end{equation}
+
+\grafica{gf}{Origen de las dos densidades. A la izquierda, los estados de cada banda y la ocupación. A la derecha, su producto. Se ha usado un gap de 0,4 eV y 600 K para que los portadores sean visibles.}
+
+\propiedades{Ley de acción de masas}
+Al multiplicar las dos expresiones, $\EF$ desaparece
+\begin{equation}
+np=N_cN_v\,\ee^{-E_g/\kT}\equiv n_i^2.\label{eq:masas}
+\end{equation}
+Esta es la \key{ley de acción de masas}. Se cumple también en un semiconductor dopado, porque en la deducción no se ha usado que sea puro.
+
+En el material puro cada electrón deja un hueco, $n=p=n_i$. Igualando las expresiones \eqref{eq:np} se despeja el nivel de Fermi
+\begin{equation}
+\EF=\frac{\EC+\EV}2+\frac34\kT\ln\frac{m_h^*}{m_e^*},
+\end{equation}
+muy próximo al centro del gap. A 300 K, $n_i$ vale $8\times10^9$ cm$^{-3}$ en Si, $2\times10^6$ en GaAs y $2\times10^3$ en Al$_{0,3}$Ga$_{0,7}$As. Los tres gaps son 1,12, 1,42 y 1,80 eV. El factor de un millón se debe a la exponencial.
+
+\conexiones
+Son densidades minúsculas comparadas con las $10^{22}$ de un metal. Para obtener un material útil hay que introducir portadores de otra manera, mediante el \verc{dopaje}.
+
+\preguntas
+\preg{¿Por qué aparece $E_g/2$ en $n_i$?}{Al tomar la raíz de \eqref{eq:masas} el exponente queda dividido por 2. La energía $E_g$ crea dos partículas, y a cada una le corresponde la mitad.}
+
+\concepto{dopaje}{Dopaje}
+\definicion
+El \key{dopaje} es la sustitución controlada de algunos átomos del cristal por otros con un electrón de valencia más o menos.
+
+\elementos{Donadores y aceptores}
+Un \ion{donador} tiene un electrón más de los necesarios para los enlaces, como el fósforo en silicio o el silicio en el lugar del galio en GaAs. Un \ion{aceptor} tiene uno menos y captura un electrón de la banda de valencia, en la que deja un hueco. El material con donadores se llama de tipo $n$ y el material con aceptores de tipo $p$. Sus densidades se escriben $N_D$ y $N_A$.
+
+\propiedades{Impureza hidrogenoide}
+El electrón sobrante del donador es atraído por un ion de carga $+e$. El problema es el del átomo de hidrógeno, con dos diferencias. El electrón se mueve en la banda de conducción, con masa $m^*$. El cristal se polariza y reduce la atracción en un factor igual a la constante dieléctrica $\varepsilon_r$. La energía de ligadura del hidrógeno es proporcional a $m\,e^4$ y su radio a $1/m\,e^2$. Con los cambios $m\to m^*$ y $e^2\to e^2/\varepsilon_r$
+\begin{equation}
+E_d=13.6\text{ eV}\,\frac{m^*/m}{\varepsilon_r^2},\quad a^*=0.053\text{ nm}\,\frac{\varepsilon_r}{m^*/m}.\label{eq:hid}
+\end{equation}
+
+\ejemplo{GaAs}
+Con $m^*=0.067\,m$ y $\varepsilon_r=12.9$ resultan $E_d=5.5$ meV y $a^*=10$ nm. El radio abarca decenas de celdas, lo que justifica a posteriori haber usado la masa efectiva y la constante dieléctrica del material. El nivel del donador está en $E_D=\EC-E_d$, muy cerca de la banda de conducción.
+
+\conexiones
+A temperatura ambiente $\kT=26$ meV supera a $E_d$ y casi todos los donadores ceden su electrón. Se convierten en iones de carga $+e$ fijos en la red. Cuántos lo hacen a cada temperatura se obtiene de la \verc{neutralidad}.
+
+\preguntas
+\preg{¿Un cristal dopado tiene carga neta?}{No. Cada electrón cedido deja un ion positivo. El conjunto es neutro, aunque las dos cargas pueden acabar en lugares distintos, y en eso se basa el dopaje modulado \ver{dopmod}.}
+
+\concepto{neutralidad}{Neutralidad de carga}
+\definicion
+La \key{neutralidad de carga} es la condición de que en un semiconductor homogéneo la carga total sea nula en cada punto. Es la ecuación que determina el nivel de Fermi.
+\begin{equation}
+n+N_A^-=p+N_D^+\label{eq:neutro}
+\end{equation}
+Los superíndices indican la parte de las impurezas que está ionizada.
+
+\elementos{Ocupación de un donador}
+Un donador puede estar en tres estados. Ionizado, con peso 1. Ocupado por un electrón de espín $\uparrow$ o por uno de espín $\downarrow$, con peso $\ee^{-(E_D-\EF)/\kT}$ cada uno, según la \verc{macro}. La ocupación doble está excluida por la repulsión entre los dos electrones. La fracción ionizada es la probabilidad del primer caso
+\begin{equation}
+N_D^+=\frac{N_D}{1+2\,\ee^{(\EF-E_D)/\kT}}.\label{eq:ND}
+\end{equation}
+No coincide con $1-f(E_D)$ debido al factor 2, que procede del espín.
+
+\propiedades{Tres regímenes de temperatura}
+Al sustituir \eqref{eq:np} y \eqref{eq:ND} en \eqref{eq:neutro} queda una ecuación con una sola incógnita, $\EF$, que se resuelve numéricamente.
+
+\grafica{reg}{Silicio con $N_D=10^{16}$ cm$^{-3}$ de fósforo, con $E_d=45$ meV. Arriba, densidad de electrones y densidad intrínseca. Abajo, nivel de Fermi medido desde $\EC$.}
+
+A temperatura muy baja los electrones vuelven a los donadores. Es la \key{congelación}, con $n\propto\ee^{-E_d/2\kT}$ y $\EF$ entre $E_D$ y $\EC$. A temperaturas intermedias todos los donadores están ionizados y $n=N_D$. Es la \key{saturación}, y a 300 K se obtiene $n=9.96\times10^{15}$ cm$^{-3}$. A temperatura muy alta los portadores térmicos superan a los del dopaje, el material se comporta como intrínseco y $\EF$ se acerca al centro del gap. En este ejemplo $n_i=N_D$ a unos 670 K.
+
+\conexiones
+La condición \eqref{eq:neutro} solo es válida en un material homogéneo. En las proximidades de una intercara la carga no se compensa punto a punto y aparece un campo eléctrico. Para tratar ese caso hay que saber cómo se mueve un electrón en un potencial que se suma al de la red.
+
+\preguntas
+\preg{¿Por qué $\EF$ se acerca a la banda al enfriar?}{A menor temperatura la exponencial de \eqref{eq:np} es más abrupta, y para mantener la misma densidad la distancia $\EC-\EF$ debe disminuir.}
+
+\concepto{envolvente}{Función envolvente}
+\definicion
+La \key{función envolvente} $F(\vr)$ es la amplitud, lentamente variable, que multiplica a la función de Bloch del borde de banda cuando el electrón está sometido a un potencial adicional suave.
+\begin{equation}
+\psi(\vr)\approx F(\vr)\,u_{n0}(\vr)
+\end{equation}
+
+\elementos{Separación de escalas}
+Hay dos potenciales de naturaleza muy distinta. El de la red varía en décimas de nanómetro y ya está resuelto, puesto que su efecto es la banda $E_n(\vk)$. El adicional, $-e\phi(\vr)$, lo crean impurezas, intercaras o contactos y varía en decenas de nanómetros. Si $\phi$ apenas cambia dentro de una celda, no puede mezclar bandas distintas.
+
+\propiedades{Ecuación de masa efectiva}
+Un estado localizado en una región grande es una superposición de funciones de Bloch con $\vk$ muy próximos al mínimo. Sobre la envolvente, multiplicar por $\vk$ equivale a aplicar $-\ii\nabla$. La energía de la banda, $\EC+\hbar^2k^2/2m^*$, se convierte entonces en un operador, y al sumarle la energía potencial resulta
+
+\begin{formula}{Ecuación de la función envolvente}
+\begin{equation}\Big[-\frac{\hbar^2}{2m^*}\nabla^2+\EC^0-e\phi(\vr)\Big]F(\vr)=E\,F(\vr)\label{eq:env}\end{equation}
+\end{formula}
+
+Es la ecuación de Schrödinger de una partícula libre de masa $m^*$ en el potencial suave. La red ha desaparecido de forma explícita y solo quedan de ella $m^*$ y $\EC^0$.
+
+\conexiones
+La impureza hidrogenoide de \verc{dopaje} es la solución de \eqref{eq:env} con el potencial de Coulomb apantallado. En la parte 5 el potencial será el de una intercara. Falta determinar $\phi$, que depende de cómo se distribuye la carga.
+
+\preguntas
+\preg{¿Vale en una intercara abrupta?}{En rigor no, porque el potencial cambia en una sola celda. La experiencia muestra que funciona bien si la función de Bloch es parecida en los dos materiales, como ocurre entre GaAs y AlGaAs.}
+
+\concepto{curvatura}{Curvatura de bandas}
+\definicion
+La \key{curvatura de bandas} es la variación con la posición de los bordes $\EC$ y $\EV$ producida por un potencial electrostático suave.
+
+En la ecuación \eqref{eq:env} el potencial solo aparece sumado al borde de la banda. Se define entonces un borde local
+\begin{equation}
+\EC(z)=\EC^0(z)-e\phi(z),\label{eq:ec}
+\end{equation}
+y lo mismo para $\EV$. Las dos bandas se desplazan por igual y el gap no cambia. El eje $z$ es la dirección en la que varía el material.
+
+\elementos{Ecuación de Poisson}
+El potencial lo determina la carga. En un material de permitividad $\varepsilon$ la ley de Gauss establece que el campo $F_z=-\dd\phi/\dd z$ cumple $\dd(\varepsilon F_z)/\dd z=\rho$, es decir
+\begin{equation}
+\frac{\dd}{\dd z}\Big[\varepsilon\frac{\dd\phi}{\dd z}\Big]=-\rho,\quad\rho=e\,(p-n+N_D^+-N_A^-).\label{eq:poisson}
+\end{equation}
+Esta ecuación sustituye a la neutralidad \eqref{eq:neutro} cuando el material no es homogéneo.
+
+\propiedades{Lectura de la forma de las bandas}
+Derivando dos veces \eqref{eq:ec} con $\varepsilon$ uniforme
+\begin{equation}
+\frac{\dd\EC}{\dd z}=eF_z,\qquad\frac{\dd^2\EC}{\dd z^2}=\frac{e\rho}\varepsilon.\label{eq:curv}
+\end{equation}
+La pendiente de la banda es el \cam{campo} y su curvatura es la \ion{carga}. Donde no hay carga la banda es una recta. Donde hay donadores ionizados es una parábola que se abre hacia arriba. Una lámina delgada de electrones produce un cambio brusco de pendiente.
+
+En equilibrio $\EF$ es el mismo en todos los puntos \ver{macro}. Al dibujarlo como una recta horizontal, la distancia $\EC(z)-\EF$ indica la densidad de electrones en cada lugar.
+
+\conexiones
+Se ha cerrado el conjunto de ecuaciones necesario. La \verc{envolvente} da los estados en un potencial, la estadística da la densidad y la ecuación de Poisson devuelve el potencial. Es el ciclo de \verc{campomedio}, aplicado ahora solo a los portadores y a las impurezas. Queda por elegir una estructura concreta.
+
+\preguntas
+\preg{¿$\EF$ plano significa que no hay campo?}{No. Puede haber un campo intenso y corriente nula. El arrastre de los portadores por el campo compensa exactamente su difusión desde las zonas de mayor densidad.}
+
+\begin{cadena}[Síntesis de la parte]
+Banda de conducción casi vacía y de valencia casi llena \flecha electrones y huecos \flecha densidades fijadas por $\EF$ \flecha dopaje y neutralidad \flecha potencial suave y función envolvente \flecha bandas que se curvan según la carga.
+\end{cadena}
+
+\anexo
+\ejer{1. Minoritarios.} En GaAs con $n=10^{17}$ cm$^{-3}$ a 300 K, la ley de acción de masas da $p=n_i^2/n=(2.1\times10^6)^2/10^{17}=5\times10^{-5}$ cm$^{-3}$. En un cristal de 1 cm$^3$ no hay, en promedio, ni un solo hueco.
+
+\ejer{2. Posición del nivel de Fermi.} En silicio con $n=10^{16}$ cm$^{-3}$ a 300 K y $N_c=2.8\times10^{19}$ cm$^{-3}$, de \eqref{eq:np} se obtiene $\EC-\EF=\kT\ln(N_c/n)=0.0259\times7.94=0.205$ eV. Al ser mayor que $3\kT$, la aproximación no degenerada está justificada.
+
+\ejer{3. Parábola de una capa dopada.} Una capa de Al$_{0,3}$Ga$_{0,7}$As de 30 nm con $N_D=10^{18}$ cm$^{-3}$ completamente ionizados tiene $\varepsilon_r=12.05$. Si en uno de sus extremos el campo es nulo, integrando \eqref{eq:curv} la banda sube en el otro $e^2N_Dd^2/2\varepsilon$, que son 0,67 eV. Una capa de pocas decenas de nanómetros basta para mover la banda una fracción grande del gap.
+\end{multicols}

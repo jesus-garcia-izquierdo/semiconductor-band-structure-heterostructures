@@ -1,0 +1,247 @@
+\parte{4}{Semiconductors}
+\autoalto
+\noindent\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{1}{Carriers: electron and hole}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[cur,cdem]plot[domain=-1.35:1.35](\x,{1.55+.65*\x*\x});\draw[cur,cing]plot[domain=-1.6:1.6](\x,{.6-.35*\x*\x});
+\foreach\x in{-1.2,-.8,-.4,.8,1.2}\node[circle,fill=cdem,inner sep=1.2pt]at(\x,{.6-.35*\x*\x}){};
+\node[circle,draw=cing,fill=white,line width=.8pt,inner sep=1.4pt]at(.4,.544){};\node[circle,fill=cdem,inner sep=1.4pt]at(.4,1.654){};\draw[fl](.4,.7)--(.4,1.55);
+\node[anchor=west,align=left]at(1.9,2){\ele{electron}: charge $-e$, mass $m_e^*$};\node[anchor=west,align=left]at(1.9,.45){\hue{hole}: charge $+e$, mass $m_h^*$};\node[anchor=west]at(1.9,1.2){gap $E_g=\EC-\EV$};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+The \hue{hole} is the whole of a full band with one electron missing.
+\end{blq}\vfill
+\begin{blq}{2}{Densities: distance to the Fermi level}
+\[n=N_c\,\ee^{-(\EC-\EF)/\kT}\qquad p=N_v\,\ee^{-(\EF-\EV)/\kT}\]
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[cur,cdem](0,1.3)--(4.2,1.3)node[right]{$\EC$};\draw[cur,cing](0,0)--(4.2,0)node[right]{$\EV$};\draw[cpre,line width=.9pt,dashed](0,.9)--(4.2,.9)node[right]{$\EF$};
+\draw[<->](1,.9)--(1,1.3);\node[right]at(1,1.1){sets $n$};\draw[<->](2.8,0)--(2.8,.9);\node[right]at(2.8,.45){sets $p$};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+If \niv{$\EF$} rises, there are more \ele{electrons} and fewer \hue{holes}.
+\end{blq}\vfill
+\begin{blq}{3}{Law of mass action}
+\fm{np=n_i^2=N_cN_v\,\ee^{-E_g/\kT}}\ \ It depends neither on \niv{$\EF$} nor on the doping.\\[2pt]
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c}
+at 300 K&$E_g$ (eV)&$n_i$ (cm$^{-3}$)\\\hline
+Si&1.12&$8\times10^9$\\
+GaAs&1.42&$2\times10^6$\\
+Al$_{0.3}$Ga$_{0.7}$As&1.80&$2\times10^3$\\
+\end{tabular}\end{adjustbox}
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{4}{Doping: donors and acceptors}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach\x/\t in{0/$n$-type,4/$p$-type}{\draw[cur,cdem](\x,1.5)--(\x+2.6,1.5);\draw[cur,cing](\x,0)--(\x+2.6,0);\node at(\x+1.3,-.35){\textbf{\t}};}
+\foreach\x in{.3,.8,1.3,1.8,2.3}{\draw[cofe,line width=1pt](\x-.13,1.25)--(\x+.13,1.25);\node[cofe]at(\x,1.02){\tiny$+$};\draw[cofe,line width=1pt](\x+3.87,.25)--(\x+4.13,.25);\node[cofe]at(\x+4,.48){\tiny$-$};}
+\node[right]at(2.6,1.5){$\EC$};\node[right]at(2.6,1.2){$E_D$};\node[right]at(6.6,0){$\EV$};\node[right]at(6.6,.3){$E_A$};
+\draw[fl](1.05,1.3)--(1.05,1.95);\node[circle,fill=cdem,inner sep=1.3pt]at(1.05,2.02){};\node[right]at(1.1,2){released electron};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+\ion{Donor}: atom with one electron more (P in Si, Si in GaAs). \ion{Acceptor}: with one less (B in Si).
+\end{blq}\vfill
+\begin{blq}{5}{Hydrogenic impurity: scales}
+\[E_d=13.6\text{ eV}\,\frac{m^*/m}{\varepsilon_r^2}\qquad a^*=0.053\text{ nm}\,\frac{\varepsilon_r}{m^*/m}\]
+In GaAs, $E_d=5.5$ meV and $a^*=10$ nm. The electron is very weakly bound and thermal agitation is enough to release it.
+\end{blq}\vfill
+\begin{blq}{6}{Doped semiconductor: three regimes}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[eje](0,0)--(6.6,0)node[below left]{$1/T$};\draw[eje](0,0)--(0,2.3)node[right]{$\ln n$};
+\draw[cur,cdem](.3,2.2)--(1.2,1.4)--(3.7,1.4)--(6,.35);\draw[gui](1.2,0)--(1.2,1.4);\draw[gui](3.7,0)--(3.7,1.4);
+\node at(.95,2.1)[right]{intrinsic, slope $E_g/2$};\node at(2.45,1.62){saturation, $n=N_D$};\node[align=left]at(5.6,1.35){freeze-out\\$E_d/2$};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+\key{Saturation} is the useful regime: the density is fixed by the doping and not by the temperature.
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{7}{Envelope function: separation of scales}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=.62cm]
+\draw[line width=.7pt,gris]plot[domain=0:7.4,samples=300](\x,{exp(-(\x-3.7)^2/3)*cos(1100*\x)});
+\draw[cur,cdem]plot[domain=0:7.4,samples=80](\x,{exp(-(\x-3.7)^2/3)});
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Grey: Bloch function, varies over 0.5 nm. \ele{Blue}: envelope, varies over tens of nm. The lattice remains contained in $m^*$ and $\EC$:
+\[\Big[-\frac{\hbar^2}{2m^*}\nabla^2+\EC(\vr)\Big]F(\vr)=E\,F(\vr)\]
+\end{blq}\vfill
+\begin{blq}{8}{Band bending: relation to the charge}
+\[\EC(z)=\EC^0-e\phi(z)\quad\Rightarrow\quad\frac{\dd^2\EC}{\dd z^2}=\frac{e\rho}{\varepsilon}\]
+\centering\renewcommand\arraystretch{1.5}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|l|c}
+charge $\rho(z)$&shape of $\EC(z)$&\\\hline
+zero&straight line&\begin{tikzpicture}[x=1cm,y=.4cm]\draw[cur,cest](0,0)--(1.2,.7);\end{tikzpicture}\\\hline
+uniform \ion{positive}&upward parabola&\begin{tikzpicture}[x=1cm,y=.4cm]\draw[cur,cest]plot[domain=0:1.2](\x,{2*(\x-.6)^2});\end{tikzpicture}\\\hline
+uniform \ele{negative}&downward parabola&\begin{tikzpicture}[x=1cm,y=.4cm]\draw[cur,cest]plot[domain=0:1.2](\x,{.72-2*(\x-.6)^2});\end{tikzpicture}\\\hline
+\ele{negative} sheet&change of slope&\begin{tikzpicture}[x=1cm,y=.4cm]\draw[cur,cest](0,0)--(.6,.75)--(1.2,.9);\end{tikzpicture}\\
+\end{tabular}\end{adjustbox}
+\end{blq}\vfill
+\begin{blq}{9}{Band diagram: how it is read}
+\textbf{1.} Flat \niv{$\EF$} means equilibrium.\ \ \textbf{2.} The distance from $\EC$ to \niv{$\EF$} gives the density of \ele{electrons}.\ \ \textbf{3.} The slope of $\EC$ gives the \cam{field}, $\dd\EC/\dd z=eF_z$.\ \ \textbf{4.} The curvature gives the \ion{charge}.
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{hueco}{Hole}
+\definicion
+A \hue{hole} is the description, as if it were a particle, of a full valence band with one electron missing.
+
+Following the motion of $10^{23}$ electrons to know what an almost full band does is not practical. It is much simpler to describe the few empty states.
+
+\elementos{Charge and mass}
+A full band carries no current \ver{clasif}. If the electron of velocity $v$ is missing, the total current is that of the full band minus that of the electron, $0-(-e)v=+ev$. The whole carries current like a particle of charge $+e$ and velocity $v$.
+
+At the maximum of the band, the mass \eqref{eq:masa} of the electron is negative. A field $\mathbf F$ gives it an acceleration $-e\mathbf F/m^*=e\mathbf F/|m^*|$. That is the acceleration of a particle of charge $+e$ and positive mass $m_h^*=|m^*|$.
+
+\propiedades{Energy and occupation}
+Energy is needed to take an electron from a deep state of the band to the top, so the energy of a hole increases downwards in the diagram. The probability that a state is empty is
+\begin{equation}
+1-f(E)=\frac1{\ee^{(\EF-E)/\kT}+1},
+\end{equation}
+which is again a Fermi-Dirac distribution with the energies reversed. Holes therefore form another ideal gas of fermions.
+
+\conexiones
+A semiconductor thus contains two gases, the \ele{electrons} of the conduction band and the \hue{holes} of the valence band. Both are called \key{carriers}. Their densities are computed with the statistics of part 2.
+
+\preguntas
+\preg{Is it a positron?}{No. The hole exists only inside the crystal and summarises the behaviour of the electrons that remain in the band.}
+
+\concepto{intrinseco}{Intrinsic semiconductor}
+\definicion
+An \key{intrinsic semiconductor} is a pure semiconductor, in which all carriers come from the thermal excitation of electrons across the gap.
+
+\elementos{Electron and hole densities}
+Near $\EC$ and $\EV$ the bands are parabolic \ver{masa}, and the densities of states have the form \eqref{eq:g3} with masses $m_e^*$ and $m_h^*$. If $\EF$ is inside the gap and more than about $3\kT$ from both edges, the \verc{nodeg} applies. Formula \eqref{eq:nc} gives
+\begin{equation}
+n=N_c\,\ee^{-(\EC-\EF)/\kT},\quad p=N_v\,\ee^{-(\EF-\EV)/\kT}.\label{eq:np}
+\end{equation}
+
+\grafica{gf}{Origin of the two densities. Left, the states of each band and the occupation. Right, their product. A gap of 0.4 eV and 600 K were used so that the carriers are visible.}
+
+\propiedades{Law of mass action}
+On multiplying the two expressions, $\EF$ disappears
+\begin{equation}
+np=N_cN_v\,\ee^{-E_g/\kT}\equiv n_i^2.\label{eq:masas}
+\end{equation}
+This is the \key{law of mass action}. It also holds in a doped semiconductor, because the derivation did not assume a pure material.
+
+In the pure material each electron leaves a hole, $n=p=n_i$. Equating the expressions \eqref{eq:np} gives the Fermi level
+\begin{equation}
+\EF=\frac{\EC+\EV}2+\frac34\kT\ln\frac{m_h^*}{m_e^*},
+\end{equation}
+very close to the middle of the gap. At 300 K, $n_i$ is $8\times10^9$ cm$^{-3}$ in Si, $2\times10^6$ in GaAs and $2\times10^3$ in Al$_{0.3}$Ga$_{0.7}$As. The three gaps are 1.12, 1.42 and 1.80 eV. The factor of a million is due to the exponential.
+
+\conexiones
+These densities are minute compared with the $10^{22}$ of a metal. To obtain a useful material, carriers must be introduced in another way, by means of \verc{dopaje}.
+
+\preguntas
+\preg{Why does $E_g/2$ appear in $n_i$?}{On taking the square root of \eqref{eq:masas} the exponent is divided by 2. The energy $E_g$ creates two particles, and half corresponds to each.}
+
+\concepto{dopaje}{Doping}
+\definicion
+\key{Doping} is the controlled substitution of some atoms of the crystal by others with one valence electron more or less.
+
+\elementos{Donors and acceptors}
+A \ion{donor} has one electron more than needed for the bonds, like phosphorus in silicon or silicon on a gallium site in GaAs. An \ion{acceptor} has one less and captures an electron from the valence band, where it leaves a hole. Material with donors is called $n$-type and material with acceptors $p$-type. Their densities are written $N_D$ and $N_A$.
+
+\propiedades{Hydrogenic impurity}
+The extra electron of the donor is attracted by an ion of charge $+e$. The problem is that of the hydrogen atom, with two differences. The electron moves in the conduction band, with mass $m^*$. The crystal polarises and reduces the attraction by a factor equal to the dielectric constant $\varepsilon_r$. The binding energy of hydrogen is proportional to $m\,e^4$ and its radius to $1/m\,e^2$. With the changes $m\to m^*$ and $e^2\to e^2/\varepsilon_r$
+\begin{equation}
+E_d=13.6\text{ eV}\,\frac{m^*/m}{\varepsilon_r^2},\quad a^*=0.053\text{ nm}\,\frac{\varepsilon_r}{m^*/m}.\label{eq:hid}
+\end{equation}
+
+\ejemplo{GaAs}
+With $m^*=0.067\,m$ and $\varepsilon_r=12.9$ one finds $E_d=5.5$ meV and $a^*=10$ nm. The radius spans tens of cells, which justifies afterwards the use of the effective mass and the dielectric constant of the material. The donor level lies at $E_D=\EC-E_d$, very close to the conduction band.
+
+\conexiones
+At room temperature $\kT=26$ meV exceeds $E_d$ and almost all donors give up their electron. They become ions of charge $+e$ fixed in the lattice. How many do so at each temperature follows from \verc{neutralidad}.
+
+\preguntas
+\preg{Does a doped crystal have a net charge?}{No. Each electron released leaves a positive ion. The whole is neutral, although the two charges can end up in different places, and modulation doping is based on this \ver{dopmod}.}
+
+\concepto{neutralidad}{Charge neutrality}
+\definicion
+\key{Charge neutrality} is the condition that in a homogeneous semiconductor the total charge vanishes at every point. It is the equation that determines the Fermi level.
+\begin{equation}
+n+N_A^-=p+N_D^+\label{eq:neutro}
+\end{equation}
+The superscripts indicate the ionised part of the impurities.
+
+\elementos{Occupation of a donor}
+A donor can be in three states. Ionised, with weight 1. Occupied by an electron of spin $\uparrow$ or by one of spin $\downarrow$, with weight $\ee^{-(E_D-\EF)/\kT}$ each, according to the \verc{macro}. Double occupation is excluded by the repulsion between the two electrons. The ionised fraction is the probability of the first case
+\begin{equation}
+N_D^+=\frac{N_D}{1+2\,\ee^{(\EF-E_D)/\kT}}.\label{eq:ND}
+\end{equation}
+It does not coincide with $1-f(E_D)$ because of the factor 2, which comes from the spin.
+
+\propiedades{Three temperature regimes}
+Inserting \eqref{eq:np} and \eqref{eq:ND} in \eqref{eq:neutro} leaves an equation with a single unknown, $\EF$, which is solved numerically.
+
+\grafica{reg}{Silicon with $N_D=10^{16}$ cm$^{-3}$ of phosphorus, with $E_d=45$ meV. Top, electron density and intrinsic density. Bottom, Fermi level measured from $\EC$.}
+
+At very low temperature the electrons return to the donors. This is \key{freeze-out}, with $n\propto\ee^{-E_d/2\kT}$ and $\EF$ between $E_D$ and $\EC$. At intermediate temperatures all donors are ionised and $n=N_D$. This is \key{saturation}, and at 300 K one obtains $n=9.96\times10^{15}$ cm$^{-3}$. At very high temperature the thermal carriers exceed those of the doping, the material behaves as intrinsic and $\EF$ approaches the middle of the gap. In this example $n_i=N_D$ at about 670 K.
+
+\conexiones
+Condition \eqref{eq:neutro} is valid only in a homogeneous material. Near an interface the charge is not compensated point by point and an electric field appears. To treat that case one must know how an electron moves in a potential added to that of the lattice.
+
+\preguntas
+\preg{Why does $\EF$ approach the band on cooling?}{At lower temperature the exponential of \eqref{eq:np} is steeper, and to keep the same density the distance $\EC-\EF$ must decrease.}
+
+\concepto{envolvente}{Envelope function}
+\definicion
+The \key{envelope function} $F(\vr)$ is the slowly varying amplitude that multiplies the Bloch function of the band edge when the electron is subject to an additional smooth potential.
+\begin{equation}
+\psi(\vr)\approx F(\vr)\,u_{n0}(\vr)
+\end{equation}
+
+\elementos{Separation of scales}
+There are two potentials of very different nature. That of the lattice varies over tenths of a nanometre and is already solved, since its effect is the band $E_n(\vk)$. The additional one, $-e\phi(\vr)$, is created by impurities, interfaces or contacts and varies over tens of nanometres. If $\phi$ hardly changes within a cell, it cannot mix different bands.
+
+\propiedades{Effective-mass equation}
+A state localised in a large region is a superposition of Bloch functions with $\vk$ very close to the minimum. On the envelope, multiplying by $\vk$ is equivalent to applying $-\ii\nabla$. The energy of the band, $\EC+\hbar^2k^2/2m^*$, then becomes an operator, and adding the potential energy gives
+
+\begin{formula}{Envelope-function equation}
+\begin{equation}\Big[-\frac{\hbar^2}{2m^*}\nabla^2+\EC^0-e\phi(\vr)\Big]F(\vr)=E\,F(\vr)\label{eq:env}\end{equation}
+\end{formula}
+
+It is the Schrödinger equation of a free particle of mass $m^*$ in the smooth potential. The lattice has disappeared explicitly and only $m^*$ and $\EC^0$ remain of it.
+
+\conexiones
+The hydrogenic impurity of \verc{dopaje} is the solution of \eqref{eq:env} with the screened Coulomb potential. In part 5 the potential will be that of an interface. It remains to determine $\phi$, which depends on how the charge is distributed.
+
+\preguntas
+\preg{Does it hold at an abrupt interface?}{Strictly it does not, because the potential changes within a single cell. Experience shows that it works well if the Bloch function is similar in both materials, as happens between GaAs and AlGaAs.}
+
+\concepto{curvatura}{Band bending}
+\definicion
+\key{Band bending} is the variation with position of the edges $\EC$ and $\EV$ produced by a smooth electrostatic potential.
+
+In equation \eqref{eq:env} the potential appears only added to the band edge. A local edge is then defined
+\begin{equation}
+\EC(z)=\EC^0(z)-e\phi(z),\label{eq:ec}
+\end{equation}
+and likewise for $\EV$. The two bands shift equally and the gap does not change. The $z$ axis is the direction in which the material varies.
+
+\elementos{Poisson equation}
+The potential is determined by the charge. In a material of permittivity $\varepsilon$ Gauss's law states that the field $F_z=-\dd\phi/\dd z$ satisfies $\dd(\varepsilon F_z)/\dd z=\rho$, that is
+\begin{equation}
+\frac{\dd}{\dd z}\Big[\varepsilon\frac{\dd\phi}{\dd z}\Big]=-\rho,\quad\rho=e\,(p-n+N_D^+-N_A^-).\label{eq:poisson}
+\end{equation}
+This equation replaces neutrality \eqref{eq:neutro} when the material is not homogeneous.
+
+\propiedades{Reading the shape of the bands}
+Differentiating \eqref{eq:ec} twice with uniform $\varepsilon$
+\begin{equation}
+\frac{\dd\EC}{\dd z}=eF_z,\qquad\frac{\dd^2\EC}{\dd z^2}=\frac{e\rho}\varepsilon.\label{eq:curv}
+\end{equation}
+The slope of the band is the \cam{field} and its curvature is the \ion{charge}. Where there is no charge the band is a straight line. Where there are ionised donors it is a parabola that opens upwards. A thin sheet of electrons produces an abrupt change of slope.
+
+In equilibrium $\EF$ is the same at all points \ver{macro}. When it is drawn as a horizontal line, the distance $\EC(z)-\EF$ indicates the electron density at each place.
+
+\conexiones
+The required set of equations is now complete. The \verc{envolvente} gives the states in a potential, statistics gives the density and the Poisson equation returns the potential. It is the cycle of the \verc{campomedio}, now applied only to carriers and impurities. A specific structure remains to be chosen.
+
+\preguntas
+\preg{Does a flat $\EF$ mean that there is no field?}{No. There can be an intense field and no current. The drift of the carriers in the field exactly compensates their diffusion from the regions of higher density.}
+
+\begin{cadena}[Summary of the part]
+Almost empty conduction band and almost full valence band \flecha electrons and holes \flecha densities fixed by $\EF$ \flecha doping and neutrality \flecha smooth potential and envelope function \flecha bands that bend according to the charge.
+\end{cadena}
+
+\anexo
+\ejer{1. Minority carriers.} In GaAs with $n=10^{17}$ cm$^{-3}$ at 300 K, the law of mass action gives $p=n_i^2/n=(2.1\times10^6)^2/10^{17}=5\times10^{-5}$ cm$^{-3}$. In a crystal of 1 cm$^3$ there is, on average, not even one hole.
+
+\ejer{2. Position of the Fermi level.} In silicon with $n=10^{16}$ cm$^{-3}$ at 300 K and $N_c=2.8\times10^{19}$ cm$^{-3}$, \eqref{eq:np} gives $\EC-\EF=\kT\ln(N_c/n)=0.0259\times7.94=0.205$ eV. Since it is larger than $3\kT$, the non-degenerate approximation is justified.
+
+\ejer{3. Parabola of a doped layer.} A layer of Al$_{0.3}$Ga$_{0.7}$As 30 nm thick with $N_D=10^{18}$ cm$^{-3}$ fully ionised has $\varepsilon_r=12.05$. If the field vanishes at one of its ends, integrating \eqref{eq:curv} the band rises at the other by $e^2N_Dd^2/2\varepsilon$, which is 0.67 eV. A layer of a few tens of nanometres is enough to shift the band by a large fraction of the gap.
+\end{multicols}

@@ -1,0 +1,254 @@
+\parte{2}{Estadística del gas de electrones}
+\autoalto
+\noindent\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{1}{Colectividad macrocanónica: definición}
+El \niv{reservorio} fija $T$ y $\mu$. La energía y el número de \ele{electrones} fluctúan. La probabilidad menos sesgada es
+\[p\propto\ee^{-\beta(E-\mu N)},\qquad\beta=1/\kT\]
+\end{blq}\vfill
+\begin{blq}{2}{Factorización: estados independientes}
+\[E-\mu N=\sum_\alpha n_\alpha(E_\alpha-\mu)\Rightarrow\ p=\prod_\alpha p_\alpha(n_\alpha)\]
+Cada estado se comporta como un sistema propio con dos posibilidades, vacío ($n_\alpha=0$, peso 1) u ocupado ($n_\alpha=1$, peso $\ee^{-\beta(E_\alpha-\mu)}$).
+\end{blq}\vfill
+\begin{blq}{3}{Distribución de Fermi-Dirac: forma}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1.55cm]
+\draw[eje](-2.6,0)--(2.8,0)node[below left]{$E$};\draw[eje](-2.6,0)--(-2.6,1.25)node[left]{$f$};
+\draw[cur,gris!70](-2.6,1)--(0,1)--(0,0)--(2.5,0);
+\draw[cur,cdem]plot[domain=-2.6:2.5,samples=60](\x,{1/(1+exp(\x/.32))});
+\draw[gui,cpre](0,0)--(0,1.15);\node[below]at(0,0){\niv{$\mu$}};\draw[gui](-2.6,.5)--(0,.5);\node[left]at(-2.6,.5){$\frac12$};\node[left]at(-2.6,1){1};
+\draw[<->](-.64,1.08)--(.64,1.08);\node[above]at(.95,1.05){$\sim4\kT$};
+\end{tikzpicture}\end{adjustbox}\par
+\fm{f(E)=\dfrac1{\ee^{(E-\mu)/\kT}+1}}
+\end{blq}\vfill
+\begin{blq}{4}{Nivel de Fermi: significado}
+Energía a la que un estado tendría probabilidad $1/2$ de estar ocupado. En equilibrio es \niv{único y plano} en todo el sistema. En física del sólido $\mu$ se escribe $\EF$.
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{5}{Densidad de estados: de suma a integral}
+\[g(E)=\frac1V\sum_\alpha\delta(E-E_\alpha)\]\[\frac{\med A}V=\int g(E)\,f(E)\,A(E)\,\dd E\]
+$A=1$ da la densidad $n$. $A=E$ da la energía. El sistema entra por $g$ y la temperatura por $f$.
+\end{blq}\vfill
+\begin{blq}{6}{Estados permitidos: recuento en $\vk$}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}\clip(-1.75,-1.5)rectangle(1.75,1.5);\fill[cdem!14](0,0)circle(1.17);\foreach\x in{-6,...,6}\foreach\y in{-5,...,5}\fill[gris](\x*.29,\y*.29)circle(.7pt);\end{scope}
+\draw[cdem,line width=1pt](0,0)circle(1.17);\draw[->,cdem,line width=.8pt](0,0)--(.83,.83);\node at(.2,.6){$k$};
+\draw[eje](-1.8,0)--(1.95,0)node[below]{$k_x$};\draw[eje](0,-1.5)--(0,1.65)node[left]{$k_y$};
+\node[anchor=west,align=left]at(2.2,.3){separación $2\pi/L$\\[2pt]estados $=2\times\dfrac{\text{volumen}}{(2\pi/L)^d}$\\[2pt]el 2 es el espín};
+\end{tikzpicture}\end{adjustbox}
+\end{blq}\vfill
+\begin{blq}{7}{Densidad de estados: dimensión}
+\centering\renewcommand\arraystretch{1.5}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{c|c|c}
+$d$&$g(E)$, con $E$ desde $E_0$&forma\\\hline
+3&$\dfrac1{2\pi^2}\Big(\dfrac{2m}{\hbar^2}\Big)^{3/2}\sqrt{E}$&\begin{tikzpicture}[x=.9cm,y=.42cm]\draw[gris](0,1)|-(1,0);\draw[cur,cdem]plot[domain=0:1,samples=30](\x,{sqrt(\x)});\end{tikzpicture}\\\hline
+2&$\dfrac{m}{\pi\hbar^2}$&\begin{tikzpicture}[x=.9cm,y=.42cm]\draw[gris](0,1)|-(1,0);\draw[cur,cdem](0,0)--(0,.7)--(1,.7);\end{tikzpicture}\\\hline
+1&$\dfrac1{\pi\hbar}\sqrt{\dfrac{2m}{E}}$&\begin{tikzpicture}[x=.9cm,y=.42cm]\draw[gris](0,1)|-(1,0);\draw[cur,cdem]plot[domain=.04:1,samples=30](\x,{.2/sqrt(\x)});\end{tikzpicture}\\
+\end{tabular}\end{adjustbox}
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{8}{Gas de electrones libres: magnitudes}
+\centering\renewcommand\arraystretch{1.35}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c}
+&3D&2D\\\hline
+$k_F$&$(3\pi^2n)^{1/3}$&$(2\pi n_s)^{1/2}$\\
+$\EF-E_0$&$\hbar^2k_F^2/2m$&$n_s\,\pi\hbar^2/m$\\
+ejemplo&Cu: 7,0 eV&GaAs: 13 meV\\
+\end{tabular}\end{adjustbox}\par\raggedright\vspace{1mm}
+En un metal $T_F\sim10^5$ K. A temperatura ambiente solo participan los \ele{electrones} situados a unos $\kT$ de \niv{$\EF$}.
+\end{blq}\vfill
+\begin{blq}{9}{Regímenes: degenerado y no degenerado}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c}
+&degenerado&no degenerado\\\hline
+condición&$\mu-E_0\gg\kT$&$E_0-\mu\gg\kT$\\
+$f(E)$&escalón&$\ee^{-(E-\mu)/\kT}$\\
+ejemplo&metal, 2DEG a 4 K&semiconductor\\
+\end{tabular}\end{adjustbox}
+\end{blq}\vfill
+\begin{blq}{10}{Límite no degenerado: densidad efectiva}
+\[n=N_c\,\ee^{-(E_0-\mu)/\kT},\qquad N_c=\frac2{\Lambda^3},\quad\Lambda=\sqrt{\frac{2\pi\hbar^2}{m\kT}}\]
+Toda la banda equivale a $N_c$ estados situados en el borde $E_0$. $\Lambda$ es la \key{longitud de onda térmica}. La aproximación vale si $\Lambda$ es menor que la distancia entre electrones.
+\end{blq}\vfill
+\begin{blq}{11}{Receta: cálculo de una densidad}
+\textbf{1.º} Energías de un electrón, $E_\alpha$.\ \ \textbf{2.º} Recuento, $g(E)$.\ \ \textbf{3.º} Ocupación, $f(E)$.\ \ \textbf{4.º} Integral $\int gf\,\dd E$.\ \ \textbf{5.º} El valor de \niv{$\EF$} se ajusta para que el número de electrones sea el correcto.
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{macro}{Colectividad macrocanónica}
+\definicion
+La \key{colectividad macrocanónica} es el conjunto de estados posibles de un sistema que intercambia energía y partículas con un reservorio, junto con la probabilidad de cada uno.
+
+El sólido del \verc{escenario} está conectado a unos contactos. De él solo se conocen dos datos, los valores medios de la energía y del número de electrones. Hay que asignar una probabilidad $p_s$ a cada estado de muchos electrones $s$ sin añadir información que no se tiene.
+
+\elementos{Entropía y ligaduras}
+La información que falta la mide la entropía, $S=-k_B\sum_sp_s\ln p_s$. La distribución menos sesgada es la que la hace máxima respetando los datos conocidos, $\sum p_s=1$, $\sum p_sE_s=\med E$ y $\sum p_sN_s=\med N$. Con un multiplicador de Lagrange para cada ligadura, $\lambda$, $\beta$ y $-\beta\mu$, la condición de máximo es
+\[-\ln p_s-1-\lambda-\beta E_s+\beta\mu N_s=0.\]
+Al despejar $p_s$ y normalizar se obtiene
+\begin{equation}
+p_s=\frac{\ee^{-\beta(E_s-\mu N_s)}}{\mathcal Z},\qquad\mathcal Z=\sum_s\ee^{-\beta(E_s-\mu N_s)}.\label{eq:macro}
+\end{equation}
+
+\propiedades{Temperatura y potencial químico}
+Los multiplicadores tienen significado físico. La comparación con la termodinámica da $\beta=1/\kT$. El \niv{potencial químico} $\mu$ es la energía que cuesta añadir un electrón al sistema a entropía constante. Dos sistemas en contacto intercambian electrones hasta que sus potenciales químicos se igualan, igual que intercambian calor hasta que se igualan sus temperaturas.
+
+\conexiones
+La expresión \eqref{eq:macro} vale para cualquier sistema en equilibrio con un reservorio, interactuante o no. Al aplicarla a un sistema ideal \ver{ideal} se simplifica mucho y conduce a la distribución de Fermi-Dirac.
+
+\preguntas
+\preg{¿Por qué no se fija el número de electrones?}{Se podría, pero la ligadura $\sum n_\alpha=N$ acopla todas las ocupaciones y complica el cálculo. En el límite termodinámico las dos descripciones dan los mismos valores medios.}
+
+\concepto{fd}{Distribución de Fermi-Dirac}
+\definicion
+La \key{distribución de Fermi-Dirac} es la ocupación media de un estado de energía $E$ en un sistema ideal de fermiones en equilibrio.
+
+\elementos{Factorización de la probabilidad}
+En un sistema ideal la energía y el número de electrones son sumas sobre estados \eqref{eq:aditiva}, de modo que
+\[\ee^{-\beta(E_s-\mu N_s)}=\prod_\alpha\ee^{-\beta(E_\alpha-\mu)n_\alpha}.\]
+La exponencial de una suma es un producto, y las ocupaciones de estados distintos resultan estadísticamente independientes. Cada estado puede estudiarse por separado.
+
+Por el principio de exclusión \eqref{eq:pauli} un estado solo tiene dos posibilidades. Vacío tiene peso 1. Ocupado tiene peso $x=\ee^{-\beta(E-\mu)}$. La probabilidad de encontrarlo ocupado es $x/(1+x)$.
+
+\begin{formula}{Distribución de Fermi-Dirac}
+\begin{equation}f(E)=\frac1{\ee^{(E-\mu)/\kT}+1}\label{eq:fd}\end{equation}
+\end{formula}
+
+\propiedades{Escalón y anchura térmica}
+Muy por debajo de $\mu$ los estados están llenos, muy por encima están vacíos y en $E=\mu$ la ocupación es $1/2$. A temperatura nula $f$ es un escalón. A temperatura finita la transición ocupa un intervalo de unos $4\kT$, que son 1,4 meV a 4,2 K y 103 meV a 300 K.
+
+\grafica{fermi}{Ocupación media a tres temperaturas. La zona en la que $f$ no es ni 0 ni 1 se ensancha de forma proporcional a $T$.}
+
+En física del sólido $\mu$ se llama \niv{nivel de Fermi} y se escribe $\EF$ a cualquier temperatura. En adelante se sigue ese uso.
+
+\conexiones
+Generaliza a $T>0$ el llenado de los estados más bajos del \verc{slater}. Para pasar de la ocupación de un estado a la densidad de electrones hay que saber cuántos estados hay a cada energía.
+
+\preguntas
+\preg{¿Tiene que haber algún estado en $E=\EF$?}{No. En un semiconductor el nivel de Fermi suele estar en una zona sin estados. Es un parámetro de la distribución, no un nivel de energía.}
+
+\concepto{dos}{Densidad de estados}
+\definicion
+La \key{densidad de estados} $g(E)$ es el número de estados de una partícula por unidad de energía y de volumen. En inglés se abrevia DOS.
+
+Un cristal tiene del orden de $10^{23}$ estados, tan próximos en energía que forman un continuo. Las sumas sobre estados son inmanejables, pero lo único que se necesita de ellas es cuántos estados comparten cada energía.
+
+\elementos{Definición formal}
+Una delta de Dirac cuenta un estado cuando la energía coincide con la suya, de modo que
+\begin{equation}
+g(E)=\frac1V\sum_\alpha\delta(E-E_\alpha).\label{eq:dos}
+\end{equation}
+Equivale a derivar el número de estados con energía menor que $E$, que llamaremos $\mathcal N(E)$
+\begin{equation}
+g(E)=\frac1V\frac{\dd\mathcal N}{\dd E}.\label{eq:dosN}
+\end{equation}
+Esta segunda forma es la que se usa en la práctica, porque contar estados por debajo de una energía suele ser sencillo.
+
+\propiedades{Valores medios}
+Sea $A$ un observable de un cuerpo que vale $A(E)$ en un estado de energía $E$. Su valor medio es $\sum_\alpha f(E_\alpha)A(E_\alpha)$. Al insertar \eqref{eq:dos} la suma se convierte en una integral.
+
+\begin{formula}{Valor medio de un observable de un cuerpo}
+\begin{equation}\frac{\med A}V=\int g(E)\,f(E)\,A(E)\,\dd E\label{eq:medio}\end{equation}
+En particular, la densidad de electrones es $n=\int g(E)f(E)\,\dd E$.
+\end{formula}
+
+En el integrando están separadas las dos partes del problema. La función $g$ depende solo de las energías, es decir, de la mecánica cuántica de un electrón. La función $f$ depende solo de la temperatura y del nivel de Fermi. A baja temperatura las propiedades de un sólido dependen casi únicamente del valor de $g$ en $\EF$.
+
+\conexiones
+Reúne la ecuación de un electrón del \verc{ideal} con la estadística de \verc{fd}. El primer caso en el que puede calcularse por completo es el del electrón libre.
+
+\preguntas
+\preg{¿Incluye el espín?}{Aquí sí, porque $\alpha$ lo contiene. Algunos textos definen $g$ por espín, y entonces aparece un 2 adicional en las integrales.}
+
+\concepto{libre}{Gas de electrones libres}
+\definicion
+El \key{gas de electrones libres} es el sistema ideal con $U(\vr)=0$ dentro de una caja de lado $L$. Es el modelo más sencillo de un metal y el patrón con el que se comparan los demás.
+
+\elementos{Ondas planas y estados permitidos}
+Con $U=0$ la ecuación \eqref{eq:uno} tiene como soluciones las ondas planas $\psi_\vk=\ee^{\ii\vk\cdot\vr}/\sqrt V$, con energía
+\begin{equation}
+E(\vk)=\frac{\hbar^2k^2}{2m}.\label{eq:libre}
+\end{equation}
+El vector $\vk$ no puede ser cualquiera. Si se imponen condiciones de contorno periódicas, $\psi(x+L)=\psi(x)$, hace falta que $\ee^{\ii k_xL}=1$, y por tanto $k_x=2\pi n_x/L$ con $n_x$ entero. En el espacio de vectores $\vk$ los estados forman una malla en la que a cada punto le corresponde un volumen $(2\pi/L)^3$.
+
+\propiedades{Densidad de estados y energía de Fermi}
+Los estados con energía menor que $E$ son los puntos de la malla interiores a la esfera de radio $k=\sqrt{2mE}/\hbar$. Contando dos estados de espín por punto
+\[\mathcal N(E)=2\,\frac{\frac43\pi k^3}{(2\pi/L)^3}=\frac V{3\pi^2}\Big(\frac{2mE}{\hbar^2}\Big)^{3/2}.\]
+Al derivar según \eqref{eq:dosN} resulta
+\begin{equation}
+g_{3D}(E)=\frac1{2\pi^2}\Big(\frac{2m}{\hbar^2}\Big)^{3/2}\sqrt E.\label{eq:g3}
+\end{equation}
+A temperatura nula se llenan los estados hasta un radio $k_F$. Igualando $\mathcal N(\EF)=N$ se obtiene $k_F=(3\pi^2n)^{1/3}$.
+
+\ejemplo{Cobre}
+Con $n=8.5\times10^{22}$ cm$^{-3}$ resulta $k_F=13.6$ nm$^{-1}$ y $\EF=7.0$ eV. Expresada como temperatura, $T_F=\EF/k_B\approx8\times10^4$ K. A 300 K el gas está casi en su estado fundamental.
+
+\conexiones
+La energía \eqref{eq:libre} cambiará cuando se incluya el potencial de los iones \ver{casilibre}, pero el recuento de vectores $\vk$ seguirá siendo el mismo. Antes conviene ver qué ocurre si el movimiento está restringido a menos dimensiones.
+
+\preguntas
+\preg{¿No es artificial la condición periódica?}{Lo es, pero en un sólido macroscópico el resultado no depende de lo que se imponga en la superficie. La condición periódica se elige porque da ondas que se propagan, adecuadas para describir corrientes.}
+
+\concepto{dimension}{Dimensionalidad}
+\definicion
+La \key{dimensionalidad} de un gas de electrones es el número $d$ de direcciones en las que los electrones se mueven libremente. En las restantes están confinados y su energía es fija.
+
+\elementos{Recuento en d dimensiones}
+El razonamiento del \verc{libre} se repite cambiando la esfera por un círculo si $d=2$ o por un segmento si $d=1$. El número de estados crece como $k^d$, y como $k\propto\sqrt E$, se tiene $\mathcal N\propto E^{d/2}$. Al derivar
+\begin{equation}
+g(E)\propto(E-E_0)^{d/2-1},\label{eq:escala}
+\end{equation}
+donde $E_0$ es la energía del confinamiento, a partir de la cual hay estados.
+
+\ejemplo{Dos dimensiones}
+Los estados por debajo de $E$ ocupan un círculo de área $\pi k^2$. Por unidad de superficie hay $2\pi k^2/(2\pi)^2=k^2/2\pi=m(E-E_0)/\pi\hbar^2$ estados, y la derivada es constante
+\begin{equation}
+g_{2D}=\frac m{\pi\hbar^2}.\label{eq:g2}
+\end{equation}
+
+\propiedades{Comportamiento en el borde}
+En 3D la densidad de estados se anula en el borde, en 2D arranca con un salto finito y en 1D diverge. Cuanto menor es la dimensión, más estados se acumulan cerca de $E_0$.
+
+\grafica{dos}{Densidad de estados de una banda parabólica en una, dos y tres dimensiones. La zona sombreada son los estados ocupados a temperatura nula.}
+
+En 2D, al ser $g$ constante, la relación entre densidad y energía de Fermi es lineal. Si $n_s$ es el número de electrones por unidad de superficie
+\begin{equation}
+n_s=g_{2D}\,(\EF-E_0),\qquad k_F=\sqrt{2\pi n_s}.\label{eq:ns0}
+\end{equation}
+
+\conexiones
+La fórmula \eqref{eq:ns0} será la que permita leer la densidad del gas bidimensional en el diagrama de bandas \ver{r_sub}. El caso opuesto al degenerado aparece cuando el nivel de Fermi queda por debajo de $E_0$.
+
+\preguntas
+\preg{¿Cómo puede existir un gas 2D en un mundo de tres dimensiones?}{Basta con que el confinamiento en la tercera dirección separe tanto los niveles que solo el primero esté ocupado. El electrón conserva extensión en esa dirección, pero no puede cambiar de estado en ella \ver{subbanda}.}
+
+\concepto{nodeg}{Límite no degenerado}
+\definicion
+El \key{límite no degenerado} es el régimen en el que la ocupación de todos los estados es mucho menor que 1. Ocurre cuando $\EF$ está varios $\kT$ por debajo del primer estado disponible, $E_0-\EF\gg\kT$.
+
+\elementos{Aproximación de Boltzmann}
+En esas condiciones la exponencial de \eqref{eq:fd} es muy grande y el $+1$ del denominador puede despreciarse
+\begin{equation}
+f(E)\approx\ee^{-(E-\EF)/\kT}.
+\end{equation}
+El principio de exclusión deja de notarse, porque es muy improbable que dos electrones coincidan en el mismo estado.
+
+\propiedades{Densidad efectiva de estados}
+Se sustituye esta aproximación y la densidad de estados \eqref{eq:g3}, medida desde $E_0$, en la integral de la densidad. Con el cambio $x=(E-E_0)/\kT$ aparece $\int_0^\infty\sqrt x\,\ee^{-x}\dd x=\sqrt\pi/2$, y el resultado es
+
+\begin{formula}{Densidad en el límite no degenerado}
+\begin{equation}n=N_c\,\ee^{-(E_0-\EF)/\kT},\quad N_c=2\Big(\frac{m\kT}{2\pi\hbar^2}\Big)^{3/2}\label{eq:nc}\end{equation}
+\end{formula}
+
+Todo ocurre como si, en lugar de un continuo, hubiera $N_c$ estados por unidad de volumen situados en $E_0$. Por eso $N_c$ se llama \key{densidad efectiva de estados}. Puede escribirse como $N_c=2/\Lambda^3$, donde $\Lambda=(2\pi\hbar^2/m\kT)^{1/2}$ es la longitud de onda térmica.
+
+\conexiones
+La condición $n\ll N_c$ equivale a que $\Lambda$ sea menor que la distancia media entre electrones, que es el criterio de validez de la estadística clásica. Este límite describe los electrones de un semiconductor \ver{intrinseco}. Ya se sabe cómo se llenan los estados, y falta encontrar las energías que tiene un electrón dentro de un cristal.
+
+\preguntas
+\preg{¿Cuándo deja de valer?}{Cuando $\EF$ se acerca a menos de unos $3\kT$ de $E_0$. En ese caso la integral completa se evalúa numéricamente, y es la que usan los cálculos de la parte 6.}
+
+\begin{cadena}[Síntesis de la parte]
+Reservorio con $T$ y $\mu$ \flecha probabilidad $\ee^{-\beta(E-\mu N)}$ \flecha estados independientes \flecha ocupación $f(E)$ \flecha recuento $g(E)$ \flecha densidad $n=\int gf\,\dd E$.
+\end{cadena}
+
+\anexo
+\ejer{1. Electrones activos.} Se pide la fracción de electrones de un metal que puede absorber energía térmica a 300 K con $\EF=7$ eV. Solo participan los que están a unos $\kT=0.026$ eV de $\EF$. La densidad de estados es $g(\EF)=3n/2\EF$, y la fracción es $g(\EF)\kT/n=3\kT/2\EF\approx0.006$. Menos del 1\porc{} de los electrones contribuye al calor específico.
+
+\ejer{2. Gas bidimensional en GaAs.} En GaAs los electrones se comportan como si su masa fuera $0.067\,m$, algo que se justifica en \ver{masa}. La fórmula \eqref{eq:g2} da $g_{2D}=2.80\times10^{10}$ cm$^{-2}$ meV$^{-1}$. Con $n_s=3.6\times10^{11}$ cm$^{-2}$, la energía de Fermi es $n_s/g_{2D}=13$ meV, que corresponde a 150 K. A 4,2 K el gas está muy degenerado.
+
+\ejer{3. Ocupación lejos del nivel de Fermi.} A 300 K, un estado situado 0,3 eV por encima de $\EF$ tiene $f=1/(\ee^{0.3/0.02585}+1)=9.1\times10^{-6}$. La aproximación de Boltzmann da el mismo valor con un error relativo de $10^{-5}$.
+\end{multicols}

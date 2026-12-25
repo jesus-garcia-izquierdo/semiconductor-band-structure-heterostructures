@@ -1,0 +1,278 @@
+\parte{3}{Electrons in a periodic potential}
+\autoalto
+\noindent\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{1}{Periodic potential: symmetry}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=.62cm]
+\draw[cur,cest]plot[domain=0:7.4,samples=140](\x,{-.75-.65*cos(360*\x/1.48)});
+\foreach\x in{0,1.48,2.96,4.44,5.92,7.4}\node[circle,fill=cofe,inner sep=1.6pt]at(\x,-1.75){};
+\draw[<->](1.48,.25)--(2.96,.25);\node[above]at(2.22,.2){$a$};\node[left]at(-.05,-.6){\cam{$U$}};
+\end{tikzpicture}\end{adjustbox}\par
+\fm{U(\vr+\vR)=U(\vr)}\par\raggedright
+$\vR$ is any vector that leads from one point to an equivalent one of the lattice.
+\end{blq}\vfill
+\begin{blq}{2}{Reciprocal lattice: definition}
+The vectors $\vG$ satisfy $\ee^{\ii\vG\cdot\vR}=1$. In one dimension $G=2\pi n/a$. A periodic function contains only waves with those vectors,
+\[U(\vr)=\sum_\vG U_\vG\,\ee^{\ii\vG\cdot\vr}.\]
+\key{Brillouin zone}: vectors $\vk$ closer to $\vG=0$ than to any other. In 1D, $-\pi/a<k\le\pi/a$.
+\end{blq}\vfill
+\begin{blq}{3}{Bloch's theorem: statement}
+\[\psi_{n\vk}(\vr)=\ee^{\ii\vk\cdot\vr}\,u_{n\vk}(\vr),\qquad u_{n\vk}(\vr+\vR)=u_{n\vk}(\vr)\]
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=.62cm]
+\draw[gui]plot[domain=0:7.4,samples=80](\x,{cos(48.6*\x)});
+\draw[line width=.9pt,cdem]plot[domain=0:7.4,samples=260](\x,{cos(48.6*\x)*(.62+.38*cos(360*\x/1.48))});
+\foreach\x in{0,1.48,2.96,4.44,5.92,7.4}\node[circle,fill=cofe,inner sep=1.4pt]at(\x,-1.35){};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Plane wave (grey) modulated with the period of the lattice. The energy is labelled by the band $n$ and the vector $\vk$, $E_n(\vk)$.
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{4}{Origin of the gap: two limits}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\draw[eje](-1.55,0)--(1.65,0)node[below]{$k$};
+\draw[gui]plot[domain=-1.4:1.4](\x,{.62*\x*\x});
+\draw[cur,cdem]plot[domain=-1.4:1.4,samples=60](\x,{.5*(.62*\x*\x+.62*(2.8-abs(\x))^2)-sqrt((.5*(.62*\x*\x-.62*(2.8-abs(\x))^2))^2+.09)});
+\draw[cur,cdem]plot[domain=.72:1.4,samples=40](\x,{.5*(.62*\x*\x+.62*(2.8-abs(\x))^2)+sqrt((.5*(.62*\x*\x-.62*(2.8-abs(\x))^2))^2+.09)});
+\draw[cur,cdem]plot[domain=-1.4:-.72,samples=40](\x,{.5*(.62*\x*\x+.62*(2.8-abs(\x))^2)+sqrt((.5*(.62*\x*\x-.62*(2.8-abs(\x))^2))^2+.09)});
+\node[align=center]at(0,-.65){\textbf{nearly free}\\$E_g=2|U_G|$};\node[right]at(1.42,1.2){gap};
+\end{scope}
+\begin{scope}[xshift=3.6cm]
+\foreach\x in{0,.35,.7,1.05,1.4}{\draw[cdem,line width=.9pt](\x-.13,.6)--(\x+.13,.6);\draw[cdem,line width=.9pt](\x-.13,2)--(\x+.13,2);}
+\draw[fl](1.75,1.3)--(2.25,1.3);\fill[cdem!28](2.4,.35)rectangle(3.5,.85);\fill[cdem!28](2.4,1.55)rectangle(3.5,2.45);
+\draw[cdem](2.4,.35)rectangle(3.5,.85);\draw[cdem](2.4,1.55)rectangle(3.5,2.45);\node at(2.95,1.2){gap};
+\node[align=center]at(1.75,-.65){\textbf{tight binding}\\$W=4t$};
+\end{scope}
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+The same result is reached from the free wave perturbed by the lattice and from the atomic level broadened by \key{tunnelling}.
+\end{blq}\vfill
+\begin{blq}{5}{Kronig-Penney model: band condition}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=.8cm]
+\draw[cur,cest](0,0)--(1,0)--(1,1)--(1.5,1)--(1.5,0)--(2.9,0)--(2.9,1)--(3.4,1)--(3.4,0)--(4.8,0)--(4.8,1)--(5.3,1)--(5.3,0)--(6.3,0);
+\draw[<->](1.5,-.22)--(2.9,-.22);\node[below]at(2.2,-.2){$w$};\draw[<->](2.9,-.22)--(3.4,-.22);\node[below]at(3.15,-.2){$b$};\draw[<->](6.6,0)--(6.6,1);\node[right]at(6.6,.5){$V_0$};
+\end{tikzpicture}\end{adjustbox}\par
+\[\cos kd=f(E),\qquad d=w+b\]\raggedright
+Since $|\cos kd|\le1$, energies with $|f(E)|>1$ are forbidden.
+\end{blq}\vfill
+\begin{blq}{6}{Tight binding: band of a chain}
+\fm{E(k)=E_0-2t\cos ka}\ \ Width $4t$. The amplitude $t$ decays with the separation between wells as $\ee^{-\kappa b}$. Close wells, wide band. Distant wells, discrete level.
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{7}{Effective mass: curvature of the band}
+\[\frac1{m^*}=\frac1{\hbar^2}\frac{\dd^2E}{\dd k^2}\qquad E\approx\EC+\frac{\hbar^2k^2}{2m^*}\]
+Strongly curved band, small mass. In GaAs $m^*=0.067\,m$. Near the minimum the \ele{electron} responds to a force as if it were free with that mass.
+\end{blq}\vfill
+\begin{blq}{8}{Filling of bands: capacity}
+A crystal of $N_{\rm cel}$ cells has $N_{\rm cel}$ vectors $\vk$ in the Brillouin zone. With spin, \key{each band holds 2 electrons per cell}. A full band does not conduct, since for each electron with velocity $v$ there is another with $-v$ and none can change state.
+\end{blq}\vfill
+\begin{blq}{9}{Classification of solids: position of the Fermi level}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=.98cm]
+\foreach\x/\t in{0/metal,2.1/semimetal,4.2/semiconductor,6.3/insulator}\node at(\x+.7,-.35){\textbf{\t}};
+\fill[cdem!38](0,0)rectangle(1.4,.7);\draw(0,0)rectangle(1.4,1.4);\draw[cpre,line width=1pt](-.1,.7)--(1.5,.7);
+\fill[cdem!38](2.1,0)rectangle(2.8,1);\draw(2.1,0)rectangle(2.8,1.15);\fill[cdem!38](2.8,.85)rectangle(3.5,1);\draw(2.8,.85)rectangle(3.5,2);\draw[cpre,line width=1pt](2,1)--(3.6,1);
+\fill[cdem!38](4.2,0)rectangle(5.6,.9);\draw(4.2,0)rectangle(5.6,.9);\draw(4.2,1.3)rectangle(5.6,2.1);\draw[cpre,line width=1pt](4.1,1.1)--(5.7,1.1);
+\fill[cdem!38](6.3,0)rectangle(7.7,.6);\draw(6.3,0)rectangle(7.7,.6);\draw(6.3,1.85)rectangle(7.7,2.2);\draw[cpre,line width=1pt](6.2,1.2)--(7.8,1.2);
+\end{tikzpicture}\end{adjustbox}\par\raggedright\vspace{.5mm}
+In blue, states occupied at $T=0$. Golden line, \niv{Fermi level}. Semiconductor and insulator differ only in the size of the gap.
+\end{blq}\vfill
+\begin{blq}{10}{Bands: what changes from the free electron}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|l}
+free electron&electron in a crystal\\\hline
+plane wave&Bloch wave\\
+$E=\hbar^2k^2/2m$&$E_n(\vk)$, with gaps\\
+mass $m$&effective mass $m^*$\\
+$\vk$ unlimited&$\vk$ in the Brillouin zone\\
+\end{tabular}\end{adjustbox}
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{red}{Crystal lattice}
+\definicion
+A \key{crystal lattice} is the infinite set of points obtained by repeating a unit cell through translations. Two points that differ by a lattice vector $\vR$ are physically identical.
+
+In part 2 the potential $U$ was taken as zero. In a crystal it is created by the \ion{ions} \ver{adiabatica} together with the mean density of electrons \ver{campomedio}, and both repeat from cell to cell. Therefore
+\begin{equation}
+U(\vr+\vR)=U(\vr).\label{eq:periodo}
+\end{equation}
+
+\elementos{Reciprocal lattice and Brillouin zone}
+A periodic function can be written as a sum of plane waves, but only of those that have the same period. The wave $\ee^{\ii\vG\cdot\vr}$ does not change on adding $\vR$ if $\ee^{\ii\vG\cdot\vR}=1$. The vectors $\vG$ that satisfy this for every $\vR$ form the \key{reciprocal lattice}. In a chain of period $a$ they are $G=2\pi n/a$, with $n$ an integer.
+
+The \key{Brillouin zone} is the region of the space of vectors $\vk$ closer to the origin than to any other $\vG$. In the chain it is the interval between $-\pi/a$ and $\pi/a$.
+
+\propiedades{Number of vectors in the zone}
+The allowed vectors $k$ are separated by $2\pi/L$ \ver{libre}. The Brillouin zone of a chain of length $L=N_{\rm cel}\,a$ holds $(2\pi/a)/(2\pi/L)=N_{\rm cel}$ of them. There are as many vectors $\vk$ as cells, and this is true in any dimension.
+
+\conexiones
+The symmetry \eqref{eq:periodo} is all that is needed to know the form of the states, without knowing the value of $U$. That is the content of Bloch's theorem.
+
+\preguntas
+\preg{Are real crystals periodic?}{Only approximately, because they have surfaces, impurities and vibrations. These are treated afterwards as corrections to the perfect crystal.}
+
+\concepto{bloch}{Bloch's theorem}
+\definicion
+\key{Bloch's theorem} states that the states of an electron in a periodic potential are plane waves multiplied by a function with the periodicity of the lattice.
+
+\begin{formula}{Bloch function}
+\begin{equation}\psi_{n\vk}(\vr)=\ee^{\ii\vk\cdot\vr}\,u_{n\vk}(\vr),\quad u_{n\vk}(\vr+\vR)=u_{n\vk}(\vr)\label{eq:bloch}\end{equation}
+\end{formula}
+
+\elementos{Symmetry argument}
+Let $\hat T_\vR$ be the operator that translates the function by a vector $\vR$. The kinetic energy does not change under translation and neither does $U$, by \eqref{eq:periodo}, so $\hat T_\vR$ commutes with $\hat h$. Two operators that commute have common eigenstates, and the states of definite energy can be chosen so that
+\[\hat T_\vR\psi(\vr)=\psi(\vr+\vR)=c(\vR)\,\psi(\vr).\]
+The probability $|\psi|^2$ must be equal at equivalent points, hence $|c(\vR)|=1$. In addition, translating by $\vR$ and then by $\vR'$ is translating by $\vR+\vR'$, hence $c(\vR)c(\vR')=c(\vR+\vR')$. The only function that satisfies both conditions is $c(\vR)=\ee^{\ii\vk\cdot\vR}$. It follows that $u=\ee^{-\ii\vk\cdot\vr}\psi$ is periodic.
+
+\propiedades{Energy bands}
+Inserting \eqref{eq:bloch} in the Schrödinger equation leaves, for each $\vk$, a problem in a single cell. A problem in a finite region has discrete levels, numbered $n=1,2,\dots$. As $\vk$ varies, each level shifts continuously and covers an interval of energies. That interval is a \key{band}, and the function $E_n(\vk)$ is called the \key{band structure}.
+
+The vectors $\vk$ and $\vk+\vG$ describe the same state, because $\ee^{\ii\vG\cdot\vR}=1$. It is enough to consider the $\vk$ of the Brillouin zone.
+
+\conexiones
+The index $\alpha$ of the \verc{ideal} now has a definite content, $\alpha=(n,\vk,\sigma)$. The theorem does not say which energies appear. To find them we study a limit of weak potential, a model with an exact solution and a limit of strong potential.
+
+\preguntas
+\preg{Why does a perfect crystal have no resistance?}{Bloch functions are stationary states extended over the whole crystal. An electron in one of them moves indefinitely without being scattered. Resistance comes from whatever breaks the periodicity.}
+
+\concepto{casilibre}{Nearly free electron}
+\definicion
+The \key{nearly free electron} model studies a periodic potential so weak that it can be treated as a perturbation of the free electron.
+
+\elementos{Mixing of two waves}
+The potential contains only waves with vectors $G$, so it couples the wave $k$ only with the waves $k-G$. The coupling has little effect if the two energies are very different. They are equal when $k^2=(k-G)^2$, that is, at $k=G/2$. That point is the edge of the Brillouin zone.
+
+Near the edge it is enough to keep those two waves. We call $E_1=\hbar^2k^2/2m$ and $E_2=\hbar^2(k-G)^2/2m$. The Hamiltonian is a matrix of dimension 2 whose off-diagonal element is the component $U_G$ of the potential
+\[\begin{pmatrix}E_1&U_G\\U_G^*&E_2\end{pmatrix}.\]
+Its eigenvalues are
+\begin{equation}
+E_\pm=\frac{E_1+E_2}2\pm\sqrt{\Big(\frac{E_1-E_2}2\Big)^2+|U_G|^2}.\label{eq:dosniveles}
+\end{equation}
+
+\propiedades{Opening of the gap}
+At the zone edge $E_1=E_2$, and the difference between the two solutions is
+\begin{equation}
+E_g=E_+-E_-=2|U_G|.
+\end{equation}
+There is no state between $E_-$ and $E_+$. That forbidden interval is called a \key{gap}. Far from the edge the root reduces to $|E_1-E_2|/2$ and the free electron is recovered.
+
+\grafica{nfe}{Bands for $a=0.4$ nm and $U_G=0.6$ eV, computed with nine plane waves. Dashed, the free electron. The gap of 1.20 eV coincides with $2|U_G|$.}
+
+The states at the edge are standing waves, $\cos(\pi x/a)$ and $\sin(\pi x/a)$. For an attractive potential, the first concentrates the charge on the ions and has the lower energy. The second concentrates it between them. The gap is the difference in potential energy between the two distributions.
+
+\conexiones
+The condition $k=G/2$ is the Bragg reflection condition for waves in a crystal. The result was obtained for weak potentials, and the \verc{kp} shows that gaps also appear when they are not weak.
+
+\preguntas
+\preg{Does a gap require a strong potential?}{Not in one dimension, where any periodic potential opens it. In two and three dimensions the gaps of different directions appear at different energies, and if the potential is weak the bands overlap.}
+
+\concepto{kp}{Kronig-Penney model}
+\definicion
+The \key{Kronig-Penney model} is a periodic sequence of rectangular wells of width $w$ separated by barriers of height $V_0$ and width $b$. It can be solved exactly for any strength of the potential.
+
+\elementos{Matching conditions}
+For an energy $E<V_0$, the solution is a combination of $\ee^{\pm\ii qx}$ in the well and of $\ee^{\pm\kappa x}$ in the barrier, with
+\begin{equation}
+q=\frac{\sqrt{2mE}}\hbar,\qquad\kappa=\frac{\sqrt{2m(V_0-E)}}\hbar.\label{eq:qk}
+\end{equation}
+There are four coefficients to determine. The function and its derivative must be continuous at the entrance of the barrier, which gives two equations. Bloch's theorem relates the end of each cell to its beginning through the factor $\ee^{\ii kd}$, with $d=w+b$, and gives another two. The system is homogeneous and has a non-zero solution only if its determinant vanishes. That condition is
+\begin{equation}
+\cos kd=\cos qw\cosh\kappa b+\frac{\kappa^2-q^2}{2q\kappa}\sin qw\sinh \kappa b.\label{eq:kp}
+\end{equation}
+
+\propiedades{Allowed and forbidden energies}
+The right-hand side of \eqref{eq:kp} is a function $f(E)$ that is computed directly. If $|f(E)|\le1$ there is a real $k$ and the energy is allowed. If $|f(E)|>1$ no real $k$ satisfies the equation and the energy is forbidden.
+
+\grafica{kp}{GaAs wells of 5 nm and Al$_{0.3}$Ga$_{0.7}$As barriers of 2 nm, with $V_0=243$ meV and mass $0.067\,m$. Left, the function $f(E)$. Right, the resulting bands.}
+
+The first band extends from 54 to 123 meV and the second from 233 to 488 meV, with a gap of 110 meV between them. The second band lies above $V_0$ almost entirely. Gaps, therefore, also appear for electrons that pass over the barriers.
+
+\conexiones
+A structure with alternating layers of two semiconductors is called a \key{superlattice} and realises this model almost literally \ver{heteroestructura}. When the barrier is wide, the penetration $\ee^{-\kappa b}$ is small and the tight-binding limit is reached.
+
+\preguntas
+\preg{What happens if $E>V_0$?}{The constant $\kappa$ becomes imaginary and the hyperbolic functions become trigonometric. Equation \eqref{eq:kp} remains valid.}
+
+\concepto{fuerte}{Tight-binding model}
+\definicion
+The \key{tight-binding model} starts from states localised on each atom or in each well, and lets the electron pass from one to the next by tunnelling. It is the limit opposite to that of the nearly free electron.
+
+\elementos{Site energy and hopping amplitude}
+Let $\ket j$ be the state localised at site $j$. There are two parameters. The site energy $E_0$ is that of the isolated well. The \key{hopping amplitude} $t$ measures the overlap with the neighbouring site. The equation for the amplitude $c_j$ of finding the electron at site $j$ is
+\[E\,c_j=E_0c_j-t\,(c_{j-1}+c_{j+1}).\]
+Bloch's theorem requires $c_j=\ee^{\ii kja}$. Substituting and dividing by $c_j$, the sum $\ee^{-\ii ka}+\ee^{\ii ka}=2\cos ka$ appears, and
+\begin{equation}
+E(k)=E_0-2t\cos ka.\label{eq:tb}
+\end{equation}
+
+\propiedades{Band width}
+The energy varies between $E_0-2t$ and $E_0+2t$. The band width is $W=4t$, proportional to the ease with which the electron hops. Since the wave function decays in the barrier as $\ee^{-\kappa x}$, the overlap, and $W$ with it, decays as $\ee^{-\kappa b}$.
+
+\grafica{mini}{First band of the wells of the previous figure as the barrier width changes. Left, its edges. Right, its width on a logarithmic scale, compared with $\ee^{-\kappa b}$.}
+
+With $b=2$ nm the band is 69 meV wide and with $b=10$ nm only 0.9 meV. The fit of the slope for $b\ge4$ nm gives 0.533 nm$^{-1}$, against $\kappa=0.532$ nm$^{-1}$ computed with \eqref{eq:qk} for the level of the isolated well, at 82 meV. A discrete level becomes a band when the wells are brought together.
+
+\conexiones
+At the bottom of the band \eqref{eq:tb} is a parabola, like the energy of the free electron \eqref{eq:libre}, but with a different curvature. That difference is summarised in a single number, the \verc{masa}.
+
+\preguntas
+\preg{How many states does the band have?}{As many as sites, multiplied by 2 because of spin. When $N$ wells are brought together their $N$ levels separate, but no state is created or destroyed.}
+
+\concepto{masa}{Effective mass}
+\definicion
+The \key{effective mass} $m^*$ is the mass that a free electron would have with the same relation between energy and wave vector as the electron of the crystal near a band extremum.
+
+\elementos{Expansion around a minimum}
+Every smooth function is a parabola near a minimum, because the first derivative vanishes. If the minimum is at $k=0$ and has energy $\EC$
+\[E(k)\approx\EC+\frac12\frac{\dd^2E}{\dd k^2}\Big|_0k^2.\]
+Comparing with $\hbar^2k^2/2m^*$ one identifies
+\begin{equation}
+\frac1{m^*}=\frac1{\hbar^2}\frac{\dd^2E}{\dd k^2}.\label{eq:masa}
+\end{equation}
+
+\ejemplo{Tight binding}
+In \eqref{eq:tb}, $\cos ka\approx1-k^2a^2/2$, hence $E\approx E_0-2t+ta^2k^2$ and $m^*=\hbar^2/2ta^2$. Difficult hopping gives a narrow band and a large mass.
+
+\propiedades{Dynamics}
+A wave packet moves with the group velocity $v=\hbar^{-1}\dd E/\dd k$. A force $F$ does work $Fv$ per unit time, which must equal $\dd E/\dd t=\hbar v\,\dd k/\dd t$. The equality gives $\hbar\,\dd k/\dd t=F$. Differentiating the velocity
+\[\frac{\dd v}{\dd t}=\frac1{\hbar^2}\frac{\dd^2E}{\dd k^2}F=\frac F{m^*}.\]
+The electron obeys Newton's second law with mass $m^*$. The forces of the crystal are already contained in it, and $F$ is only the external force.
+
+All the results of the free electron remain valid near a band edge if $m$ is replaced by $m^*$ and the energy is measured from $\EC$. This applies in particular to the densities of states \eqref{eq:g3} and \eqref{eq:g2}.
+
+\conexiones
+With this substitution the \verc{libre} is recovered without forgetting the lattice. In GaAs $m^*=0.067\,m$. To know whether a solid conducts, it remains to find out how many of its bands are full.
+
+\preguntas
+\preg{Can it be negative?}{Yes. At a maximum of the band the second derivative is negative. That case is better described by means of holes \ver{hueco}.}
+
+\concepto{clasif}{Metal, insulator and semiconductor}
+\definicion
+A solid is a \key{metal} if at zero temperature it has some partially filled band, and an \key{insulator} if all its bands are completely full or completely empty. A \key{semiconductor} is an insulator with a gap small enough for temperature or impurities to provide mobile electrons.
+
+\elementos{Filling of the bands}
+The Brillouin zone contains one vector $\vk$ per cell \ver{red}. With the two spin orientations, each band holds \key{two electrons per cell}. The number of valence electrons per cell determines how many bands are filled.
+
+The last full band is called the \hue{valence band} and its maximum energy is $\EV$. The first empty one is the \ele{conduction band} and its minimum energy is $\EC$. The gap is $E_g=\EC-\EV$.
+
+\propiedades{Conduction of a full band}
+For a current to exist, the field must alter the distribution of electrons among the states. In a partially filled band there are empty states at an arbitrarily close energy, and any field occupies them. In a full band none is available. The sum of velocities is zero, since $E(\vk)=E(-\vk)$ implies $v(-\vk)=-v(\vk)$, and it remains so when the field is applied.
+
+With an odd number of electrons per cell there is always a half-filled band and the solid is a metal, like sodium. With an even number it can be an insulator, unless two bands overlap in energy. If the overlap is small it is called a \key{semimetal}, like bismuth.
+
+\begin{cuidado}
+The rule is based on independent electrons. Some solids with an odd number of electrons per cell are insulators because of the repulsion that the mean field neglects. They are the Mott insulators, for example La$_2$CuO$_4$.
+\end{cuidado}
+
+\conexiones
+In the language of the \verc{dos}, a metal satisfies $g(\EF)\neq0$ and an insulator has $\EF$ inside a gap. Silicon, with $E_g=1.12$ eV at 300 K, and GaAs, with 1.42 eV, are semiconductors. The next part is devoted to them.
+
+\preguntas
+\preg{Where is the boundary between semiconductor and insulator?}{There is no exact value. It is usually placed around 3 eV, but materials such as GaN, with 3.4 eV, or doped diamond are used as semiconductors.}
+
+\begin{cadena}[Summary of the part]
+Periodic lattice \flecha Bloch functions \flecha bands $E_n(\vk)$ separated by gaps \flecha effective mass at the edges \flecha filling with two electrons per cell and band \flecha metal or insulator.
+\end{cadena}
+
+\anexo
+\ejer{1. Gap of a chain.} A chain of period $a=0.4$ nm has a potential $U(x)=2U_1\cos(2\pi x/a)$ with $U_1=0.6$ eV. Since $2\cos\theta=\ee^{\ii\theta}+\ee^{-\ii\theta}$, the component of the first vector $G$ is $U_1$. The gap is $2U_1=1.2$ eV and is centred around $\hbar^2(\pi/a)^2/2m=2.35$ eV.
+
+\ejer{2. Effective mass of a superlattice.} With barriers of 6 nm the first band of the superlattice has width $W=4t=7.7$ meV and period $d=11$ nm. The mass in the growth direction is $m^*=\hbar^2/2td^2$. With $\hbar^2/2m=0.0381$ eV nm$^2$ one obtains $m^*/m=0.0381/(0.00193\times121)=0.16$, more than twice that of bulk GaAs. Crossing the barriers hinders the motion, and the electron responds with a larger mass.
+
+\ejer{3. Classification by counting.} Magnesium has two valence electrons per atom, and its cell contains two atoms. Its four electrons would exactly fill two bands. It is a metal, and it follows that its bands overlap. Silicon has eight valence electrons per cell, two atoms with four each, and fills four bands. It is a semiconductor because there is a gap above them.
+\end{multicols}

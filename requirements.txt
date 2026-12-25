@@ -1,0 +1,5 @@
+# Librerías necesarias: pip install -r requirements.txt
+numpy>=1.24     # arrays y álgebra
+scipy>=1.11     # autovalores, sistemas en banda y funciones especiales
+matplotlib>=3.8 # gráficas
+pillow>=10      # animación GIF

@@ -1,0 +1,297 @@
+\parte{6}{Results}
+\autoalto
+\noindent\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{1}{Reference structure: layers}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\sffamily\scriptsize}]
+\foreach\y/\h/\c/\t/\d in{0/.55/cdem!14/GaAs/10 nm,-1.1/1.1/cofe!20/{Al$_{0.3}$Ga$_{0.7}$As with $10^{18}$ cm$^{-3}$ of Si}/30 nm,-1.85/.75/cofe!7/{Al$_{0.3}$Ga$_{0.7}$As, spacer}/20 nm,-3.05/1.2/cdem!14/GaAs/500 nm}{\filldraw[fill=\c,draw=gris!60](0,\y)rectangle++(5.4,\h);\node at(2.7,\y+.5*\h){\t};\node[right]at(5.45,\y+.5*\h){\d};}
+\draw[cdem,line width=2pt](0,-1.93)--(5.4,-1.93);\node[right]at(5.45,-2.05){\ele{2D gas}};
+\draw[eje](-.4,.55)--(-.4,-3.05)node[left]{$z$};\node[above]at(2.7,.52){surface};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Temperature 4.2 K. \niv{$\EF$} is taken as the origin of energies.
+\end{blq}\vfill
+\begin{blq}{2}{Band diagram: reading by layers}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|l|l}
+layer&charge&shape of $\EC$\\\hline
+cap&zero&falling line, 355 kV/cm\\
+doped&\ion{$+eN_D$}&parabola, minimum 26 meV above \niv{$\EF$}\\
+spacer&zero&rising line, 70 kV/cm\\
+interface&&jump of 243 meV\\
+GaAs&\ele{2D gas}&well, bottom 61 meV below \niv{$\EF$}\\
+\end{tabular}\end{adjustbox}
+\end{blq}\vfill
+\begin{blq}{3}{Distribution of electrons: three destinations}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=.078cm,y=1cm]
+\fill[gris!45](0,0)rectangle(84.4,.5);\fill[cdem](84.8,0)rectangle(96.5,.5);\fill[cofe!50](96.9,0)rectangle(100.3,.5);
+\node at(42,.25){surface, 84\porc};\node[below]at(84,0){\ele{2D gas}, 12\porc};\node[above]at(93,.5){substrate, 3\porc};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Of the $3.00\times10^{12}$ \ele{electrons} per cm$^2$ released by the \ion{donors}, only one in eight reaches the gas.
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{4}{Two-dimensional gas: values at 4.2 K}
+\centering\renewcommand\arraystretch{1.3}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|l}
+density&$n_s=3.63\times10^{11}$ cm$^{-2}$\\
+first level&$E_0-\EF=-13.0$ meV\\
+second level&$E_1-\EF=+11.2$ meV\\
+mean distance to the interface&6.9 nm\\
+probability in the barrier&1.6\porc\\
+Fermi wave vector&$k_F=0.151$ nm$^{-1}$\\
+Fermi wavelength&41.6 nm\\
+Fermi velocity&$2.6\times10^5$ m/s\\
+\end{tabular}\end{adjustbox}\par\raggedright\vspace{1mm}
+A single occupied sub-band. The \ele{electrons} move only in the plane.
+\end{blq}\vfill
+\begin{blq}{5}{Checks: calculation and known limits}
+\centering\renewcommand\arraystretch{1.25}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c}
+quantity&calculation&reference\\\hline
+triangular well, $E_0$ (meV)&56.64&56.64 (Airy)\\
+jump of $\varepsilon F/e$ at the gas (10$^{11}$ cm$^{-2}$)&3.635&3.635 (Gauss)\\
+$n_s$ with mesh of 0.5 and 0.125 nm&3.634&3.635\\
+$E_0$ above the bottom of the well (meV)&47.6&48.8 (Airy)\\
+$\dd n_s/\dd V_g$ (10$^{12}$ cm$^{-2}$V$^{-1}$)&1.01&0.97 (capacitor)\\
+\end{tabular}\end{adjustbox}\par\raggedright\vspace{1mm}
+The first three must agree. The last two compare with approximate models.
+\end{blq}\vfill
+\begin{blq}{6}{Calculation: steps}
+\textbf{1.} Initial potential with classical electrons.\ \ \textbf{2.} Levels and wave functions.\ \ \textbf{3.} Poisson with the new charge.\ \ \textbf{4.} Repetition. Six iterations are enough for \cam{$\phi$} to change by less than $10^{-7}$ V.
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{7}{Gate: three regimes}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=9.2cm,y=.42cm]
+\draw[eje](-.46,0)--(.29,0)node[below left=0pt and -2pt]{$V_g$ (V)};\draw[eje](-.46,0)--(-.46,5.3)node[right]{$n_s$ (10$^{11}$ cm$^{-2}$)};
+\draw[cur,cdem](-.46,0)--(-.36,0)--(.04,4.06)--(.26,4.06);\draw[gui](.04,0)--(.04,4.06);
+\node[below]at(-.36,0){$-0.36$};\node[below]at(.04,0){0.04};\node[left]at(-.46,4.06){4.06};\draw[gui](-.46,4.06)--(.04,4.06);
+\node[right]at(-.17,1.3){linear};\node[above]at(.16,4.06){saturation};\node[above]at(-.4,.05){empty};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+This is the principle of the \key{HEMT} transistor: a small voltage opens or closes the channel.
+\end{blq}\vfill
+\begin{blq}{8}{Design: effect of each parameter}
+\centering\renewcommand\arraystretch{1.3}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|l}
+spacer, 0 to 40 nm&$n_s$ falls from 5.7 to 2.0\\
+doped layer&no gas below 23 nm\\
+&saturates from 31 nm on\\
+aluminium&saturates from $x\approx0.28$\\
+temperature, 300 K&41\porc{} in upper sub-bands\\
+\end{tabular}\end{adjustbox}\par\raggedright\vspace{.5mm}
+$n_s$ in units of $10^{11}$ cm$^{-2}$.
+\end{blq}\vfill
+\begin{blq}{9}{Result and concept it comes from}
+\centering\renewcommand\arraystretch{1.25}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|l}
+parabola in the doped layer&Poisson equation\\
+flat \niv{$\EF$}&grand-canonical ensemble\\
+levels in the well&envelope equation\\
+$n_s$ proportional to $\EF-E_0$&density of states in 2D\\
+a single sub-band&$\kT\ll E_1-\EF$\\
+\end{tabular}\end{adjustbox}
+\end{blq}\vfill
+\begin{blq}{10}{Limits of the model}
+The numbers depend on the value assumed at the surface. Exchange and correlation are not included. Si donors in AlGaAs also form deep levels, the \key{DX centres}, which reduce the available charge.
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{r_estr}{Reference structure}
+\definicion
+The \key{reference structure} is the specific sequence of layers computed in this part. It is a heterojunction with \verc{dopmod} of dimensions common in laboratories.
+
+\elementos{Layers and parameters}
+\fig{\scriptsize\renewcommand\arraystretch{1.25}\begin{tabular}{l|l|c|c}
+layer&material&thickness&$N_D$ (cm$^{-3}$)\\\hline
+cap&GaAs&10 nm&0\\
+doped&Al$_{0.3}$Ga$_{0.7}$As&30 nm&$10^{18}$\\
+spacer&Al$_{0.3}$Ga$_{0.7}$As&20 nm&0\\
+channel&GaAs&500 nm&0\\
+\end{tabular}}{Layers from the surface inwards. The cap prevents the aluminium from oxidising.}
+
+Three data are needed from the materials, the effective mass, the dielectric constant and the gap. For the alloy they are interpolated between the values of GaAs and AlAs
+\[\frac{m^*}m=0.067+0.083\,x,\qquad\varepsilon_r=12.9-2.84\,x.\]
+The discontinuity is $\Delta\EC=243$ meV \ver{heterounion}. The donor level is placed 6 meV below $\EC$, a value close to that of the hydrogenic impurity \eqref{eq:hid}. At the surface $\EC-\EF=0.62$ eV and in the substrate $0.70$ eV \ver{sp}.
+
+\propiedades{Available charge}
+The number of donors per unit area is $10^{18}\times30\times10^{-7}=3.0\times10^{12}$ cm$^{-2}$. It is the maximum number of electrons that can be shared out, and it serves to check that no solution contains more.
+
+\conexiones
+The data are introduced in the system of part 5 \ver{sp}. Since it consists of coupled non-linear equations, the solution is numerical.
+
+\preguntas
+\preg{Why 4.2 K?}{It is the temperature of liquid helium, at which transport experiments are carried out. The thermal energy, 0.36 meV, is small compared with all the others and the results are easy to interpret.}
+
+\concepto{r_metodo}{Calculation method}
+\definicion
+The \key{calculation method} is the numerical procedure that solves equations \eqref{eq:bdd}, \eqref{eq:nz} and \eqref{eq:poisson} self-consistently.
+
+\elementos{Discretisation and iteration}
+The depth $z$ is divided into points separated by a distance $h$. The second derivative of a function is approximated by $(\psi_{i+1}-2\psi_i+\psi_{i-1})/h^2$, and each differential equation becomes an algebraic system in which each point is related only to its two neighbours. The Schrödinger equation becomes the diagonalisation of a tridiagonal matrix, and the Poisson equation a linear system of the same form.
+
+Repeating the cycle without further precautions does not converge. At 4.2 K the occupation changes abruptly with $\EF-E_j$, and a small change of $\phi$ alters the density considerably. The remedy is to estimate the response in advance. If the potential varies by $\delta\phi$, the levels shift approximately by $-e\,\delta\phi$, and that variation is introduced in the density \eqref{eq:nz} while the Poisson equation is solved. The exact levels are recomputed afterwards.
+
+\propiedades{Convergence and accuracy}
+\grafica{r_conv}{Maximum change of the potential in each iteration, on a logarithmic scale. It decreases by roughly a factor 10 per iteration from the second one on.}
+
+The error of the approximation of the derivatives decreases as $h^2$. With $h$ equal to 0.5, 0.25 and 0.125 nm one obtains $n_s=3.634$, $3.635$ and $3.635\times10^{11}$ cm$^{-2}$, so the result does not depend on the mesh. The Schrödinger equation has also been checked with the \verc{triangular}. The calculation gives 56.64, 99.03 and 133.73 meV, and the exact values are 56.64, 99.03 and 133.74.
+
+\conexiones
+Once the method has been checked, the results are examined in the order of the theory. First the potential, then the charge, then the states and finally the effect of the parameters.
+
+\preguntas
+\preg{What happens far from the well?}{The levels are computed only in a window of 125 nm around the interface. Outside it there is no appreciable quantisation, and the density is obtained with the three-dimensional formula evaluated at each point.}
+
+\concepto{r_bandas}{Band diagram}
+\definicion
+The \key{band diagram} of the structure is the plot of $\EC(z)$ and $\EV(z)$ once self-consistency has been reached, together with the Fermi level.
+
+\grafica{r_bandas}{Band diagram at 4.2 K. In red, the doped layer. In grey, the spacer.}
+
+\elementos{From the surface inwards}
+It is read from left to right with the rules \eqref{eq:curv}. In the cap there is no charge and $\EC$ is a straight line. It falls 355 meV in 10 nm, which corresponds to a field of 355 kV/cm.
+
+At the first interface $\EC$ rises by $\Delta\EC=243$ meV. In the doped layer the charge is positive and uniform, and the band is a parabola that opens upwards. Its minimum is at a depth of 35 nm, 26 meV above $\EF$.
+
+In the spacer the band is again a straight line, with a field of 70 kV/cm. At the second interface it falls 243 meV and lies 61 meV \emph{below} $\EF$. It is the only place in the structure where this happens. From there it rises, first quickly and then slowly.
+
+\propiedades{Consequences}
+The donor level, 6 meV below $\EC$, lies at least 20 meV above $\EF$. That distance is more than fifty times $\kT$, and according to \eqref{eq:ND} all donors are ionised.
+
+The valence band repeats the shape of the conduction band, shifted by the gap of each material. Throughout the structure it lies far below $\EF$ and there are no holes.
+
+\conexiones
+The shape anticipated for \verc{dopmod} is confirmed point by point. The next question is where each of the released electrons has gone.
+
+\preguntas
+\preg{Why is the slope so large at the surface?}{The surface states have captured many electrons, and the resulting negative charge creates an intense field between the surface and the donors.}
+
+\concepto{r_carga}{Charge distribution}
+\definicion
+The \key{charge distribution} indicates which part of the electrons released by the donors ends up at the surface, in the well and in the substrate.
+
+\grafica{r_carga}{Top, charge density. Bottom, electric field. The field varies linearly in the doped layer, is constant where there is no charge and decreases on crossing the gas.}
+
+\elementos{Point of zero field}
+Gauss's law relates the field at a point to the charge per unit area located on one side, $\varepsilon F_z=\sigma$. In the doped layer the field changes sign at a depth of 35.3 nm. That point divides the donors into two groups.
+
+The 25.3 nm closest to the surface contain $2.53\times10^{12}$ donors per cm$^2$, whose electrons are at the surface. The remaining 4.7 nm contain $0.47\times10^{12}$, and their electrons are in the GaAs.
+
+\propiedades{Balance}
+\fig{\scriptsize\renewcommand\arraystretch{1.25}\begin{tabular}{l|c|c}
+destination&electrons (10$^{12}$ cm$^{-2}$)&fraction\\\hline
+surface&2.533&84.4\porc\\
+two-dimensional gas&0.363&12.1\porc\\
+substrate&0.103&3.4\porc\\\hline
+total&3.000&\\
+\end{tabular}}{Distribution of the released electrons. The sum coincides with the number of donors, except for rounding.}
+
+On crossing the gas, the field goes from about 65 to 14.5 kV/cm. The change of $\varepsilon F_z/e$ between both sides is $3.635\times10^{11}$ cm$^{-2}$, which is the density $n_s$ obtained independently by adding the occupations. The agreement shows that the two equations are satisfied at once.
+
+\conexiones
+This is the \verc{neutralidad}, which no longer holds at each point but does hold for the structure as a whole. The electrons of the well are the ones of interest, and their states are examined next.
+
+\preguntas
+\preg{Can the loss of so many electrons to the surface be avoided?}{It can be reduced by moving the surface away or by concentrating the donors in a single atomic layer near the spacer, which is the delta-doping technique.}
+
+\concepto{r_pozo}{Confined states}
+\definicion
+The \key{confined states} are the solutions of \eqref{eq:bdd} in the well at the interface, with energies $E_j$ and wave functions $\psi_j(z)$.
+
+\elementos{Levels and extension}
+Measured from $\EF$, the first three levels are at $-13.0$, $+11.2$ and $+27.5$ meV. Only the first lies below, and it is the only one occupied.
+
+\grafica{r_pozo}{Well at the interface and probability density of the first two states, drawn on top of the energy of each one.}
+
+The mean distance to the interface in the ground state is $\med z=6.9$ nm. The probability of finding the electron inside the AlGaAs is 1.6\porc. Although the barrier is finite, its height is enough to keep it in the GaAs.
+
+\propiedades{Comparison with the triangular well}
+To use formula \eqref{eq:airy} a field must be assigned. Each electron feels the others, some on its right and others on its left, and the representative field is the mean of the values on both sides of the gas, $(65.5+14.5)/2=40$ kV/cm. It gives 48.8 meV above the bottom of the well, against 47.6 in the full calculation. The difference is 3\porc.
+
+For the second level the formula gives 85.3 meV and the calculation 71.8, which is 16\porc{} less. That state extends to the region where the field is already weak and the well is wider than the triangle. The simple model is good for the occupied state and poor for the excited ones.
+
+\conexiones
+The result shows the role of self-consistency \ver{campomedio}. The charge of the electrons deforms the well that contains them, and thereby brings the upper levels closer. The motion in the plane completes the description.
+
+\preguntas
+\preg{Why does $E_1$ contain no electrons if it is only 11 meV away?}{Because $\kT=0.36$ meV. The occupation at $E_1$ is of order $\ee^{-31}\approx3\times10^{-14}$.}
+
+\concepto{r_sub}{Two-dimensional gas}
+\definicion
+The \key{two-dimensional gas} of the structure is the set of electrons that occupies the first sub-band, with $n_s=3.63\times10^{11}$ cm$^{-2}$.
+
+\grafica{r_sub}{Left, sub-bands in the plane, with the occupied states in thick line. Right, density of states in units of $g_{2D}$ and occupied part.}
+
+\elementos{Reading the density}
+With a single sub-band and small $\kT$, \eqref{eq:ns0} applies. The shaded rectangle of the figure has height $\EF-E_0=12.99$ meV and base $g_{2D}=2.80\times10^{10}$ cm$^{-2}$ meV$^{-1}$. Its area is $3.63\times10^{11}$ cm$^{-2}$, which is $n_s$.
+
+\propiedades{Fermi quantities}
+From $k_F=\sqrt{2\pi n_s}$ one obtains $k_F=0.151$ nm$^{-1}$. The wavelength is $2\pi/k_F=41.6$ nm, six times larger than the extension of the gas along $z$. The velocity $\hbar k_F/m^*$ is $2.6\times10^5$ m/s.
+
+The density is equivalent to one electron per square of side 17 nm, and is about four orders of magnitude lower than that of an atomic layer of a metal. Such a low density can be modified with an external field, which is impossible in a metal.
+
+\conexiones
+The condition for a \verc{subbanda} to form a two-dimensional system, $\kT\ll E_1-\EF$, is satisfied. The possibility of modifying the density leads to control by means of a gate.
+
+\preguntas
+\preg{How is it verified in the laboratory?}{With a perpendicular magnetic field. The Hall effect gives $n_s$ directly, and the oscillations of the resistance have a period in $1/B$ that also depends only on $n_s$ if there is a single sub-band.}
+
+\concepto{r_puerta}{Gate control}
+\definicion
+\key{Gate control} is the variation of $n_s$ by means of the voltage $V_g$ of a metallic electrode deposited on the surface. It is the basis of the high-electron-mobility transistor, or HEMT.
+
+\grafica{r_puerta}{Top, density of the gas against gate voltage and fitted line. Bottom, the first two levels.}
+
+\elementos{Capacitor model}
+The gate and the gas are the two plates of a capacitor. An increase $\delta n_s$ of the density requires a change of voltage with three parts. The first is the potential drop in the layers between them, $e\,\delta n_s\sum d_i/\varepsilon_i$. The second is the drop to the mean position of the gas, $e\,\delta n_s\med z/\varepsilon$. The third appears because, to accommodate more electrons, $\EF-E_0$ must grow by $\delta n_s/g_{2D}$. Altogether
+\begin{equation}
+\frac{\dd V_g}{\dd n_s}=e\Big[\sum_i\frac{d_i}{\varepsilon_i}+\frac{\med z}\varepsilon+\frac1{e^2g_{2D}}\Big].\label{eq:cap}
+\end{equation}
+The last term is called the \key{quantum capacitance} and is equivalent to moving the gas another 2.5 nm away.
+
+\propiedades{Three regimes}
+Below $V_g=-0.36$ V, the \key{threshold voltage}, $E_0$ lies above $\EF$ and there is no gas. Between $-0.36$ and $0.04$ V the density grows linearly. The computed slope is $1.01\times10^{12}$ cm$^{-2}$V$^{-1}$, and formula \eqref{eq:cap} with $\med z=7.4$ nm gives $0.97\times10^{12}$, which is 4\porc{} less.
+
+Above $0.04$ V the density stops at $4.06\times10^{11}$ cm$^{-2}$. The minimum of the band in the doped layer has fallen until the donor level reaches $\EF$. The new electrons occupy the donors instead of the well, and their charge screens the gas from the action of the gate.
+
+\conexiones
+The quantum capacitance is a direct measure of the \verc{dos} of the gas. Saturation is the freeze-out of \verc{neutralidad} limited to the doped layer. The other parameters that fix $n_s$ cannot be changed after the sample has been grown, and are studied separately.
+
+\preguntas
+\preg{Why does the same not happen in a metal?}{In a metal the term $1/e^2g$ is negligible and the added charge is minute compared with the existing one. The density changes, but in an imperceptible proportion.}
+
+\concepto{r_diseno}{Design parameters}
+\definicion
+The \key{design parameters} are the quantities chosen when the structure is grown. In each calculation one is modified and the others keep the value of the \verc{r_estr}.
+
+\elementos{Spacer, doped layer and aluminium}
+\ejemplo{Spacer}
+From 0 to 40 nm, $n_s$ decreases from 5.7 to $2.0\times10^{11}$ cm$^{-2}$. In the spacer the potential drop is proportional to its width and to the field, and the field is proportional to the transferred charge. With a limited available drop, more width implies less charge. In exchange the ions are further away and the mobility increases. A choice must be made between density and mobility.
+
+\grafica{r_diseno}{Density of the gas against each parameter, at 4.2 K and without gate voltage. In the last panel the first sub-band and the others are shown separately.}
+
+\ejemplo{Doped layer}
+Below about 23 nm all the electrons are captured at the surface and there is no gas. From there $n_s$ grows by $0.52\times10^{11}$ cm$^{-2}$ per nanometre, half of what each nanometre of donors supplies. From 31 nm on neutral donors appear and the density stops at $4.06\times10^{11}$ cm$^{-2}$.
+
+\ejemplo{Aluminium}
+With little aluminium the step $\Delta\EC$ is small and is what limits the transfer. From $x\approx0.28$ all donors are already ionised, and a higher barrier hardly changes the result.
+
+\propiedades{Effect of temperature}
+The total density of the well hardly varies, from $3.63\times10^{11}$ cm$^{-2}$ at 4.2 K to $3.39\times10^{11}$ at 300 K. Its distribution changes. The upper sub-bands contain 6\porc{} of the electrons at 77 K and 41\porc{} at 300 K. At room temperature $\kT=26$ meV is comparable to the separation between levels, and the gas is not strictly two-dimensional.
+
+In the doped layer another $0.37\times10^{11}$ electrons per cm$^2$ appear at 300 K. They form a \key{parallel channel} of low mobility that is detrimental to the transistor.
+
+\begin{cuidado}
+These values depend on the energy fixed at the surface and on the assumed depth of the donors. The trends are reliable. The numbers must be compared with measurements of each sample, especially because DX centres reduce the charge released by the donors in AlGaAs with $x\gtrsim0.2$.
+\end{cuidado}
+
+\conexiones
+The two saturations, with the gate and with the doped layer, have the same cause and the same limiting value. This analysis completes the path that began with the \verc{escenario}. All the quantities have been obtained from a Hamiltonian and an explicit list of approximations.
+
+\preguntas
+\preg{What should be changed to obtain a higher mobility?}{A wider spacer and, therefore, a lower density. The samples with the highest mobility use spacers of more than 50 nm and often place the gas in a buried well with barriers on both sides.}
+
+\begin{cadena}[Summary of the document]
+$N$ electrons and ions \flecha fixed ions and mean field \flecha independent electrons \flecha Fermi-Dirac and density of states \flecha bands and effective mass \flecha carriers, doping and band bending \flecha two materials and a well \flecha two-dimensional gas with $n_s=3.63\times10^{11}$ cm$^{-2}$.
+\end{cadena}
+
+\anexo
+\ejer{1. Estimating the density without a computer.} The field in the substrate is neglected. In the spacer the field is $en_s/\varepsilon_b$. With the doped layer at its limit, the minimum of the band is 6 meV above $\EF$, and the bottom of the well lies below $\EF$ by $\EF-E_0$ plus the confinement energy. The energy balance between both points is
+\[6+\frac{e^2n_s}{\varepsilon_b}\Big(d_s+\frac{n_s}{2N_D}\Big)=243-47-\frac{n_s}{g_{2D}}\ \text{(meV)},\]
+where $n_s/2N_D$ comes from the parabola. With $d_s=20$ nm one obtains $n_s\approx5\times10^{11}$ cm$^{-2}$, the correct order of magnitude. The computed value, $4.06\times10^{11}$, is smaller because part of the field of the spacer is produced by the charge of the substrate.
+
+\ejer{2. Voltage that empties the gas.} From $n_s=3.63\times10^{11}$ cm$^{-2}$ at $V_g=0$ and the slope $1.01\times10^{12}$ cm$^{-2}$V$^{-1}$, the threshold voltage is $-3.63/10.1=-0.36$ V, equal to that of the calculation.
+
+\ejer{3. Length of the quantum capacitance.} From \eqref{eq:cap}, the equivalent distance is $\varepsilon/e^2g_{2D}$. Substituting $g_{2D}=m^*/\pi\hbar^2$ gives $\pi\varepsilon\hbar^2/m^*e^2=a^*/4$, a quarter of the radius of the hydrogenic impurity \eqref{eq:hid}. With $a^*=10.2$ nm this is 2.5 nm.
+\end{multicols}

@@ -1,0 +1,237 @@
+\parte{1}{Sistema de N electrones}
+\autoalto
+\noindent\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{1}{Sólido cristalino: escenario}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[cpre,fill=cpre!10,line width=.8pt,rounded corners=1mm] (-2.3,.1) rectangle (-.35,1.9);\node[align=center,text width=1.8cm] at (-1.32,1){\niv{reservorio}\\$T,\ \mu$};
+\draw[gris,line width=.8pt,rounded corners=1mm] (0,-.1) rectangle (5,2.1);
+\foreach \x in {.5,1.5,2.5,3.5,4.5}\foreach \y in {.4,1.6}\node[circle,fill=cofe,inner sep=1.7pt] at (\x,\y){};
+\foreach \x/\y in {1/1.1,2.1/.9,3/1.2,4/.8,2.9/.35,1.2/1.75,4.1/1.75}\node[circle,fill=cdem,inner sep=1pt] at (\x,\y){};
+\draw[<->,line width=.8pt] (-.35,1)--(0,1);
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+\textbf{Objetos}: \ele{electrones} de valencia e \ion{iones}.\ \ \textbf{Campo}: \cam{potencial} de los iones y del exterior.\ \ \textbf{Acoplamiento}: la carga, $-e\phi$.\ \ \textbf{Observables}: energías, densidades, corriente.
+\end{blq}\vfill
+\begin{blq}{2}{Hamiltoniano: términos}
+\[\hat H=\underbrace{\hat T_e}_{\text{electrones}}+\underbrace{\hat T_I}_{\text{iones}}+\underbrace{\hat V_{eI}}_{\text{atracción}}+\underbrace{\hat V_{ee}}_{\text{repulsión}}+\underbrace{\hat V_{II}}_{\text{repulsión}}\]
+Incógnita: $\Psi(\vr_1,\dots,\vr_N;\vR_1,\dots,\vR_M)$, una función de $3(N+M)$ variables. Con 10 puntos por variable y solo 10 electrones ya son $10^{30}$ números.
+\end{blq}\vfill
+\begin{blq}{3}{Aproximaciones: orden en que se aplican}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={align=center,font=\sffamily\scriptsize}]
+\node[caja=gris,text width=6.6cm](a) at (0,0){electrones e iones, todos acoplados};
+\node[caja=cofe,text width=6.6cm](b) at (0,-1.35){\ion{iones quietos}: $N$ electrones interactuantes};
+\node[caja=cest,text width=6.6cm](c) at (0,-2.7){\cam{potencial medio}: $N$ electrones independientes};
+\node[caja=cdem,text width=6.6cm](d) at (0,-4.05){\ele{un electrón}: $\hat h\,\psi_\alpha=E_\alpha\psi_\alpha$};
+\draw[fl](a)--node[right]{adiabática, $m\ll M$}(b);\draw[fl](b)--node[right]{campo medio}(c);\draw[fl](c)--node[right]{separación de variables}(d);
+\end{tikzpicture}\end{adjustbox}
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{4}{Aproximación adiabática: escalas}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c}
+&\ele{electrones}&\ion{iones}\\\hline
+masa&$m$&$M\sim10^4$ a $10^5\,m$\\
+energía típica&1 a 10 eV&10 a 50 meV\\
+tiempo típico&$10^{-16}$ s&$10^{-13}$ s\\
+\end{tabular}\end{adjustbox}\par\raggedright\vspace{1mm}
+Los electrones responden mil veces más deprisa. Para ellos los iones están fijos en $\vR^0$ y su atracción es un potencial externo $U_I(\vr)$.
+\end{blq}\vfill
+\begin{blq}{5}{Campo medio: sustitución}
+\[\hat V_{ee}\ \longrightarrow\ \sum_i V_H(\vr_i),\qquad V_H(\vr)=\frac{e^2}{4\pi\varepsilon_0}\int\frac{n(\vr')}{|\vr-\vr'|}\,\dd^3r'\]
+Cada \ele{electrón} siente la densidad \emph{media} de los demás y no su posición instantánea. Se desprecian las correlaciones.
+\end{blq}\vfill
+\begin{blq}{6}{Autoconsistencia: ciclo}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={align=center}]
+\node[caja=cest](a) at (0,0){\cam{potencial} $U$};\node[caja=cdem](b) at (3.6,0){estados $\psi_\alpha,E_\alpha$};
+\node[caja=cpre](c) at (3.6,-1.5){ocupación $f_\alpha$};\node[caja=cdem](d) at (0,-1.5){densidad $n(\vr)$};
+\draw[fl](a)--node[above,font=\sffamily\tiny]{Schrödinger}(b);\draw[fl](b)--(c);\draw[fl](c)--(d);\draw[fl](d)--node[left,font=\sffamily\tiny]{Poisson}(a);
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Se repite hasta que el potencial de salida coincide con el de entrada.
+\end{blq}\vfill
+\begin{blq}{7}{Campo medio: lo que se pierde}
+Quedan fuera el \key{intercambio} y la \key{correlación}. Importan en magnetismo, superconductividad o aislantes de Mott. En un semiconductor corrigen los números, no el esquema de bandas.
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{8}{Sistema ideal: energía}
+\[\hat H=\sum_{i=1}^N\hat h(i)\ \Rightarrow\ E=\sum_\alpha n_\alpha E_\alpha,\qquad N=\sum_\alpha n_\alpha\]
+El problema de $N$ cuerpos se reduce a resolver \emph{una} vez la ecuación de un electrón y repartir después los $N$ electrones entre sus estados.
+\end{blq}\vfill
+\begin{blq}{9}{Determinante de Slater: dos electrones}
+\[\Psi=\frac1{\sqrt2}\begin{vmatrix}\psi_\alpha(1)&\psi_\beta(1)\\\psi_\alpha(2)&\psi_\beta(2)\end{vmatrix}\]
+Intercambiar electrones es permutar filas: cambia el signo. Si $\alpha=\beta$ hay dos columnas iguales y $\Psi=0$. Es el \key{principio de exclusión}.
+\end{blq}\vfill
+\begin{blq}{10}{Estado fundamental: ocupación}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=.52cm]
+\foreach \y in {0,...,6}\draw[gris,line width=.8pt] (0,\y)--(3,\y);
+\foreach \y in {0,...,3}{\node[circle,fill=cdem,inner sep=1.5pt] at (1.2,\y){};\node[circle,fill=cdem,inner sep=1.5pt] at (1.8,\y){};}
+\draw[gui,cpre](-.3,3.5)--(3.4,3.5);\node[anchor=west] at (3.4,3.5){\niv{$\EF$}};
+\draw[eje](-.5,-.4)--(-.5,6.6)node[left]{$E$};\node[anchor=west,align=left] at (4.2,5.3){vacíos, $n_\alpha=0$};\node[anchor=west,align=left] at (4.2,1.5){ocupados, $n_\alpha=1$\\($\uparrow$ y $\downarrow$ por nivel)};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Los $N$ electrones llenan los estados de menor energía. La última energía ocupada es la \niv{energía de Fermi}.
+\end{blq}\vfill
+\begin{blq}{11}{Sistema de N electrones: qué queda por hacer}
+\textbf{1.º} ¿Cómo se ocupan los estados a $T>0$? Parte 2.\ \ \textbf{2.º} ¿Qué energías $E_\alpha$ tiene un cristal? Parte 3.\ \ \textbf{3.º} ¿Qué ocurre al añadir \ion{dopantes} e intercaras? Partes 4 y 5.\ \ \textbf{4.º} Números de una estructura real. Parte 6.
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{escenario}{Escenario físico}
+\definicion
+El \key{escenario físico} es la descripción del sistema antes de escribir ninguna ecuación: qué objetos lo forman, qué campos actúan sobre ellos, mediante qué propiedad se acoplan a esos campos y qué magnitudes se quieren medir. Fijarlo primero evita que las hipótesis aparezcan más tarde sin justificación.
+
+El sistema de estos apuntes es un sólido cristalino macroscópico, con unas $10^{22}$ celdas por centímetro cúbico, en equilibrio a temperatura $T$ y conectado a unos contactos metálicos.
+
+\elementos{Objetos, campo, acoplamiento y observables}
+Los \key{objetos} son de dos clases. Los \ele{electrones de valencia} son fermiones idénticos de espín $1/2$, carga $-e$ y masa $m$. Los \ion{iones} son los núcleos junto con los electrones internos, que están muy ligados y no participan en la conducción.
+
+El \key{campo} es el potencial electrostático. Una parte la crean los iones y tiene la periodicidad de la red. Otra parte, que varía despacio en el espacio, la crean las impurezas, las intercaras o una tensión aplicada. El \key{acoplamiento} es la carga: un electrón situado en un punto de potencial $\phi(\vr)$ tiene energía potencial $-e\,\phi(\vr)$.
+
+Los \key{observables} son las energías permitidas, la densidad de electrones $n(\vr)$ y, a partir de ambas, la respuesta eléctrica. Los contactos actúan como \key{reservorio}, que intercambia energía y electrones con el sólido y fija su temperatura $T$ y su \niv{potencial químico} $\mu$.
+
+\propiedades{Límite termodinámico}
+Con tantas partículas, las fluctuaciones relativas de una magnitud extensiva son del orden de $1/\sqrt N\sim10^{-11}$. El valor medio de un observable coincide a todos los efectos con el resultado de una medida, y por eso basta con calcular valores medios.
+
+\conexiones
+Con los objetos y el acoplamiento ya definidos puede escribirse la energía total del sistema, que es el \verc{hamiltoniano}.
+
+\preguntas
+\preg{¿Por qué no se cuentan todos los electrones?}{Los internos forman capas cerradas con energías de cientos de eV. A las energías de interés, por debajo de unos pocos eV, no pueden cambiar de estado.}
+
+\concepto{hamiltoniano}{Hamiltoniano del sólido}
+\definicion
+El \key{hamiltoniano del sólido} es el operador energía total de todos los electrones e iones. Es el punto de partida más general, porque contiene toda la física del escenario \ver{escenario} y ninguna aproximación, salvo la de considerar velocidades no relativistas.
+
+\elementos{Energía cinética e interacción de Coulomb}
+Cada partícula aporta su energía cinética, $-\hbar^2\nabla^2/2m$ si es un electrón. Cada par de cargas $q_1,q_2$ aporta la energía de Coulomb $q_1q_2/4\pi\varepsilon_0r_{12}$. Al sumar todas las contribuciones resulta
+\begin{equation}
+\begin{aligned}\hat H=&-\sum_i\frac{\hbar^2\nabla_i^2}{2m}-\sum_I\frac{\hbar^2\nabla_I^2}{2M_I}+\sum_{i}\sum_I v_{I}(\vr_i-\vR_I)\\&+\frac12\sum_{i\neq j}\frac{e^2}{4\pi\varepsilon_0|\vr_i-\vr_j|}+\hat V_{II}\end{aligned}\label{eq:H}
+\end{equation}
+donde $i$ recorre los electrones, $I$ los iones y $v_I$ es la atracción que ejerce el ion $I$. El factor $1/2$ evita contar dos veces cada par.
+
+\propiedades{Imposibilidad de una solución directa}
+Los tres primeros términos son \key{observables de un cuerpo}: cada sumando depende de las coordenadas de un solo electrón. El cuarto es de \key{dos cuerpos}, ya que cada sumando mezcla dos electrones. Este término es el que impide separar variables.
+
+La función de onda $\Psi(\vr_1,\dots,\vr_N)$ depende de todas las coordenadas a la vez. Para almacenarla con solo 10 puntos por coordenada harían falta $10^{3N}$ números, que son $10^{30}$ para 10 electrones. Ningún ordenador puede resolver el problema directamente, y hay que simplificar el hamiltoniano con criterio físico.
+
+\conexiones
+Las dos simplificaciones que siguen atacan cada una un término de \eqref{eq:H}. La \verc{adiabatica} elimina el movimiento de los iones, y la \verc{campomedio} convierte el término de dos cuerpos en uno de un cuerpo.
+
+\preguntas
+\preg{¿Dónde está el espín?}{En \eqref{eq:H} no aparece, porque la energía de Coulomb no depende de él. Interviene al construir el estado de muchos electrones \ver{slater} y al contar estados.}
+
+\concepto{adiabatica}{Aproximación adiabática}
+\definicion
+La \key{aproximación adiabática}, o de Born-Oppenheimer, consiste en resolver el movimiento de los electrones con los iones fijos en unas posiciones dadas.
+
+Se apoya en la diferencia de masas. Un ion pesa entre $10^4$ y $10^5$ veces más que un electrón. Sobre ambos actúan fuerzas del mismo orden, así que las aceleraciones son mucho menores en los iones. Mientras un ion se desplaza una fracción apreciable de la distancia interatómica, los electrones han tenido tiempo de reajustarse muchas veces.
+
+\elementos{Potencial iónico}
+Con los iones en sus posiciones de equilibrio $\vR^0_I$, su energía cinética desaparece y $\hat V_{II}$ pasa a ser una constante. La atracción sobre cada electrón queda como un potencial externo conocido
+\begin{equation}
+U_I(\vr)=\sum_Iv_I(\vr-\vR_I^0).
+\end{equation}
+El hamiltoniano se reduce al de $N$ electrones que se repelen entre sí en presencia de $U_I$.
+
+\propiedades{Validez}
+Las energías electrónicas son del orden de 1 a 10 eV, y las de vibración de la red, de 10 a 50 meV. La aproximación es buena cuando la separación entre los niveles electrónicos relevantes es mucho mayor que la energía de vibración.
+
+Las vibraciones no se olvidan del todo. Se reintroducen después como una perturbación, la interacción electrón-fonón, que es responsable de parte de la resistividad.
+
+\conexiones
+Se ha eliminado el segundo término de \verc{hamiltoniano}. Queda la repulsión entre electrones, que es el obstáculo principal y se trata mediante el campo medio.
+
+\preguntas
+\preg{¿Los iones están realmente quietos?}{No. Vibran alrededor de $\vR_I^0$ incluso a temperatura nula. La aproximación solo afirma que los electrones se adaptan a cada posición de los iones como si fuera permanente.}
+
+\concepto{campomedio}{Aproximación de campo medio}
+\definicion
+La \key{aproximación de campo medio}, en su versión más sencilla llamada de \key{Hartree}, sustituye la repulsión instantánea entre pares de electrones por la repulsión de cada electrón con la densidad media de todos los demás.
+
+\elementos{Fluctuaciones despreciadas}
+La repulsión depende del producto de densidades en dos puntos, $\hat n(\vr)\hat n(\vr')$. Escribimos cada densidad como su valor medio más una fluctuación, $\hat n=\med n+\delta\hat n$, y multiplicamos
+\[\hat n\,\hat n'=\med{n}\hat n'+\hat n\med{n'}-\med n\med{n'}+\delta\hat n\,\delta\hat n'.\]
+La hipótesis consiste en despreciar el último término, que es el producto de dos fluctuaciones. Los dos primeros son iguales por simetría y cancelan el factor $1/2$ de \eqref{eq:H}. Lo que queda depende de las coordenadas de un solo electrón.
+
+\begin{formula}{Potencial de Hartree}
+\begin{equation}V_H(\vr)=\frac{e^2}{4\pi\varepsilon_0}\int\frac{n(\vr')}{|\vr-\vr'|}\,\dd^3r'\label{eq:VH}\end{equation}
+Es la energía de un electrón en el potencial que crea la distribución de carga $-e\,n(\vr')$.
+\end{formula}
+
+El potencial total que siente un electrón es $U=U_I+V_H$. La densidad media $n(\vr)$ que aparece en \eqref{eq:VH} se escribe sin corchetes a partir de aquí.
+
+\propiedades{Autoconsistencia}
+El potencial $V_H$ depende de la densidad, y la densidad se calcula con los estados que produce ese potencial. Ninguno de los dos se conoce de antemano. Se parte de una densidad de prueba, se calcula el potencial, se obtienen los estados y con ellos una densidad nueva. El ciclo se repite hasta que la densidad deja de cambiar, y se dice entonces que la solución es \key{autoconsistente}.
+
+En lugar de evaluar la integral \eqref{eq:VH} conviene usar la ecuación diferencial equivalente. El potencial electrostático de una densidad de carga $\rho$ cumple la \key{ecuación de Poisson}, $\nabla^2\phi=-\rho/\varepsilon_0$, con $V_H=-e\phi$.
+
+\conexiones
+Es el mismo procedimiento que en el modelo de Weiss del ferromagnetismo, donde cada espín siente la magnetización media de los demás. Aquí la magnitud media es la densidad. El resultado son electrones que ya no interactúan entre sí, es decir, un \verc{ideal}.
+
+\preguntas
+\preg{¿Qué se ha perdido?}{Dos efectos. El intercambio, que surge de la antisimetría del estado y mantiene separados los electrones de igual espín. La correlación, que es la tendencia de los electrones a evitarse por su repulsión instantánea. Ambos pueden añadirse a $U$ como un potencial adicional que depende de $n$, que es lo que hace la teoría del funcional de la densidad.}
+
+\concepto{ideal}{Sistema de N electrones no interactuantes}
+\definicion
+Un \key{sistema de $N$ electrones no interactuantes}, o sistema ideal, es aquel cuyo hamiltoniano es una suma de términos idénticos, cada uno referido a un solo electrón.
+\begin{equation}
+\hat H=\sum_{i=1}^N\hat h(i),\qquad\hat h=-\frac{\hbar^2}{2m}\nabla^2+U(\vr)\label{eq:h}
+\end{equation}
+No interactuante no quiere decir que se haya ignorado la repulsión. Su efecto medio está incluido en $U$, y el sistema es un sistema ideal ficticio que reproduce la densidad del real.
+
+\elementos{Ecuación de un electrón}
+Las soluciones de la ecuación de Schrödinger de un electrón
+\begin{equation}
+\hat h\,\psi_\alpha(\vr)=E_\alpha\,\psi_\alpha(\vr)\label{eq:uno}
+\end{equation}
+son los \key{estados de una partícula}. El índice $\alpha$ reúne todos los números cuánticos necesarios para distinguirlos, incluido el espín $\sigma=\uparrow,\downarrow$. El número de electrones que hay en el estado $\alpha$ es su \key{ocupación} $n_\alpha$.
+
+\propiedades{Aditividad de la energía}
+Al ser $\hat H$ una suma, el producto $\psi_\alpha(\vr_1)\psi_\beta(\vr_2)\cdots$ es autoestado con energía $E_\alpha+E_\beta+\cdots$. Agrupando los electrones que comparten estado
+\begin{equation}
+E=\sum_\alpha n_\alpha E_\alpha,\qquad N=\sum_\alpha n_\alpha.\label{eq:aditiva}
+\end{equation}
+Un problema con $3N$ variables se ha convertido en otro con 3. Lo mismo ocurre con cualquier observable de un cuerpo, cuyo valor total es la suma de los valores de cada estado ocupado.
+
+\conexiones
+El resultado descansa en la \verc{adiabatica} y en la \verc{campomedio}. Falta por saber qué valores puede tomar $n_\alpha$, y la respuesta está en que los electrones son indistinguibles.
+
+\preguntas
+\preg{¿Puede sumarse $E_\alpha$ para obtener la energía del sistema real?}{No exactamente. Cada $E_\alpha$ incluye la repulsión con todos los demás, y al sumarlas se cuenta dos veces cada par. La energía de Hartree es $\sum_\alpha n_\alpha E_\alpha-\frac12\int V_H\,n\,\dd^3r$. La corrección no afecta a los estados ni a las densidades.}
+
+\concepto{slater}{Determinante de Slater}
+\definicion
+Un \key{determinante de Slater} es el estado de $N$ electrones independientes que cumple la antisimetría exigida a los fermiones.
+
+El producto de estados de una partícula no sirve, porque dice qué electrón está en cada estado, y los electrones son indistinguibles. El principio de indistinguibilidad exige que, al intercambiar dos fermiones, la función de onda cambie de signo.
+
+\elementos{Construcción}
+Para dos electrones basta restar los dos productos posibles
+\[\Psi(1,2)=\frac{\psi_\alpha(1)\psi_\beta(2)-\psi_\beta(1)\psi_\alpha(2)}{\sqrt2}.\]
+Esta expresión es un determinante de dimensión 2. Para $N$ electrones
+\begin{equation}
+\Psi=\frac1{\sqrt{N!}}\begin{vmatrix}\psi_{\alpha_1}(1)&\cdots&\psi_{\alpha_N}(1)\\\vdots&&\vdots\\\psi_{\alpha_1}(N)&\cdots&\psi_{\alpha_N}(N)\end{vmatrix}.
+\end{equation}
+Cada fila corresponde a un electrón y cada columna a un estado. El factor $1/\sqrt{N!}$ normaliza la suma de los $N!$ términos.
+
+\propiedades{Principio de exclusión}
+Si dos columnas son iguales, el determinante se anula. No existe ningún estado con dos electrones en el mismo $\alpha$, luego
+\begin{equation}
+n_\alpha\in\{0,1\}.\label{eq:pauli}
+\end{equation}
+El \key{principio de exclusión de Pauli} es así una consecuencia de la antisimetría. Un determinante queda completamente descrito por la lista de ocupaciones $\ket{n_1,n_2,n_3,\dots}$, que se llama \key{estado de Fock}. Con ella no hace falta volver a escribir la función de onda.
+
+El estado de menor energía se obtiene llenando los $N$ estados más bajos. La mayor energía ocupada es la \niv{energía de Fermi} $\EF$.
+
+\conexiones
+Las ocupaciones \eqref{eq:pauli} junto con la energía aditiva \eqref{eq:aditiva} definen por completo el sistema a temperatura nula. A temperatura finita cada lista de ocupaciones aparece con cierta probabilidad, y de calcularla se encarga la \verc{macro}.
+
+\preguntas
+\preg{¿Por qué caben dos electrones en cada nivel?}{El espín forma parte del índice $\alpha$. Los estados $(\vk,\uparrow)$ y $(\vk,\downarrow)$ son distintos aunque tengan la misma energía.}
+
+\begin{cadena}[Síntesis de la parte]
+Hamiltoniano completo \flecha iones fijos \flecha repulsión media \flecha hamiltoniano separable \flecha estados de un electrón $\psi_\alpha$ con energía $E_\alpha$ \flecha ocupaciones 0 o 1.
+\end{cadena}
+
+\anexo
+\ejer{1. Degeneración.} Cuatro electrones independientes ocupan un sistema con niveles $E_1=1$, $E_2=2$ y $E_3=4$ eV, cada uno con dos estados de espín. En el estado fundamental hay dos electrones en $E_1$ y dos en $E_2$, con energía $2\cdot1+2\cdot2=6$ eV y $\EF=2$ eV. El primer estado excitado lleva un electrón de $E_2$ a $E_3$, con energía 8 eV. Hay $2\times2=4$ formas de hacerlo, según el espín del electrón que sale y el del estado al que llega.
+
+\ejer{2. Por qué falla el producto simple.} El producto $\psi_\alpha(1)\psi_\beta(2)$ da al intercambiar los electrones $\psi_\alpha(2)\psi_\beta(1)$, que no es el mismo estado cambiado de signo. Asigna además probabilidad no nula a $\alpha=\beta$, prohibida por Pauli. La combinación antisimétrica corrige ambos defectos.
+
+\ejer{3. Error del campo medio.} En un átomo de hidrógeno hay un solo electrón y no existe repulsión. Sin embargo, \eqref{eq:VH} da un valor no nulo, puesto que $n(\vr)=|\psi|^2$. El electrón se repele a sí mismo. Este error de \emph{autointeracción} es relativamente grande con un electrón y despreciable cuando la carga la aportan muchos electrones extendidos, que es el caso de un sólido.
+\end{multicols}

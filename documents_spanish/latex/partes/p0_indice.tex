@@ -1,0 +1,46 @@
+\noindent{\sffamily\bfseries\fontsize{11.5}{14}\selectfont\textcolor{gris}{Jesús García Izquierdo - \url{https://github.com/jesus-garcia-izquierdo/semiconductor-band-structure-heterostructures}}}\par\vspace{1.5mm}
+\noindent{\sffamily\bfseries\fontsize{21}{25}\selectfont\color{tinta}\asignatura}\par\vspace{1mm}\noindent\textcolor{grisc}{\rule{\linewidth}{.8pt}}\par\vspace{1mm}
+\noindent\begin{minipage}[t][166mm][t]{.535\linewidth}\vspace{0pt}
+\begin{multicols}{2}\indicegeneral\end{multicols}
+\vfill
+{\sffamily\bfseries\large Aproximaciones, por orden de aparición}\par\vspace{1.5mm}
+{\sffamily\footnotesize\renewcommand\arraystretch{1.25}\setlength\tabcolsep{1.4mm}\begin{tabular}{@{}l|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{5cm}@{}}
+aproximación&qué se desprecia&cuándo falla\\\hline
+adiabática \ver{adiabatica}&movimiento de los \ion{iones}&energías próximas a las de vibración\\
+campo medio \ver{campomedio}&fluctuaciones de la densidad&electrones muy localizados\\
+masa efectiva \ver{masa}&curvatura no parabólica de la banda&energías lejos del borde\\
+no degenerado \ver{nodeg}&exclusión entre \ele{electrones}&\niv{$\EF$} a menos de $3\kT$ de la banda\\
+envolvente \ver{envolvente}&variación del \cam{potencial} en una celda&intercaras entre materiales muy distintos\\
+cristal virtual \ver{aleacion}&desorden de la aleación&movilidad a baja temperatura\\
+\end{tabular}}
+\vspace{2mm}
+\end{minipage}\hfill\begin{minipage}[t][166mm][t]{.44\linewidth}\vspace{0pt}
+{\sffamily\bfseries\large Qué estudia cada parte}\par\vspace{2mm}
+{\hyphenpenalty=10000\sffamily\footnotesize
+\begin{tikzpicture}[x=1cm,y=1cm,tt/.style={draw=#1,fill=#1!7,rounded corners=1mm,line width=.9pt,text width=6.1cm,align=left,inner sep=1.6mm,minimum height=1.25cm},dr/.style={font=\sffamily\scriptsize,anchor=west,align=left,text width=4.7cm}]
+\node[tt=t1](a)at(0,0){\textbf{\textcolor{t1}{1 Sistema de N electrones}}\\de todos los \ele{electrones} e \ion{iones} a un solo electrón};
+\node[tt=t2](b)at(0,-1.85){\textbf{\textcolor{t2}{2 Estadística del gas}}\\cómo se ocupan los estados según \niv{$\EF$} y $T$};
+\node[tt=t3](c)at(0,-3.7){\textbf{\textcolor{t3}{3 Potencial periódico}}\\qué energías tiene un electrón en un cristal};
+\node[tt=t4](d)at(0,-5.55){\textbf{\textcolor{t4}{4 Semiconductores}}\\\ele{electrones}, \hue{huecos}, dopaje y \cam{campo}};
+\node[tt=t5](e)at(0,-7.4){\textbf{\textcolor{t5}{5 Heteroestructuras}}\\dos materiales, un pozo y un gas en dos dimensiones};
+\node[tt=t6](f)at(0,-9.25){\textbf{\textcolor{t6}{6 Resultados}}\\una estructura concreta, calculada paso a paso};
+\foreach\x/\y in{a/b,b/c,c/d,d/e,e/f}\draw[fl](\x)--(\y);
+\node[dr]at(3.75,0){\textbf{Hipótesis}: iones fijos y repulsión media.};
+\node[dr]at(3.75,-1.85){\textbf{Hipótesis}: equilibrio con un reservorio.};
+\node[dr]at(3.75,-3.7){\textbf{Hipótesis}: red perfecta e infinita.};
+\node[dr]at(3.75,-5.55){\textbf{Hipótesis}: potencial suave comparado con la celda.};
+\node[dr]at(3.75,-7.4){\textbf{Hipótesis}: el material solo varía en una dirección.};
+\node[dr]at(3.75,-9.25){\textbf{Hipótesis}: espesores y dopaje dados.};
+\end{tikzpicture}}\par\vspace{2.5mm}
+{\sffamily\bfseries\large Código de colores}\par\vspace{1mm}
+{\sffamily\small\renewcommand\arraystretch{1.2}\begin{tabular}{@{}l@{\hspace{3mm}}l@{\hspace{6mm}}l@{\hspace{3mm}}l@{}}
+\tikz\fill[cdem](0,0)rectangle(.5,.25);&\ele{Electrones}, banda de conducción&\tikz\fill[cpre](0,0)rectangle(.5,.25);&\niv{Nivel de Fermi}\\
+\tikz\fill[cing](0,0)rectangle(.5,.25);&\hue{Huecos}, banda de valencia&\tikz\fill[cest](0,0)rectangle(.5,.25);&\cam{Potencial} y campo\\
+\tikz\fill[cofe](0,0)rectangle(.5,.25);&\ion{Iones} y dopantes&&\\
+\end{tabular}}\par\vspace{2.5mm}
+{\sffamily\bfseries\large Recorrido de cada concepto}\par\vspace{1mm}
+{\sffamily\fontsize{7.3}{9}\selectfont\setlength\tabcolsep{0pt}\begin{tabular}{@{}*{4}{l@{\hspace{1.3mm}$\rightarrow$\hspace{1.3mm}}}l@{}}
+\etiq{Concepto}&\etiq{Elementos}&\etiq{Propiedades}&\etiq{Conexiones}&\etiq{Preguntas}\\[1pt]
+qué es&de qué se compone&qué se deduce&con qué enlaza&dudas y respuesta\\
+\end{tabular}}
+\end{minipage}

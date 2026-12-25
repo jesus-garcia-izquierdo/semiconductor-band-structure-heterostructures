@@ -1,0 +1,268 @@
+\parte{5}{Heteroestructuras}
+\autoalto
+\noindent\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{1}{Heterounión: tipos de alineamiento}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=.85cm]
+\foreach\x/\t in{0/I,2.7/II,5.4/III}\node at(\x+1,-.45){\textbf{tipo \t}};
+\begin{scope}[line width=1.1pt]
+\draw[cdem](0,2.1)--(1,2.1)--(1,1.6)--(2,1.6);\draw[cing](0,0)--(1,0)--(1,.35)--(2,.35);
+\draw[cdem](2.7,2.1)--(3.7,2.1)--(3.7,1.5)--(4.7,1.5);\draw[cing](2.7,.8)--(3.7,.8)--(3.7,.1)--(4.7,.1);
+\draw[cdem](5.4,2.1)--(6.4,2.1)--(6.4,.7)--(7.4,.7);\draw[cing](5.4,1.1)--(6.4,1.1)--(6.4,-.1)--(7.4,-.1);
+\end{scope}
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+\textbf{I}: \ele{electrones} y \hue{huecos} en el mismo material (GaAs/AlGaAs). \textbf{II}: cada uno en un material. \textbf{III}: la conducción de uno queda bajo la valencia del otro (InAs/GaSb).
+\end{blq}\vfill
+\begin{blq}{2}{GaAs y Al$_{0,3}$Ga$_{0,7}$As: datos}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c}
+&GaAs&Al$_{0,3}$Ga$_{0,7}$As\\\hline
+$E_g$ a 4,2 K (eV)&1,519&1,893\\
+$m^*/m$&0,067&0,092\\
+$\varepsilon_r$&12,90&12,05\\
+\end{tabular}\end{adjustbox}\par\raggedright\vspace{1mm}
+$\Delta E_g=374$ meV, repartidos en $\Delta\EC=243$ y $\Delta\EV=131$ meV. La constante de red es casi igual, y por eso crecen uno sobre otro sin defectos.
+\end{blq}\vfill
+\begin{blq}{3}{Dopaje modulado: mecanismo}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[cur,cdem](0,1.2)--(1.5,1.2)--(1.5,.2)--(3,.2);\foreach\x in{.2,.5,.8}{\draw[cofe,line width=1pt](\x-.1,1.02)--(\x+.1,1.02);\node[circle,fill=cdem,inner sep=1pt]at(\x,1.02){};}
+\node at(1.5,-.75){\textbf{antes}};\draw[fl](3.3,.6)--(3.8,.6);
+\draw[cur,cdem]plot[domain=4.1:5](\x,{.55+.9*(\x-5)^2});\draw[cur,cdem](5,.55)--(5.6,.95)--(5.6,-.35);\draw[cur,cdem]plot[domain=5.6:7.2](\x,{-.35+.9*(1-exp(-(\x-5.6)/.6))});
+\foreach\x in{4.25,4.55,4.85}\node[cofe]at(\x,.35){$+$};\foreach\x/\y in{5.68/-.12,5.75/-.04,5.7/-.2}\node[circle,fill=cdem,inner sep=1pt]at(\x+.03,\y){};
+\draw[cpre,dashed,line width=.8pt](4,.08)--(7.2,.08)node[above left]{\niv{$\EF$}};\node at(5.7,-.75){\textbf{después}};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Los \ele{electrones} pasan al GaAs, donde $\EC$ es menor. Los \ion{donadores} se quedan en el AlGaAs. El \cam{campo} entre ambos retiene a los electrones contra la intercara.
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{4}{Pozo triangular: niveles}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[eje](-.4,0)--(4.8,0)node[below]{$z$};\draw[cur,cest](0,2.5)--(0,0)--(4.2,2.5);\node[cest]at(3.6,2.45)[left]{$eFz$};
+\foreach\y/\n in{.85/0,1.48/1,2/2}{\draw[cpre,line width=.8pt](0,\y)--(1.68*\y,\y);\node[left]at(0,\y){$E_\n$};}
+\fill[cdem,opacity=.25]plot[domain=0:2.4,samples=40](\x,{.85+3.2*\x*\x*exp(-2.1*\x)})--(0,.85);\draw[cdem,line width=.9pt]plot[domain=0:2.4,samples=40](\x,{.85+3.2*\x*\x*exp(-2.1*\x)});
+\end{tikzpicture}\end{adjustbox}\par
+\fm{E_j=|a_j|\Big(\dfrac{\hbar^2}{2m^*}\Big)^{1/3}(eF)^{2/3}}\par\raggedright\vspace{1mm}
+$|a_j|=2.338;\ 4.088;\ 5.521$ son los ceros de la función de Airy. Más \cam{campo}, pozo más estrecho y niveles más altos.
+\end{blq}\vfill
+\begin{blq}{5}{Sub-bandas: energía total}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[eje](-1.7,0)--(1.8,0)node[below]{$k_\parallel$};\draw[eje](0,-.15)--(0,2.6)node[right]{$E$};
+\foreach\y in{.4,1.15,1.7}\draw[cdem,line width=.9pt]plot[domain=-1.35:1.35](\x,{\y+.55*\x*\x});
+\draw[cdem,line width=2.2pt]plot[domain=-.95:.95](\x,{.4+.55*\x*\x});\draw[cpre,dashed,line width=.8pt](-1.7,.9)--(6,.9);
+\begin{scope}[xshift=3.4cm]\draw[eje](0,0)--(2.7,0)node[below]{$g$};\draw[eje](0,-.15)--(0,2.6)node[right]{$E$};\fill[cdem!30](0,.4)rectangle(.7,.9);\draw[cur,cdem](0,.4)--(.7,.4)--(.7,1.15)--(1.4,1.15)--(1.4,1.7)--(2.1,1.7)--(2.1,2.4);\end{scope}
+\node[above]at(2.6,.9){\niv{$\EF$}};
+\end{tikzpicture}\end{adjustbox}\par
+\fm{E=E_j+\dfrac{\hbar^2k_\parallel^2}{2m^*}}\par\raggedright\vspace{1mm}
+Nivel discreto en $z$ y movimiento libre en el plano. Cada sub-banda añade un escalón $g_{2D}=m^*/\pi\hbar^2$.
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{6}{Densidad del gas: suma de sub-bandas}
+\[n_s=g_{2D}\,\kT\sum_j\ln\Big[1+\ee^{(\EF-E_j)/\kT}\Big]\]
+Si $T\to0$ queda $n_s=g_{2D}\sum(\EF-E_j)$, sumando solo los niveles por debajo de \niv{$\EF$}.
+\end{blq}\vfill
+\begin{blq}{7}{Schrödinger-Poisson: sistema de ecuaciones}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={align=center}]
+\node[caja=cest,text width=6.4cm](a)at(0,0){\cam{potencial}: $\EC(z)=\EC^0(z)-e\phi(z)$};
+\node[caja=cdem,text width=6.4cm](b)at(0,-1.2){\ele{Schrödinger}: $\EC(z)\to E_j,\ \psi_j(z)$};
+\node[caja=cpre,text width=6.4cm](c)at(0,-2.4){\niv{Fermi-Dirac}: $E_j,\EF\to n(z)$, $N_D^+(z)$};
+\node[caja=cofe,text width=6.4cm](d)at(0,-3.6){\ion{Poisson}: $n,N_D^+\to\phi(z)$};
+\draw[fl](a)--(b);\draw[fl](b)--(c);\draw[fl](c)--(d);\draw[fl](d.west)--++(-.35,0)|-(a.west);
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Se repite el ciclo hasta que $\phi$ no cambia.
+\end{blq}\vfill
+\begin{blq}{8}{Condiciones de contorno: superficie y sustrato}
+\textbf{Superficie}: los estados de superficie fijan $\EC-\EF=0.62$ eV.\ \ \textbf{Sustrato}: los niveles profundos fijan $\EC-\EF=0.70$ eV. Una \key{puerta} metálica con tensión $V_g$ cambia el primer valor a $0.62\text{ eV}-eV_g$.
+\end{blq}\vfill
+\begin{blq}{9}{Movilidad: por qué separar las cargas}
+Un \ion{ion} desvía a los \ele{electrones} que pasan cerca. Si está separado del gas por un \key{espaciador}, la desviación es mucho menor. A baja temperatura, sin fonones, la movilidad crece varios órdenes de magnitud. Sin esa mejora no se habría observado el efecto Hall cuántico fraccionario.
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{aleacion}{Aleación semiconductora}
+\definicion
+Una \key{aleación semiconductora} es un cristal en el que una de las posiciones de la celda está ocupada al azar por dos elementos químicos en una proporción elegida. En Al$_x$Ga$_{1-x}$As, una fracción $x$ de los sitios del galio la ocupa el aluminio.
+
+En la parte anterior el gap era un dato de cada material. Una aleación permite escogerlo.
+
+\elementos{Cristal virtual}
+El desorden rompe la periodicidad, y el teorema de Bloch no se aplica estrictamente. La \key{aproximación de cristal virtual} sustituye el potencial de cada sitio por el promedio $xU_{\rm Al}+(1-x)U_{\rm Ga}$ y restablece así la periodicidad. Las propiedades varían entonces de forma suave con $x$. Para $x<0.45$ el gap medido es casi lineal
+\begin{equation}
+E_g(x)\approx E_g(0)+1.247\,x\quad\text{(eV)}.\label{eq:egx}
+\end{equation}
+
+\propiedades{Ajuste de red}
+El GaAs y el AlAs tienen constantes de red que difieren en un 0,14\porc. Una capa de AlGaAs crece sobre GaAs con los átomos alineados, sin tensiones importantes ni defectos. El método habitual es la \key{epitaxia de haces moleculares}, en la que los átomos se depositan en ultra-alto vacío capa a capa y la composición puede cambiarse en una distancia de una celda.
+
+\conexiones
+Se dispone de dos materiales con gaps distintos y la misma red. Al crecer uno sobre otro se forma una \verc{heterounion}.
+
+\preguntas
+\preg{¿Por qué no se usa $x>0.45$?}{El mínimo de la banda de conducción pasa a estar en otro punto de la zona de Brillouin. El gap se vuelve indirecto y la masa efectiva aumenta mucho.}
+
+\concepto{heterounion}{Heterounión}
+\definicion
+Una \key{heterounión} es la superficie de contacto entre dos semiconductores distintos con estructura cristalina continua.
+
+\elementos{Discontinuidades de bandas}
+Al pasar de un material al otro cambia el gap, y los bordes $\EC$ y $\EV$ dan un salto. Los saltos se llaman \key{discontinuidades de bandas} y suman la diferencia de gaps
+\begin{equation}
+\Delta E_g=\Delta\EC+\Delta\EV.\label{eq:offset}
+\end{equation}
+Una primera estimación es la \key{regla de Anderson}, que refiere las bandas de ambos materiales a la energía de un electrón en el vacío. Los enlaces de la intercara crean dipolos que la modifican, y en la práctica el reparto se mide. En GaAs/AlGaAs, $\Delta\EC\approx0.65\,\Delta E_g$.
+
+\ejemplo{Al$_{0,3}$Ga$_{0,7}$As sobre GaAs}
+De \eqref{eq:egx} resulta $\Delta E_g=374$ meV, y de ahí $\Delta\EC=243$ meV y $\Delta\EV=131$ meV.
+
+\propiedades{Tipos de alineamiento}
+Si el gap menor queda contenido en el mayor, la heterounión es de \key{tipo I}, y electrones y huecos tienen menor energía en el mismo material. Es el caso de GaAs/AlGaAs. En el \key{tipo II} cada portador prefiere un material distinto. En el \key{tipo III} la banda de conducción de uno queda por debajo de la de valencia del otro.
+
+Las discontinuidades dependen de los enlaces en la intercara y no cambian al aplicar un campo o al dopar. La curvatura de \verc{curvatura} se superpone a ellas.
+
+\conexiones
+Un salto en $\EC$ actúa sobre la envolvente \ver{envolvente} como un escalón de potencial, es decir, como los pozos y barreras del \verc{kp}. Combinando varias heterouniones se construye el potencial que se desee.
+
+\preguntas
+\preg{¿Qué condición cumple la envolvente en la intercara?}{Es continua, y también lo es $m^{*-1}\,\dd F/\dd z$. La segunda condición garantiza que la corriente de probabilidad que llega a la intercara sea igual a la que sale.}
+
+\concepto{heteroestructura}{Heteroestructura}
+\definicion
+Una \key{heteroestructura} es una secuencia de capas de semiconductores distintos crecidas unas sobre otras. El perfil $\EC^0(z)$ se decide al elegir las composiciones y los espesores, y por eso se habla de \key{ingeniería de bandas}.
+
+\elementos{Estructuras básicas}
+\fig{\scriptsize\renewcommand\arraystretch{1.25}\setlength\tabcolsep{1.2mm}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{3cm}@{}}
+estructura&ejemplo&física y uso\\\hline
+pozo cuántico&AlGaAs/GaAs/ AlGaAs&niveles discretos, láseres\\
+superred&(GaAs)$_m$(AlAs)$_n$&minibandas, láser de cascada\\
+dopaje modulado&n-AlGaAs/GaAs&gas 2D, transistor HEMT\\
+polarización&AlGaN/GaN&gas 2D sin dopaje, potencia\\
+canal tensionado&Si/SiGe&masa efectiva menor\\
+gap roto&InAs/GaSb&aislantes topológicos, infrarrojo\\
+superred nipi&GaAs $n$-$i$-$p$-$i$&gap efectivo variable con la luz\\
+puntos cuánticos&InAs/GaAs&niveles como los de un átomo\\
+\end{tabular}}{Estructuras que pueden construirse eligiendo la secuencia de capas y el dopaje.}
+
+\propiedades{Condición de cuantización}
+Una capa actúa como pozo cuántico cuando su anchura $w$ es comparable a la longitud de onda del electrón. La energía de confinamiento es del orden de $\hbar^2\pi^2/2m^*w^2$, que en GaAs vale 56 meV para $w=10$ nm. Los niveles se distinguen si esa energía supera a $\kT$. La masa pequeña del GaAs favorece la cuantización.
+
+\conexiones
+La superred es el caso que se resolvió en \verc{fuerte}. De las demás se desarrolla a partir de aquí la que combina la discontinuidad de bandas con el dopaje, el \verc{dopmod}.
+
+\preguntas
+\preg{¿Puede apilarse cualquier pareja de materiales?}{No. Si las constantes de red difieren mucho, la capa acumula tensión y a partir de cierto espesor aparecen dislocaciones. Es la limitación principal de la técnica.}
+
+\concepto{dopmod}{Dopaje modulado}
+\definicion
+El \key{dopaje modulado} consiste en introducir los donadores solo en el material de mayor gap de una heterounión y dejar sin dopar el de menor gap.
+
+En un semiconductor dopado de manera uniforme los electrones se mueven entre los iones que los han cedido. A baja temperatura la dispersión por esos iones es el proceso que limita la movilidad. El dopaje modulado, propuesto en 1978, separa en el espacio los electrones de los donadores.
+
+\elementos{Transferencia de carga}
+Se parte de dos materiales separados. En el AlGaAs los electrones están en los donadores, cerca de $\EC$. En el GaAs hay estados vacíos con energía 243 meV menor. Al unirlos, los electrones pasan al GaAs.
+
+La transferencia deja en el AlGaAs \ion{iones positivos} y acumula \ele{electrones} en el GaAs. Entre ambos aparece un \cam{campo} que frena el paso de más electrones. El proceso acaba cuando $\EF$ es el mismo en los dos lados.
+
+El \key{espaciador} es una capa de AlGaAs sin dopar que se coloca entre los donadores y la intercara para alejar todavía más los iones.
+
+\propiedades{Pozo en la intercara}
+Las reglas de \eqref{eq:curv} permiten anticipar la forma de $\EC(z)$. En la capa dopada, una parábola abierta hacia arriba. En el espaciador, sin carga, una recta que sube hacia la intercara. Allí, un salto hacia abajo de $\Delta\EC$. En el GaAs, una subida que se suaviza a medida que se atraviesa la carga de los electrones.
+
+El mínimo de $\EC$ queda en el GaAs, junto a la intercara. Los electrones están retenidos entre la barrera de AlGaAs y el campo de los donadores.
+
+\conexiones
+El potencial que confina a los electrones lo crean en parte ellos mismos, por lo que el problema es autoconsistente \ver{campomedio}. Antes de abordarlo en general se estudia una versión simplificada con solución exacta, el \verc{triangular}.
+
+\preguntas
+\preg{¿Por qué los electrones no vuelven a los donadores al enfriar?}{Porque en el GaAs disponen de estados de menor energía que el nivel del donador. En el dopaje uniforme no existen esos estados, y se produce la congelación.}
+
+\concepto{triangular}{Pozo triangular}
+\definicion
+El \key{pozo triangular} es el potencial de una pared impenetrable en $z=0$ y un campo uniforme $F$ para $z>0$, que da una energía potencial $eFz$. Es la versión simplificada del pozo de la intercara.
+
+\elementos{Ecuación adimensional}
+La envolvente cumple
+\[-\frac{\hbar^2}{2m^*}\frac{\dd^2\psi}{\dd z^2}+eFz\,\psi=E\,\psi,\qquad\psi(0)=0.\]
+Con las constantes $\hbar^2/2m^*$ y $eF$ solo puede formarse una longitud
+\begin{equation}
+z_0=\Big(\frac{\hbar^2}{2m^*eF}\Big)^{1/3}.\label{eq:z0}
+\end{equation}
+La energía natural es $eFz_0$. Medida en esas unidades, y con la variable $x=z/z_0-E/eFz_0$, la ecuación se reduce a $\psi''=x\,\psi$, sin ningún parámetro.
+
+\propiedades{Niveles de Airy}
+La solución de $\psi''=x\psi$ que no diverge en el infinito es la función de Airy $\operatorname{Ai}(x)$. La condición $\psi(0)=0$ exige que $-E/eFz_0$ sea uno de sus ceros, $a_j$. Todos son negativos, y
+\begin{equation}
+E_j=|a_j|\,eFz_0=|a_j|\Big(\frac{\hbar^2}{2m^*}\Big)^{1/3}(eF)^{2/3}.\label{eq:airy}
+\end{equation}
+
+\grafica{airy}{Primeros niveles y densidades de probabilidad en GaAs con un campo de 50 kV/cm.}
+
+Para $F=50$ kV/cm, $z_0=4.8$ nm y los tres primeros niveles están en 56,6, 99,0 y 133,7 meV. Hay dos aproximaciones que ayudan a comprobar un cálculo. La regla semiclásica WKB equivale a cambiar $|a_j|$ por $[\frac{3\pi}2(j+\frac34)]^{2/3}$ y da 56,2, 98,9 y 133,7 meV, cada vez mejor al aumentar $j$. La función de prueba de Fang y Howard, $\psi\propto z\,\ee^{-bz/2}$, da 60,0 meV para el primero, un 6\porc{} por encima, como corresponde a un método variacional.
+
+\conexiones
+La separación entre niveles, unos 40 meV, es comparable a $\kT$ a 300 K y cien veces mayor que $\kT$ a 4,2 K. El movimiento en $z$ está cuantizado, pero en las otras dos direcciones no hay ningún potencial, y eso da lugar a las sub-bandas.
+
+\preguntas
+\preg{¿En qué se diferencia del pozo real?}{La barrera real es finita, de modo que la función de onda penetra un poco en ella. Además, el campo no es uniforme, porque disminuye al atravesar la carga de los propios electrones.}
+
+\concepto{subbanda}{Sub-banda}
+\definicion
+Una \key{sub-banda} es el conjunto de estados que comparten un mismo nivel $E_j$ del movimiento confinado y difieren en el movimiento libre en el plano.
+
+\elementos{Separación de variables}
+El potencial depende solo de $z$. La ecuación \eqref{eq:env} admite soluciones que son un producto de una onda plana en el plano y una función de $z$
+\begin{equation}
+F(\vr)=\frac{\ee^{\ii\vk_\parallel\cdot\vr_\parallel}}{\sqrt A}\,\psi_j(z),
+\end{equation}
+donde $A$ es el área de la muestra. La energía es la suma de las dos contribuciones
+\begin{equation}
+E_j(\vk_\parallel)=E_j+\frac{\hbar^2k_\parallel^2}{2m^*}.\label{eq:sub}
+\end{equation}
+Cada nivel del pozo es el punto más bajo de una parábola.
+
+\propiedades{Densidad del gas bidimensional}
+Cada sub-banda es un gas de dos dimensiones con densidad de estados constante \eqref{eq:g2}. La total aumenta un escalón $g_{2D}=m^*/\pi\hbar^2$ en cada $E_j$. La densidad se obtiene integrando $g_{2D}f(E)$ a partir de cada nivel, integral que es exacta
+\begin{equation}
+n_s=\sum_jg_{2D}\,\kT\ln\Big[1+\ee^{(\EF-E_j)/\kT}\Big].\label{eq:ns}
+\end{equation}
+Si solo está ocupada la primera sub-banda y $\kT$ es pequeño, se recupera $n_s=g_{2D}(\EF-E_0)$. El sistema se llama entonces \key{gas de electrones bidimensional}, o 2DEG.
+
+\conexiones
+Es la realización física de la \verc{dimension} con $d=2$. Para aplicarla se necesitan los niveles $E_j$ del pozo real, que dependen a su vez de $n_s$. El conjunto se resuelve mediante el sistema de Schrödinger-Poisson.
+
+\preguntas
+\preg{¿Cuándo se ocupa la segunda sub-banda?}{Cuando $\EF$ alcanza $E_1$, o cuando $\kT$ no es despreciable frente a $E_1-\EF$. Los electrones pueden entonces pasar de una a otra y el gas deja de ser estrictamente bidimensional.}
+
+\concepto{sp}{Sistema de Schrödinger-Poisson}
+\definicion
+El \key{sistema de Schrödinger-Poisson} es el conjunto de ecuaciones acopladas que determina a la vez el potencial y la densidad de electrones en una heteroestructura. Es la aproximación de Hartree aplicada a los portadores.
+
+\elementos{Ecuaciones}
+La primera es la de la envolvente en la dirección $z$, con masa dependiente de la posición
+\begin{equation}
+-\frac{\hbar^2}2\frac{\dd}{\dd z}\Big[\frac1{m^*(z)}\frac{\dd\psi_j}{\dd z}\Big]+\EC(z)\,\psi_j=E_j\,\psi_j.\label{eq:bdd}
+\end{equation}
+La masa se coloca entre las dos derivadas para que el operador sea hermítico y se conserve la corriente \ver{heterounion}. Esta forma se debe a BenDaniel y Duke.
+
+La segunda reparte los electrones de cada sub-banda según su función de onda
+\begin{equation}
+n(z)=\sum_j|\psi_j(z)|^2\,g_{2D}\,\kT\ln\Big[1+\ee^{(\EF-E_j)/\kT}\Big].\label{eq:nz}
+\end{equation}
+La tercera es la de Poisson \eqref{eq:poisson}, con los donadores ionizados según \eqref{eq:ND}. El ciclo se cierra con $\EC=\EC^0-e\phi$.
+
+\propiedades{Condiciones de contorno}
+La ecuación de Poisson es de segundo orden y necesita dos datos. En la superficie del GaAs hay una gran densidad de \key{estados de superficie} en el gap, que intercambian electrones con el interior hasta que $\EF$ queda fijado, con $\EC-\EF\approx0.62$ eV. En el fondo, el sustrato semiaislante tiene niveles profundos que sitúan $\EF$ cerca del centro del gap, y se toma $\EC-\EF=0.70$ eV.
+
+Si se deposita un metal sobre la superficie y se le aplica una tensión $V_g$, el primer valor pasa a ser $0.62\text{ eV}-eV_g$. Ese electrodo se llama \key{puerta} y permite controlar la densidad del gas.
+
+\conexiones
+Todos los elementos provienen de conceptos anteriores. Las energías, de \verc{envolvente}. Las ocupaciones, de \verc{fd}. La carga, de \verc{neutralidad} y \verc{curvatura}. No queda ningún parámetro libre una vez fijadas las capas, y puede pasarse al cálculo.
+
+\preguntas
+\preg{¿No es contradictorio hablar de electrones independientes y resolver Poisson?}{No. Los electrones son independientes \emph{dentro} del potencial medio, que incluye su propia repulsión. Es la hipótesis de campo medio de la parte 1.}
+
+\begin{cadena}[Síntesis de la parte]
+Dos gaps distintos \flecha discontinuidad $\Delta\EC$ \flecha donadores solo en el AlGaAs \flecha transferencia de electrones \flecha pozo en la intercara \flecha niveles $E_j$ y sub-bandas \flecha ciclo autoconsistente.
+\end{cadena}
+
+\anexo
+\ejer{1. Efecto del campo.} Si el campo de un pozo triangular se duplica, por \eqref{eq:airy} las energías se multiplican por $2^{2/3}=1.59$ y por \eqref{eq:z0} la anchura por $2^{-1/3}=0.79$. Con 100 kV/cm el primer nivel del GaAs pasa de 56,6 a 89,9 meV.
+
+\ejer{2. Límite de una sola sub-banda.} En un pozo con $E_1-E_0=24$ meV y a baja temperatura, la segunda sub-banda empieza a llenarse cuando $\EF-E_0=24$ meV. Con $g_{2D}=2.80\times10^{10}$ cm$^{-2}$ meV$^{-1}$ corresponde a $n_s=6.7\times10^{11}$ cm$^{-2}$.
+
+\ejer{3. Campo creado por el gas.} Una lámina con $n_s=3.6\times10^{11}$ cm$^{-2}$ electrones produce, por la ley de Gauss, un cambio de campo $en_s/\varepsilon$. Con $\varepsilon_r=12.9$ son $5.05\times10^6$ V/m, es decir, 50 kV/cm. Es del mismo orden que el campo que confina al gas, y confirma que no puede ignorarse.
+\end{multicols}

@@ -1,0 +1,278 @@
+\parte{3}{Electrones en un potencial periódico}
+\autoalto
+\noindent\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{1}{Potencial periódico: simetría}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=.62cm]
+\draw[cur,cest]plot[domain=0:7.4,samples=140](\x,{-.75-.65*cos(360*\x/1.48)});
+\foreach\x in{0,1.48,2.96,4.44,5.92,7.4}\node[circle,fill=cofe,inner sep=1.6pt]at(\x,-1.75){};
+\draw[<->](1.48,.25)--(2.96,.25);\node[above]at(2.22,.2){$a$};\node[left]at(-.05,-.6){\cam{$U$}};
+\end{tikzpicture}\end{adjustbox}\par
+\fm{U(\vr+\vR)=U(\vr)}\par\raggedright
+$\vR$ es cualquier vector que lleva de un punto a otro equivalente de la red.
+\end{blq}\vfill
+\begin{blq}{2}{Red recíproca: definición}
+Los vectores $\vG$ cumplen $\ee^{\ii\vG\cdot\vR}=1$. En una dimensión $G=2\pi n/a$. Una función periódica solo contiene ondas con esos vectores,
+\[U(\vr)=\sum_\vG U_\vG\,\ee^{\ii\vG\cdot\vr}.\]
+\key{Zona de Brillouin}: vectores $\vk$ más próximos a $\vG=0$ que a cualquier otro. En 1D, $-\pi/a<k\le\pi/a$.
+\end{blq}\vfill
+\begin{blq}{3}{Teorema de Bloch: enunciado}
+\[\psi_{n\vk}(\vr)=\ee^{\ii\vk\cdot\vr}\,u_{n\vk}(\vr),\qquad u_{n\vk}(\vr+\vR)=u_{n\vk}(\vr)\]
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=.62cm]
+\draw[gui]plot[domain=0:7.4,samples=80](\x,{cos(48.6*\x)});
+\draw[line width=.9pt,cdem]plot[domain=0:7.4,samples=260](\x,{cos(48.6*\x)*(.62+.38*cos(360*\x/1.48))});
+\foreach\x in{0,1.48,2.96,4.44,5.92,7.4}\node[circle,fill=cofe,inner sep=1.4pt]at(\x,-1.35){};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Onda plana (gris) modulada con el periodo de la red. La energía se etiqueta con la banda $n$ y el vector $\vk$, $E_n(\vk)$.
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{4}{Origen del gap: dos límites}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\draw[eje](-1.55,0)--(1.65,0)node[below]{$k$};
+\draw[gui]plot[domain=-1.4:1.4](\x,{.62*\x*\x});
+\draw[cur,cdem]plot[domain=-1.4:1.4,samples=60](\x,{.5*(.62*\x*\x+.62*(2.8-abs(\x))^2)-sqrt((.5*(.62*\x*\x-.62*(2.8-abs(\x))^2))^2+.09)});
+\draw[cur,cdem]plot[domain=.72:1.4,samples=40](\x,{.5*(.62*\x*\x+.62*(2.8-abs(\x))^2)+sqrt((.5*(.62*\x*\x-.62*(2.8-abs(\x))^2))^2+.09)});
+\draw[cur,cdem]plot[domain=-1.4:-.72,samples=40](\x,{.5*(.62*\x*\x+.62*(2.8-abs(\x))^2)+sqrt((.5*(.62*\x*\x-.62*(2.8-abs(\x))^2))^2+.09)});
+\node[align=center]at(0,-.65){\textbf{casi libre}\\$E_g=2|U_G|$};\node[right]at(1.42,1.2){gap};
+\end{scope}
+\begin{scope}[xshift=3.6cm]
+\foreach\x in{0,.35,.7,1.05,1.4}{\draw[cdem,line width=.9pt](\x-.13,.6)--(\x+.13,.6);\draw[cdem,line width=.9pt](\x-.13,2)--(\x+.13,2);}
+\draw[fl](1.75,1.3)--(2.25,1.3);\fill[cdem!28](2.4,.35)rectangle(3.5,.85);\fill[cdem!28](2.4,1.55)rectangle(3.5,2.45);
+\draw[cdem](2.4,.35)rectangle(3.5,.85);\draw[cdem](2.4,1.55)rectangle(3.5,2.45);\node at(2.95,1.2){gap};
+\node[align=center]at(1.75,-.65){\textbf{enlace fuerte}\\$W=4t$};
+\end{scope}
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Se llega a lo mismo desde la onda libre perturbada por la red y desde el nivel atómico ensanchado por el \key{efecto túnel}.
+\end{blq}\vfill
+\begin{blq}{5}{Modelo de Kronig-Penney: condición de banda}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=.8cm]
+\draw[cur,cest](0,0)--(1,0)--(1,1)--(1.5,1)--(1.5,0)--(2.9,0)--(2.9,1)--(3.4,1)--(3.4,0)--(4.8,0)--(4.8,1)--(5.3,1)--(5.3,0)--(6.3,0);
+\draw[<->](1.5,-.22)--(2.9,-.22);\node[below]at(2.2,-.2){$w$};\draw[<->](2.9,-.22)--(3.4,-.22);\node[below]at(3.15,-.2){$b$};\draw[<->](6.6,0)--(6.6,1);\node[right]at(6.6,.5){$V_0$};
+\end{tikzpicture}\end{adjustbox}\par
+\[\cos kd=f(E),\qquad d=w+b\]\raggedright
+Como $|\cos kd|\le1$, las energías con $|f(E)|>1$ están prohibidas.
+\end{blq}\vfill
+\begin{blq}{6}{Enlace fuerte: banda de una cadena}
+\fm{E(k)=E_0-2t\cos ka}\ \ Anchura $4t$. La amplitud $t$ decae con la separación entre pozos como $\ee^{-\kappa b}$. Pozos juntos, banda ancha. Pozos lejanos, nivel discreto.
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{7}{Masa efectiva: curvatura de la banda}
+\[\frac1{m^*}=\frac1{\hbar^2}\frac{\dd^2E}{\dd k^2}\qquad E\approx\EC+\frac{\hbar^2k^2}{2m^*}\]
+Banda muy curvada, masa pequeña. En GaAs $m^*=0.067\,m$. Cerca del mínimo el \ele{electrón} responde a una fuerza como si fuera libre con esa masa.
+\end{blq}\vfill
+\begin{blq}{8}{Llenado de bandas: capacidad}
+Un cristal de $N_{\rm cel}$ celdas tiene $N_{\rm cel}$ vectores $\vk$ en la zona de Brillouin. Con espín, \key{cada banda admite 2 electrones por celda}. Una banda llena no conduce, ya que por cada electrón con velocidad $v$ hay otro con $-v$ y ninguno puede cambiar de estado.
+\end{blq}\vfill
+\begin{blq}{9}{Clasificación de los sólidos: posición del nivel de Fermi}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=.98cm]
+\foreach\x/\t in{0/metal,2.1/semimetal,4.2/semiconductor,6.3/aislante}\node at(\x+.7,-.35){\textbf{\t}};
+\fill[cdem!38](0,0)rectangle(1.4,.7);\draw(0,0)rectangle(1.4,1.4);\draw[cpre,line width=1pt](-.1,.7)--(1.5,.7);
+\fill[cdem!38](2.1,0)rectangle(2.8,1);\draw(2.1,0)rectangle(2.8,1.15);\fill[cdem!38](2.8,.85)rectangle(3.5,1);\draw(2.8,.85)rectangle(3.5,2);\draw[cpre,line width=1pt](2,1)--(3.6,1);
+\fill[cdem!38](4.2,0)rectangle(5.6,.9);\draw(4.2,0)rectangle(5.6,.9);\draw(4.2,1.3)rectangle(5.6,2.1);\draw[cpre,line width=1pt](4.1,1.1)--(5.7,1.1);
+\fill[cdem!38](6.3,0)rectangle(7.7,.6);\draw(6.3,0)rectangle(7.7,.6);\draw(6.3,1.85)rectangle(7.7,2.2);\draw[cpre,line width=1pt](6.2,1.2)--(7.8,1.2);
+\end{tikzpicture}\end{adjustbox}\par\raggedright\vspace{.5mm}
+En azul, estados ocupados a $T=0$. Línea dorada, \niv{nivel de Fermi}. Semiconductor y aislante solo se distinguen por el tamaño del gap.
+\end{blq}\vfill
+\begin{blq}{10}{Bandas: qué cambia respecto al electrón libre}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|l}
+electrón libre&electrón en un cristal\\\hline
+onda plana&onda de Bloch\\
+$E=\hbar^2k^2/2m$&$E_n(\vk)$, con gaps\\
+masa $m$&masa efectiva $m^*$\\
+$\vk$ ilimitado&$\vk$ en la zona de Brillouin\\
+\end{tabular}\end{adjustbox}
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{red}{Red cristalina}
+\definicion
+Una \key{red cristalina} es el conjunto infinito de puntos que se obtiene repitiendo una celda unidad mediante traslaciones. Dos puntos que difieren en un vector $\vR$ de la red son físicamente idénticos.
+
+En la parte 2 el potencial $U$ se tomó nulo. En un cristal lo crean los \ion{iones} \ver{adiabatica} junto con la densidad media de electrones \ver{campomedio}, y ambos se repiten de celda en celda. Por tanto
+\begin{equation}
+U(\vr+\vR)=U(\vr).\label{eq:periodo}
+\end{equation}
+
+\elementos{Red recíproca y zona de Brillouin}
+Una función periódica puede escribirse como una suma de ondas planas, pero solo de aquellas que tienen el mismo periodo. La onda $\ee^{\ii\vG\cdot\vr}$ no cambia al sumar $\vR$ si $\ee^{\ii\vG\cdot\vR}=1$. Los vectores $\vG$ que lo cumplen para todo $\vR$ forman la \key{red recíproca}. En una cadena de periodo $a$ son $G=2\pi n/a$, con $n$ entero.
+
+La \key{zona de Brillouin} es la región del espacio de vectores $\vk$ más cercana al origen que a cualquier otro $\vG$. En la cadena es el intervalo entre $-\pi/a$ y $\pi/a$.
+
+\propiedades{Número de vectores en la zona}
+Los vectores $k$ permitidos están separados $2\pi/L$ \ver{libre}. En la zona de Brillouin de una cadena de longitud $L=N_{\rm cel}\,a$ caben $(2\pi/a)/(2\pi/L)=N_{\rm cel}$. Hay tantos vectores $\vk$ como celdas, y esto se cumple en cualquier dimensión.
+
+\conexiones
+La simetría \eqref{eq:periodo} es lo único que se necesita para saber qué forma tienen los estados, sin conocer el valor de $U$. Ese es el contenido del teorema de Bloch.
+
+\preguntas
+\preg{¿Los cristales reales son periódicos?}{Solo de forma aproximada, porque tienen superficies, impurezas y vibraciones. Se tratan después como correcciones sobre el cristal perfecto.}
+
+\concepto{bloch}{Teorema de Bloch}
+\definicion
+El \key{teorema de Bloch} afirma que los estados de un electrón en un potencial periódico son ondas planas multiplicadas por una función con la periodicidad de la red.
+
+\begin{formula}{Función de Bloch}
+\begin{equation}\psi_{n\vk}(\vr)=\ee^{\ii\vk\cdot\vr}\,u_{n\vk}(\vr),\quad u_{n\vk}(\vr+\vR)=u_{n\vk}(\vr)\label{eq:bloch}\end{equation}
+\end{formula}
+
+\elementos{Argumento de simetría}
+Sea $\hat T_\vR$ el operador que traslada la función un vector $\vR$. La energía cinética no cambia al trasladar y $U$ tampoco, por \eqref{eq:periodo}, así que $\hat T_\vR$ conmuta con $\hat h$. Dos operadores que conmutan tienen autoestados comunes, y los estados de energía definida pueden elegirse de modo que
+\[\hat T_\vR\psi(\vr)=\psi(\vr+\vR)=c(\vR)\,\psi(\vr).\]
+La probabilidad $|\psi|^2$ ha de ser igual en puntos equivalentes, luego $|c(\vR)|=1$. Además, trasladar $\vR$ y después $\vR'$ es trasladar $\vR+\vR'$, luego $c(\vR)c(\vR')=c(\vR+\vR')$. La única función que cumple ambas condiciones es $c(\vR)=\ee^{\ii\vk\cdot\vR}$. De ahí se deduce que $u=\ee^{-\ii\vk\cdot\vr}\psi$ es periódica.
+
+\propiedades{Bandas de energía}
+Al sustituir \eqref{eq:bloch} en la ecuación de Schrödinger queda, para cada $\vk$, un problema en una sola celda. Un problema en una región finita tiene niveles discretos, que se numeran con $n=1,2,\dots$. Cuando $\vk$ varía, cada nivel se desplaza de forma continua y recorre un intervalo de energías. Ese intervalo es una \key{banda}, y la función $E_n(\vk)$ se llama \key{estructura de bandas}.
+
+Los vectores $\vk$ y $\vk+\vG$ describen el mismo estado, porque $\ee^{\ii\vG\cdot\vR}=1$. Basta con considerar los $\vk$ de la zona de Brillouin.
+
+\conexiones
+El índice $\alpha$ de \verc{ideal} tiene ahora un contenido concreto, $\alpha=(n,\vk,\sigma)$. El teorema no dice qué energías aparecen. Para verlo se estudian un límite de potencial débil, un modelo con solución exacta y un límite de potencial fuerte.
+
+\preguntas
+\preg{¿Por qué un cristal perfecto no tiene resistencia?}{Las funciones de Bloch son estados estacionarios extendidos por todo el cristal. Un electrón en uno de ellos avanza indefinidamente sin dispersarse. La resistencia procede de lo que rompe la periodicidad.}
+
+\concepto{casilibre}{Electrón casi libre}
+\definicion
+El modelo del \key{electrón casi libre} estudia un potencial periódico tan débil que puede tratarse como una perturbación del electrón libre.
+
+\elementos{Mezcla de dos ondas}
+El potencial solo contiene ondas con vectores $G$, así que únicamente acopla la onda $k$ con las ondas $k-G$. El acoplamiento tiene poco efecto si las dos energías son muy distintas. Son iguales cuando $k^2=(k-G)^2$, es decir, en $k=G/2$. Ese punto es el borde de la zona de Brillouin.
+
+Cerca del borde basta con conservar esas dos ondas. Llamamos $E_1=\hbar^2k^2/2m$ y $E_2=\hbar^2(k-G)^2/2m$. El hamiltoniano es una matriz de dimensión 2 cuyo elemento no diagonal es la componente $U_G$ del potencial
+\[\begin{pmatrix}E_1&U_G\\U_G^*&E_2\end{pmatrix}.\]
+Sus autovalores son
+\begin{equation}
+E_\pm=\frac{E_1+E_2}2\pm\sqrt{\Big(\frac{E_1-E_2}2\Big)^2+|U_G|^2}.\label{eq:dosniveles}
+\end{equation}
+
+\propiedades{Apertura del gap}
+En el borde de zona $E_1=E_2$, y la diferencia entre las dos soluciones es
+\begin{equation}
+E_g=E_+-E_-=2|U_G|.
+\end{equation}
+Entre $E_-$ y $E_+$ no hay ningún estado. Ese intervalo prohibido se llama \key{gap}. Lejos del borde la raíz se reduce a $|E_1-E_2|/2$ y se recupera el electrón libre.
+
+\grafica{nfe}{Bandas para $a=0.4$ nm y $U_G=0.6$ eV, calculadas con nueve ondas planas. A trazos, el electrón libre. El gap de 1,20 eV coincide con $2|U_G|$.}
+
+Los estados del borde son ondas estacionarias, $\cos(\pi x/a)$ y $\operatorname{sen}(\pi x/a)$. Si los iones atraen a los electrones, la primera concentra la carga sobre ellos y tiene menor energía. La segunda la concentra entre los iones. El gap es la diferencia de energía potencial entre ambas distribuciones.
+
+\conexiones
+La condición $k=G/2$ es la condición de reflexión de Bragg de las ondas en un cristal. El resultado se ha obtenido para potenciales débiles, y el \verc{kp} muestra que los gaps aparecen también cuando no lo son.
+
+\preguntas
+\preg{¿El gap necesita un potencial intenso?}{No en una dimensión, donde cualquier potencial periódico lo abre. En dos y tres dimensiones los gaps de direcciones distintas aparecen a energías distintas, y si el potencial es débil las bandas se solapan.}
+
+\concepto{kp}{Modelo de Kronig-Penney}
+\definicion
+El \key{modelo de Kronig-Penney} es una sucesión periódica de pozos rectangulares de anchura $w$ separados por barreras de altura $V_0$ y anchura $b$. Puede resolverse de forma exacta para cualquier intensidad del potencial.
+
+\elementos{Condiciones de empalme}
+Para una energía $E<V_0$, en el pozo la solución es una combinación de $\ee^{\pm\ii qx}$ y en la barrera una combinación de $\ee^{\pm\kappa x}$, con
+\begin{equation}
+q=\frac{\sqrt{2mE}}\hbar,\qquad\kappa=\frac{\sqrt{2m(V_0-E)}}\hbar.\label{eq:qk}
+\end{equation}
+Hay cuatro coeficientes por determinar. La función y su derivada han de ser continuas en la entrada de la barrera, lo que da dos ecuaciones. El teorema de Bloch relaciona el final de cada celda con su comienzo mediante el factor $\ee^{\ii kd}$, con $d=w+b$, y da otras dos. El sistema es homogéneo y solo tiene solución no nula si su determinante se anula. Esa condición es
+\begin{equation}
+\cos kd=\cos qw\cosh\kappa b+\frac{\kappa^2-q^2}{2q\kappa}\operatorname{sen}qw\operatorname{senh}\kappa b.\label{eq:kp}
+\end{equation}
+
+\propiedades{Energías permitidas y prohibidas}
+El segundo miembro de \eqref{eq:kp} es una función $f(E)$ que se calcula directamente. Si $|f(E)|\le1$ existe un $k$ real y la energía está permitida. Si $|f(E)|>1$ ningún $k$ real cumple la ecuación y la energía está prohibida.
+
+\grafica{kp}{Pozos de GaAs de 5 nm y barreras de Al$_{0,3}$Ga$_{0,7}$As de 2 nm, con $V_0=243$ meV y masa $0.067\,m$. A la izquierda, función $f(E)$. A la derecha, las bandas que resultan.}
+
+La primera banda va de 54 a 123 meV y la segunda de 233 a 488 meV, con un gap de 110 meV entre ellas. Esta segunda banda supera $V_0$ en casi toda su extensión. Los gaps, por tanto, aparecen también para electrones que pasan por encima de las barreras.
+
+\conexiones
+Una estructura con capas alternas de dos semiconductores se llama \key{superred} y realiza este modelo casi literalmente \ver{heteroestructura}. Cuando la barrera es ancha, la penetración $\ee^{-\kappa b}$ es pequeña y se llega al límite de enlace fuerte.
+
+\preguntas
+\preg{¿Qué ocurre si $E>V_0$?}{La constante $\kappa$ se hace imaginaria y las funciones hiperbólicas se convierten en trigonométricas. La ecuación \eqref{eq:kp} sigue siendo válida.}
+
+\concepto{fuerte}{Modelo de enlace fuerte}
+\definicion
+El \key{modelo de enlace fuerte} parte de estados localizados en cada átomo o en cada pozo, y permite que el electrón pase de uno al vecino por efecto túnel. Es el límite contrario al del electrón casi libre.
+
+\elementos{Energía de sitio y amplitud de salto}
+Sea $\ket j$ el estado localizado en el sitio $j$. Hay dos parámetros. La energía de sitio $E_0$ es la del pozo aislado. La \key{amplitud de salto} $t$ mide el solapamiento con el sitio vecino. La ecuación para la amplitud $c_j$ de encontrar el electrón en el sitio $j$ es
+\[E\,c_j=E_0c_j-t\,(c_{j-1}+c_{j+1}).\]
+El teorema de Bloch exige $c_j=\ee^{\ii kja}$. Al sustituir y dividir por $c_j$ aparece $\ee^{-\ii ka}+\ee^{\ii ka}=2\cos ka$, y resulta
+\begin{equation}
+E(k)=E_0-2t\cos ka.\label{eq:tb}
+\end{equation}
+
+\propiedades{Anchura de la banda}
+La energía varía entre $E_0-2t$ y $E_0+2t$. La anchura de la banda es $W=4t$, proporcional a la facilidad con la que el electrón salta. Como la función de onda decae en la barrera como $\ee^{-\kappa x}$, el solapamiento, y con él $W$, decae como $\ee^{-\kappa b}$.
+
+\grafica{mini}{Primera banda de los pozos de la figura anterior al cambiar la anchura de barrera. A la izquierda, sus bordes. A la derecha, su anchura en escala logarítmica, comparada con $\ee^{-\kappa b}$.}
+
+Con $b=2$ nm la banda mide 69 meV y con $b=10$ nm solo 0,9 meV. El ajuste de la pendiente para $b\ge4$ nm da 0,533 nm$^{-1}$, frente a $\kappa=0.532$ nm$^{-1}$ calculado con \eqref{eq:qk} para el nivel del pozo aislado, que está a 82 meV. Un nivel discreto se convierte en una banda al acercar los pozos.
+
+\conexiones
+En el fondo de la banda \eqref{eq:tb} es una parábola, igual que la energía del electrón libre \eqref{eq:libre}, pero con otra curvatura. Esa diferencia se resume en un solo número, la \verc{masa}.
+
+\preguntas
+\preg{¿Cuántos estados tiene la banda?}{Tantos como sitios, multiplicados por 2 debido al espín. Al acercar $N$ pozos sus $N$ niveles se separan, pero no se crean ni se destruyen estados.}
+
+\concepto{masa}{Masa efectiva}
+\definicion
+La \key{masa efectiva} $m^*$ es la masa que tendría un electrón libre con la misma relación entre energía y vector de onda que el electrón del cristal cerca de un extremo de banda.
+
+\elementos{Desarrollo alrededor de un mínimo}
+Toda función suave es una parábola cerca de un mínimo, porque la primera derivada se anula. Si el mínimo está en $k=0$ y tiene energía $\EC$
+\[E(k)\approx\EC+\frac12\frac{\dd^2E}{\dd k^2}\Big|_0k^2.\]
+Se compara con $\hbar^2k^2/2m^*$ y se identifica
+\begin{equation}
+\frac1{m^*}=\frac1{\hbar^2}\frac{\dd^2E}{\dd k^2}.\label{eq:masa}
+\end{equation}
+
+\ejemplo{Enlace fuerte}
+En \eqref{eq:tb}, $\cos ka\approx1-k^2a^2/2$, luego $E\approx E_0-2t+ta^2k^2$ y $m^*=\hbar^2/2ta^2$. Un salto difícil da una banda estrecha y una masa grande.
+
+\propiedades{Dinámica}
+Un paquete de ondas se mueve con la velocidad de grupo $v=\hbar^{-1}\dd E/\dd k$. Una fuerza $F$ realiza un trabajo $Fv$ por unidad de tiempo, que debe ser igual a $\dd E/\dd t=\hbar v\,\dd k/\dd t$. De la igualdad se obtiene $\hbar\,\dd k/\dd t=F$. Derivando la velocidad
+\[\frac{\dd v}{\dd t}=\frac1{\hbar^2}\frac{\dd^2E}{\dd k^2}F=\frac F{m^*}.\]
+El electrón obedece la segunda ley de Newton con la masa $m^*$. Las fuerzas del cristal ya están contenidas en ella, y $F$ es solo la fuerza exterior.
+
+Todos los resultados del electrón libre siguen siendo válidos cerca del borde de una banda si se sustituye $m$ por $m^*$ y se mide la energía desde $\EC$. En particular lo son las densidades de estados \eqref{eq:g3} y \eqref{eq:g2}.
+
+\conexiones
+Con esta sustitución se recupera el \verc{libre} sin olvidar la red. En GaAs $m^*=0.067\,m$. Para saber si un sólido conduce, falta averiguar cuántas de sus bandas están llenas.
+
+\preguntas
+\preg{¿Puede ser negativa?}{Sí. En un máximo de la banda la segunda derivada es negativa. Ese caso se describe mejor mediante huecos \ver{hueco}.}
+
+\concepto{clasif}{Metal, aislante y semiconductor}
+\definicion
+Un sólido es un \key{metal} si a temperatura nula tiene alguna banda parcialmente llena, y es un \key{aislante} si todas sus bandas están completamente llenas o completamente vacías. Un \key{semiconductor} es un aislante con un gap lo bastante pequeño como para que la temperatura o las impurezas proporcionen electrones móviles.
+
+\elementos{Llenado de las bandas}
+La zona de Brillouin contiene un vector $\vk$ por celda \ver{red}. Con las dos orientaciones del espín, cada banda admite \key{dos electrones por celda}. El número de electrones de valencia por celda determina cuántas bandas se llenan.
+
+La última banda llena se llama \hue{banda de valencia} y su energía máxima es $\EV$. La primera vacía es la \ele{banda de conducción} y su energía mínima es $\EC$. El gap es $E_g=\EC-\EV$.
+
+\propiedades{Conducción de una banda llena}
+Para que haya corriente, el campo tiene que alterar la distribución de electrones entre los estados. En una banda parcialmente llena hay estados vacíos a una energía arbitrariamente próxima, y cualquier campo los ocupa. En una banda llena no hay ninguno disponible. La suma de velocidades es nula, puesto que $E(\vk)=E(-\vk)$ implica $v(-\vk)=-v(\vk)$, y sigue siéndolo al aplicar el campo.
+
+Con un número impar de electrones por celda siempre queda una banda a medio llenar y el sólido es un metal, como el sodio. Con un número par puede ser aislante, salvo que dos bandas se solapen en energía. Si el solapamiento es pequeño se habla de \key{semimetal}, como el bismuto.
+
+\begin{cuidado}
+La regla se basa en electrones independientes. Hay sólidos con un número impar de electrones por celda que son aislantes debido a la repulsión que el campo medio desprecia. Son los aislantes de Mott, por ejemplo el La$_2$CuO$_4$.
+\end{cuidado}
+
+\conexiones
+En el lenguaje de la \verc{dos}, un metal cumple $g(\EF)\neq0$ y un aislante tiene $\EF$ dentro de un gap. El silicio, con $E_g=1.12$ eV a 300 K, y el GaAs, con 1,42 eV, son semiconductores. A ellos se dedica la parte siguiente.
+
+\preguntas
+\preg{¿Dónde está la frontera entre semiconductor y aislante?}{No hay un valor exacto. Suele situarse en torno a 3 eV, pero materiales como el GaN, con 3,4 eV, o el diamante dopado se usan como semiconductores.}
+
+\begin{cadena}[Síntesis de la parte]
+Red periódica \flecha funciones de Bloch \flecha bandas $E_n(\vk)$ separadas por gaps \flecha masa efectiva en los bordes \flecha llenado con dos electrones por celda y banda \flecha metal o aislante.
+\end{cadena}
+
+\anexo
+\ejer{1. Gap de una cadena.} Una cadena de periodo $a=0.4$ nm tiene un potencial $U(x)=2U_1\cos(2\pi x/a)$ con $U_1=0.6$ eV. Como $2\cos\theta=\ee^{\ii\theta}+\ee^{-\ii\theta}$, la componente del primer vector $G$ es $U_1$. El gap es $2U_1=1.2$ eV y está centrado en torno a $\hbar^2(\pi/a)^2/2m=2.35$ eV.
+
+\ejer{2. Masa efectiva de una superred.} Con barreras de 6 nm la primera banda de la superred tiene anchura $W=4t=7.7$ meV y periodo $d=11$ nm. La masa en la dirección de crecimiento es $m^*=\hbar^2/2td^2$. Con $\hbar^2/2m=0.0381$ eV nm$^2$ se obtiene $m^*/m=0.0381/(0.00193\times121)=0.16$, más del doble que en el GaAs macizo. La masa es mayor porque las barreras dificultan el movimiento.
+
+\ejer{3. Clasificación por recuento.} El magnesio tiene dos electrones de valencia por átomo, y su celda contiene dos átomos. Sus cuatro electrones llenarían exactamente dos bandas. Es un metal, y se deduce que sus bandas se solapan. El silicio tiene ocho electrones de valencia por celda, dos átomos con cuatro cada uno, y llena cuatro bandas. Es semiconductor porque sobre ellas hay un gap.
+\end{multicols}

@@ -1,0 +1,46 @@
+\noindent{\sffamily\bfseries\fontsize{11.5}{14}\selectfont\textcolor{gris}{Jesús García Izquierdo - \url{https://github.com/jesus-garcia-izquierdo/semiconductor-band-structure-heterostructures}}}\par\vspace{1.5mm}
+\noindent{\sffamily\bfseries\fontsize{21}{25}\selectfont\color{tinta}\asignatura}\par\vspace{1mm}\noindent\textcolor{grisc}{\rule{\linewidth}{.8pt}}\par\vspace{1mm}
+\noindent\begin{minipage}[t][166mm][t]{.535\linewidth}\vspace{0pt}
+\begin{multicols}{2}\indicegeneral\end{multicols}
+\vfill
+{\sffamily\bfseries\large Approximations, in order of appearance}\par\vspace{1.5mm}
+{\sffamily\footnotesize\renewcommand\arraystretch{1.25}\setlength\tabcolsep{1.4mm}\begin{tabular}{@{}l|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{5cm}@{}}
+approximation&what is neglected&when it fails\\\hline
+adiabatic \ver{adiabatica}&motion of the \ion{ions}&energies close to those of vibration\\
+mean field \ver{campomedio}&density fluctuations&strongly localised electrons\\
+effective mass \ver{masa}&non-parabolic curvature of the band&energies far from the edge\\
+non-degenerate \ver{nodeg}&exclusion between \ele{electrons}&\niv{$\EF$} within $3\kT$ of the band\\
+envelope \ver{envolvente}&variation of the \cam{potential} within a cell&interfaces between very different materials\\
+virtual crystal \ver{aleacion}&alloy disorder&mobility at low temperature\\
+\end{tabular}}
+\vspace{2mm}
+\end{minipage}\hfill\begin{minipage}[t][166mm][t]{.44\linewidth}\vspace{0pt}
+{\sffamily\bfseries\large What each part studies}\par\vspace{2mm}
+{\hyphenpenalty=10000\sffamily\footnotesize
+\begin{tikzpicture}[x=1cm,y=1cm,tt/.style={draw=#1,fill=#1!7,rounded corners=1mm,line width=.9pt,text width=6.1cm,align=left,inner sep=1.6mm,minimum height=1.25cm},dr/.style={font=\sffamily\scriptsize,anchor=west,align=left,text width=4.7cm}]
+\node[tt=t1](a)at(0,0){\textbf{\textcolor{t1}{1 System of N electrons}}\\from all \ele{electrons} and \ion{ions} to a single electron};
+\node[tt=t2](b)at(0,-1.85){\textbf{\textcolor{t2}{2 Statistics of the gas}}\\how states are filled for given \niv{$\EF$} and $T$};
+\node[tt=t3](c)at(0,-3.7){\textbf{\textcolor{t3}{3 Periodic potential}}\\which energies an electron has in a crystal};
+\node[tt=t4](d)at(0,-5.55){\textbf{\textcolor{t4}{4 Semiconductors}}\\\ele{electrons}, \hue{holes}, doping and \cam{field}};
+\node[tt=t5](e)at(0,-7.4){\textbf{\textcolor{t5}{5 Heterostructures}}\\two materials, a well and a gas in two dimensions};
+\node[tt=t6](f)at(0,-9.25){\textbf{\textcolor{t6}{6 Results}}\\a specific structure, computed step by step};
+\foreach\x/\y in{a/b,b/c,c/d,d/e,e/f}\draw[fl](\x)--(\y);
+\node[dr]at(3.75,0){\textbf{Hypothesis}: fixed ions and mean repulsion.};
+\node[dr]at(3.75,-1.85){\textbf{Hypothesis}: equilibrium with a reservoir.};
+\node[dr]at(3.75,-3.7){\textbf{Hypothesis}: perfect and infinite lattice.};
+\node[dr]at(3.75,-5.55){\textbf{Hypothesis}: smooth potential on the scale of the cell.};
+\node[dr]at(3.75,-7.4){\textbf{Hypothesis}: the material varies along one direction only.};
+\node[dr]at(3.75,-9.25){\textbf{Hypothesis}: given thicknesses and doping.};
+\end{tikzpicture}}\par\vspace{2.5mm}
+{\sffamily\bfseries\large Colour code}\par\vspace{1mm}
+{\sffamily\small\renewcommand\arraystretch{1.2}\begin{tabular}{@{}l@{\hspace{3mm}}l@{\hspace{6mm}}l@{\hspace{3mm}}l@{}}
+\tikz\fill[cdem](0,0)rectangle(.5,.25);&\ele{Electrons}, conduction band&\tikz\fill[cpre](0,0)rectangle(.5,.25);&\niv{Fermi level}\\
+\tikz\fill[cing](0,0)rectangle(.5,.25);&\hue{Holes}, valence band&\tikz\fill[cest](0,0)rectangle(.5,.25);&\cam{Potential} and field\\
+\tikz\fill[cofe](0,0)rectangle(.5,.25);&\ion{Ions} and dopants&&\\
+\end{tabular}}\par\vspace{2.5mm}
+{\sffamily\bfseries\large Path followed by each concept}\par\vspace{1mm}
+{\sffamily\fontsize{7.3}{9}\selectfont\setlength\tabcolsep{0pt}\begin{tabular}{@{}*{4}{l@{\hspace{1.3mm}$\rightarrow$\hspace{1.3mm}}}l@{}}
+\etiq{Concept}&\etiq{Elements}&\etiq{Properties}&\etiq{Connections}&\etiq{Questions}\\[1pt]
+what it is&what it consists of&what follows&what it links to&doubts and answers\\
+\end{tabular}}
+\end{minipage}

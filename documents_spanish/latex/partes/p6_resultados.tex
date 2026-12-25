@@ -1,0 +1,299 @@
+\parte{6}{Resultados}
+\autoalto
+\noindent\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{1}{Estructura de referencia: capas}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\sffamily\scriptsize}]
+\foreach\y/\h/\c/\t/\d in{0/.55/cdem!14/GaAs/10 nm,-1.1/1.1/cofe!20/{Al$_{0,3}$Ga$_{0,7}$As con $10^{18}$ cm$^{-3}$ de Si}/30 nm,-1.85/.75/cofe!7/{Al$_{0,3}$Ga$_{0,7}$As, espaciador}/20 nm,-3.05/1.2/cdem!14/GaAs/500 nm}{\filldraw[fill=\c,draw=gris!60](0,\y)rectangle++(5.4,\h);\node at(2.7,\y+.5*\h){\t};\node[right]at(5.45,\y+.5*\h){\d};}
+\draw[cdem,line width=2pt](0,-1.93)--(5.4,-1.93);\node[right]at(5.45,-2.05){\ele{gas 2D}};
+\draw[eje](-.4,.55)--(-.4,-3.05)node[left]{$z$};\node[above]at(2.7,.52){superficie};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Temperatura 4,2 K. \niv{$\EF$} se toma como origen de energías.
+\end{blq}\vfill
+\begin{blq}{2}{Diagrama de bandas: lectura por capas}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|l|l}
+capa&carga&forma de $\EC$\\\hline
+superficial&nula&recta que baja, 355 kV/cm\\
+dopada&\ion{$+eN_D$}&parábola, mínimo 26 meV sobre \niv{$\EF$}\\
+espaciador&nula&recta que sube, 70 kV/cm\\
+intercara&&salto de 243 meV\\
+GaAs&\ele{gas 2D}&pozo, fondo 61 meV bajo \niv{$\EF$}\\
+\end{tabular}\end{adjustbox}
+\end{blq}\vfill
+\begin{blq}{3}{Reparto de electrones: tres destinos}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=.078cm,y=1cm]
+\fill[gris!45](0,0)rectangle(84.4,.5);\fill[cdem](84.8,0)rectangle(96.5,.5);\fill[cofe!50](96.9,0)rectangle(100.3,.5);
+\node at(42,.25){superficie, 84\porc};\node[below]at(84,0){\ele{gas 2D}, 12\porc};\node[above]at(93,.5){sustrato, 3\porc};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+De los $3.00\times10^{12}$ \ele{electrones} por cm$^2$ que ceden los \ion{donadores}, solo uno de cada ocho llega al gas.
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{4}{Gas bidimensional: valores a 4,2 K}
+\centering\renewcommand\arraystretch{1.3}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|l}
+densidad&$n_s=3.63\times10^{11}$ cm$^{-2}$\\
+primer nivel&$E_0-\EF=-13.0$ meV\\
+segundo nivel&$E_1-\EF=+11.2$ meV\\
+distancia media a la intercara&6,9 nm\\
+probabilidad en la barrera&1,6\porc\\
+vector de Fermi&$k_F=0.151$ nm$^{-1}$\\
+longitud de onda de Fermi&41,6 nm\\
+velocidad de Fermi&$2.6\times10^5$ m/s\\
+\end{tabular}\end{adjustbox}\par\raggedright\vspace{1mm}
+Una sola sub-banda ocupada. Los \ele{electrones} se mueven solo en el plano.
+\end{blq}\vfill
+\begin{blq}{5}{Comprobaciones: cálculo y límites conocidos}
+\centering\renewcommand\arraystretch{1.25}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|c|c}
+magnitud&cálculo&referencia\\\hline
+pozo triangular, $E_0$ (meV)&56,64&56,64 (Airy)\\
+salto de $\varepsilon F/e$ en el gas (10$^{11}$ cm$^{-2}$)&3,635&3,635 (Gauss)\\
+$n_s$ con malla de 0,5 y 0,125 nm&3,634&3,635\\
+$E_0$ sobre el fondo del pozo (meV)&47,6&48,8 (Airy)\\
+$\dd n_s/\dd V_g$ (10$^{12}$ cm$^{-2}$V$^{-1}$)&1,01&0,97 (condensador)\\
+\end{tabular}\end{adjustbox}\par\raggedright\vspace{1mm}
+Las tres primeras deben coincidir. Las dos últimas comparan con modelos aproximados.
+\end{blq}\vfill
+\begin{blq}{6}{Cálculo: pasos}
+\textbf{1.º} Potencial de partida con electrones clásicos.\ \ \textbf{2.º} Niveles y funciones de onda.\ \ \textbf{3.º} Poisson con la carga nueva.\ \ \textbf{4.º} Repetición. Seis iteraciones bastan para que \cam{$\phi$} cambie menos de $10^{-7}$ V.
+\end{blq}}\hfill
+\colesq[126]{\altoesq}{.325}{%
+\begin{blq}{7}{Puerta: tres regímenes}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=9.2cm,y=.42cm]
+\draw[eje](-.46,0)--(.29,0)node[below left=0pt and -2pt]{$V_g$ (V)};\draw[eje](-.46,0)--(-.46,5.3)node[right]{$n_s$ (10$^{11}$ cm$^{-2}$)};
+\draw[cur,cdem](-.46,0)--(-.36,0)--(.04,4.06)--(.26,4.06);\draw[gui](.04,0)--(.04,4.06);
+\node[below]at(-.36,0){$-0.36$};\node[below]at(.04,0){0,04};\node[left]at(-.46,4.06){4,06};\draw[gui](-.46,4.06)--(.04,4.06);
+\node[right]at(-.17,1.3){lineal};\node[above]at(.16,4.06){saturación};\node[above]at(-.4,.05){vacío};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Es el principio del transistor \key{HEMT}: una tensión pequeña abre o cierra el canal.
+\end{blq}\vfill
+\begin{blq}{8}{Diseño: efecto de cada parámetro}
+\centering\renewcommand\arraystretch{1.3}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|l}
+espaciador, 0 a 40 nm&$n_s$ baja de 5,7 a 2,0\\
+capa dopada&sin gas por debajo de 23 nm\\
+&satura a partir de 31 nm\\
+aluminio&satura a partir de $x\approx0.28$\\
+temperatura, 300 K&41\porc{} en sub-bandas superiores\\
+\end{tabular}\end{adjustbox}\par\raggedright\vspace{.5mm}
+$n_s$ en unidades de $10^{11}$ cm$^{-2}$.
+\end{blq}\vfill
+\begin{blq}{9}{Resultado y concepto del que procede}
+\centering\renewcommand\arraystretch{1.25}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|l}
+parábola en la capa dopada&ecuación de Poisson\\
+\niv{$\EF$} plano&colectividad macrocanónica\\
+niveles en el pozo&ecuación de la envolvente\\
+$n_s$ proporcional a $\EF-E_0$&densidad de estados en 2D\\
+una sola sub-banda&$\kT\ll E_1-\EF$\\
+\end{tabular}\end{adjustbox}
+\end{blq}\vfill
+\begin{blq}{10}{Límites del modelo}
+Los números dependen del valor supuesto en la superficie. No se incluyen intercambio ni correlación. Los donadores de Si en AlGaAs forman además niveles profundos, los \key{centros DX}, que reducen la carga disponible.
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{r_estr}{Estructura de referencia}
+\definicion
+La \key{estructura de referencia} es la secuencia de capas concreta que se calcula en esta parte. Es una heterounión con \verc{dopmod} de dimensiones habituales en los laboratorios.
+
+\elementos{Capas y parámetros}
+\fig{\scriptsize\renewcommand\arraystretch{1.25}\begin{tabular}{l|l|c|c}
+capa&material&espesor&$N_D$ (cm$^{-3}$)\\\hline
+superficial&GaAs&10 nm&0\\
+dopada&Al$_{0,3}$Ga$_{0,7}$As&30 nm&$10^{18}$\\
+espaciador&Al$_{0,3}$Ga$_{0,7}$As&20 nm&0\\
+canal&GaAs&500 nm&0\\
+\end{tabular}}{Capas desde la superficie hacia el interior. La capa superficial evita que el aluminio se oxide.}
+
+De los materiales se necesitan tres datos, la masa efectiva, la constante dieléctrica y el gap. Para la aleación se interpola entre los valores del GaAs y del AlAs
+\[\frac{m^*}m=0.067+0.083\,x,\qquad\varepsilon_r=12.9-2.84\,x.\]
+La discontinuidad es $\Delta\EC=243$ meV \ver{heterounion}. El nivel del donador se coloca 6 meV por debajo de $\EC$, un valor próximo al de la impureza hidrogenoide \eqref{eq:hid}. En la superficie $\EC-\EF=0.62$ eV y en el sustrato $0.70$ eV \ver{sp}.
+
+\propiedades{Carga disponible}
+El número de donadores por unidad de superficie es $10^{18}\times30\times10^{-7}=3.0\times10^{12}$ cm$^{-2}$. Es el máximo de electrones que pueden repartirse, y sirve para comprobar que ninguna solución contiene más.
+
+\conexiones
+Los datos se introducen en el sistema de la parte 5 \ver{sp}. Al ser dos ecuaciones acopladas y no lineales, la solución es numérica.
+
+\preguntas
+\preg{¿Por qué 4,2 K?}{Es la temperatura del helio líquido, a la que se hacen los experimentos de transporte. La energía térmica, 0,36 meV, es pequeña comparada con todas las demás y los resultados se interpretan con facilidad.}
+
+\concepto{r_metodo}{Método de cálculo}
+\definicion
+El \key{método de cálculo} es el procedimiento numérico que resuelve de forma autoconsistente las ecuaciones \eqref{eq:bdd}, \eqref{eq:nz} y \eqref{eq:poisson}.
+
+\elementos{Discretización e iteración}
+La profundidad $z$ se divide en puntos separados una distancia $h$. La segunda derivada de una función se aproxima por $(\psi_{i+1}-2\psi_i+\psi_{i-1})/h^2$, y cada ecuación diferencial se convierte en un sistema algebraico en el que cada punto solo está relacionado con sus dos vecinos. La ecuación de Schrödinger pasa a ser la diagonalización de una matriz tridiagonal, y la de Poisson, un sistema lineal de la misma forma.
+
+Repetir el ciclo sin más precauciones no converge. A 4,2 K la ocupación cambia de forma brusca con $\EF-E_j$, y un cambio pequeño de $\phi$ altera mucho la densidad. El remedio es estimar por anticipado la respuesta. Si el potencial varía en $\delta\phi$, los niveles se desplazan aproximadamente $-e\,\delta\phi$, y esa variación se introduce en la densidad \eqref{eq:nz} mientras se resuelve Poisson. Después se recalculan los niveles exactos.
+
+\propiedades{Convergencia y precisión}
+\grafica{r_conv}{Cambio máximo del potencial en cada iteración, en escala logarítmica. Desciende aproximadamente un factor 10 por iteración a partir de la segunda.}
+
+El error de la aproximación de las derivadas disminuye como $h^2$. Con $h$ igual a 0,5, 0,25 y 0,125 nm se obtiene $n_s=3.634$, $3.635$ y $3.635\times10^{11}$ cm$^{-2}$, de modo que el resultado no depende de la malla. La ecuación de Schrödinger se ha comprobado además con el \verc{triangular}. El cálculo da 56,64, 99,03 y 133,73 meV, y los valores exactos son 56,64, 99,03 y 133,74.
+
+\conexiones
+Una vez comprobado el método, se examinan los resultados en el orden de la teoría. Primero el potencial, después la carga, luego los estados y por último el efecto de los parámetros.
+
+\preguntas
+\preg{¿Qué ocurre lejos del pozo?}{Los niveles se calculan solo en una ventana de 125 nm en torno a la intercara. Fuera de ella no hay cuantización apreciable, y la densidad se obtiene con la fórmula de tres dimensiones evaluada en cada punto.}
+
+\concepto{r_bandas}{Diagrama de bandas}
+\definicion
+El \key{diagrama de bandas} de la estructura es la representación de $\EC(z)$ y $\EV(z)$ una vez alcanzada la autoconsistencia, junto con el nivel de Fermi.
+
+\grafica{r_bandas}{Diagrama de bandas a 4,2 K. En rojo, la capa dopada. En gris, el espaciador.}
+
+\elementos{Recorrido desde la superficie}
+Se lee de izquierda a derecha con las reglas \eqref{eq:curv}. En la capa superficial no hay carga y $\EC$ es una recta. Baja 355 meV en 10 nm, lo que corresponde a un campo de 355 kV/cm.
+
+En la primera intercara $\EC$ sube $\Delta\EC=243$ meV. En la capa dopada la carga es positiva y uniforme, y la banda es una parábola abierta hacia arriba. Su mínimo está a 35 nm de profundidad, 26 meV por encima de $\EF$.
+
+En el espaciador la banda vuelve a ser una recta, con un campo de 70 kV/cm. En la segunda intercara baja 243 meV y se sitúa 61 meV \emph{por debajo} de $\EF$. Es el único lugar de la estructura en el que ocurre. A partir de ahí sube, primero deprisa y después despacio.
+
+\propiedades{Consecuencias}
+El nivel de los donadores, 6 meV por debajo de $\EC$, queda al menos 20 meV por encima de $\EF$. Es una distancia de más de cincuenta veces $\kT$, y según \eqref{eq:ND} todos los donadores están ionizados.
+
+La banda de valencia repite la forma de la de conducción, desplazada en el gap de cada material. En toda la estructura está muy por debajo de $\EF$ y no hay huecos.
+
+\conexiones
+Se confirma punto por punto la forma prevista en \verc{dopmod}. La pregunta siguiente es a dónde ha ido cada uno de los electrones cedidos.
+
+\preguntas
+\preg{¿Por qué hay una pendiente tan grande en la superficie?}{Los estados de superficie han capturado muchos electrones, y la carga negativa resultante crea un campo intenso entre la superficie y los donadores.}
+
+\concepto{r_carga}{Reparto de la carga}
+\definicion
+El \key{reparto de la carga} indica qué parte de los electrones cedidos por los donadores acaba en la superficie, en el pozo y en el sustrato.
+
+\grafica{r_carga}{Arriba, densidad de carga. Abajo, campo eléctrico. El campo varía linealmente en la capa dopada, es constante donde no hay carga y disminuye al atravesar el gas.}
+
+\elementos{Punto de campo nulo}
+La ley de Gauss relaciona el campo en un punto con la carga por unidad de superficie situada a un lado, $\varepsilon F_z=\sigma$. En la capa dopada el campo cambia de signo a 35,3 nm de profundidad. Ese punto divide los donadores en dos grupos.
+
+Los 25,3 nm más próximos a la superficie contienen $2.53\times10^{12}$ donadores por cm$^2$, cuyos electrones están en la superficie. Los 4,7 nm restantes contienen $0.47\times10^{12}$, y sus electrones están en el GaAs.
+
+\propiedades{Balance}
+\fig{\scriptsize\renewcommand\arraystretch{1.25}\begin{tabular}{l|c|c}
+destino&electrones (10$^{12}$ cm$^{-2}$)&fracción\\\hline
+superficie&2,533&84,4\porc\\
+gas bidimensional&0,363&12,1\porc\\
+sustrato&0,103&3,4\porc\\\hline
+total&3,000&\\
+\end{tabular}}{Reparto de los electrones cedidos. La suma coincide con el número de donadores, salvo redondeo.}
+
+Al atravesar el gas, el campo pasa de unos 65 a 14,5 kV/cm. El cambio de $\varepsilon F_z/e$ entre ambos lados es $3.635\times10^{11}$ cm$^{-2}$, que es la densidad $n_s$ obtenida de forma independiente sumando las ocupaciones. La coincidencia comprueba que las dos ecuaciones se cumplen a la vez.
+
+\conexiones
+Es la neutralidad de \verc{neutralidad}, que ya no se cumple en cada punto pero sí en el conjunto de la estructura. Los electrones del pozo son los que interesan, y sus estados se examinan a continuación.
+
+\preguntas
+\preg{¿Puede evitarse que se pierdan tantos electrones en la superficie?}{Puede reducirse alejando la superficie o concentrando los donadores en una sola capa atómica cerca del espaciador, que es la técnica del dopaje delta.}
+
+\concepto{r_pozo}{Estados confinados}
+\definicion
+Los \key{estados confinados} son las soluciones de \eqref{eq:bdd} en el pozo de la intercara, con energías $E_j$ y funciones de onda $\psi_j(z)$.
+
+
+\elementos{Niveles y extensión}
+Medidos desde $\EF$, los tres primeros niveles están en $-13.0$, $+11.2$ y $+27.5$ meV. Solo el primero está por debajo, y es el único ocupado.
+
+\grafica{r_pozo}{Pozo de la intercara y densidad de probabilidad de los dos primeros estados, dibujada sobre la energía de cada uno.}
+
+La distancia media a la intercara en el estado fundamental es $\med z=6.9$ nm. La probabilidad de encontrar el electrón dentro del AlGaAs es del 1,6\porc. Aunque la barrera es finita, su altura es suficiente para mantenerlo en el GaAs.
+
+\propiedades{Comparación con el pozo triangular}
+Para usar la fórmula \eqref{eq:airy} hay que asignar un campo. Cada electrón siente a los demás, unos a su derecha y otros a su izquierda, y el campo representativo es la media de los valores a ambos lados del gas, $(65.5+14.5)/2=40$ kV/cm. Con él resulta 48,8 meV sobre el fondo del pozo, frente a 47,6 del cálculo completo. La diferencia es del 3\porc.
+
+Para el segundo nivel la fórmula da 85,3 meV y el cálculo 71,8, un 16\porc{} menos. Ese estado se extiende hasta la zona donde el campo ya es débil y el pozo es más ancho que el triángulo. El modelo sencillo es bueno para el estado ocupado y deficiente para los excitados.
+
+\conexiones
+El resultado muestra el papel de la autoconsistencia \ver{campomedio}. La carga de los electrones deforma el pozo que los contiene, y con ello acerca los niveles superiores. El movimiento en el plano completa la descripción.
+
+\preguntas
+\preg{¿Por qué $E_1$ no contiene electrones si está solo a 11 meV?}{Porque $\kT=0.36$ meV. La ocupación en $E_1$ es del orden de $\ee^{-31}\approx3\times10^{-14}$.}
+
+\concepto{r_sub}{Gas bidimensional}
+\definicion
+El \key{gas bidimensional} de la estructura es el conjunto de electrones que ocupa la primera sub-banda, con $n_s=3.63\times10^{11}$ cm$^{-2}$.
+
+\grafica{r_sub}{A la izquierda, sub-bandas en el plano, con los estados ocupados en trazo grueso. A la derecha, densidad de estados en unidades de $g_{2D}$ y parte ocupada.}
+
+\elementos{Lectura de la densidad}
+Con una sola sub-banda y $\kT$ pequeño se aplica \eqref{eq:ns0}. El rectángulo sombreado de la figura tiene una altura $\EF-E_0=12.99$ meV y una base $g_{2D}=2.80\times10^{10}$ cm$^{-2}$ meV$^{-1}$. Su área es $3.63\times10^{11}$ cm$^{-2}$, que es $n_s$.
+
+\propiedades{Magnitudes de Fermi}
+De $k_F=\sqrt{2\pi n_s}$ resulta $k_F=0.151$ nm$^{-1}$. La longitud de onda es $2\pi/k_F=41.6$ nm, seis veces mayor que la extensión del gas en $z$. La velocidad $\hbar k_F/m^*$ es $2.6\times10^5$ m/s.
+
+La densidad equivale a un electrón por cada cuadrado de 17 nm de lado, y es cuatro órdenes de magnitud menor que la de una capa atómica de un metal. Una densidad tan baja puede modificarse con un campo externo, algo imposible en un metal.
+
+\conexiones
+Se cumple la condición de \verc{subbanda} para que el sistema sea bidimensional, $\kT\ll E_1-\EF$. La posibilidad de modificar la densidad conduce al control mediante una puerta.
+
+\preguntas
+\preg{¿Cómo se comprueba en el laboratorio?}{Con un campo magnético perpendicular. El efecto Hall da directamente $n_s$, y las oscilaciones de la resistencia tienen un periodo en $1/B$ que también depende solo de $n_s$ si hay una única sub-banda.}
+
+\concepto{r_puerta}{Control por puerta}
+\definicion
+El \key{control por puerta} es la variación de $n_s$ mediante la tensión $V_g$ de un electrodo metálico depositado sobre la superficie. Es el fundamento del transistor de alta movilidad electrónica, o HEMT.
+
+\grafica{r_puerta}{Arriba, densidad del gas frente a la tensión de puerta y recta ajustada. Abajo, los dos primeros niveles.}
+
+\elementos{Modelo de condensador}
+La puerta y el gas son las dos armaduras de un condensador. Un aumento $\delta n_s$ de la densidad exige una variación de tensión con tres partes. La primera es la caída de potencial en las capas que los separan, $e\,\delta n_s\sum d_i/\varepsilon_i$. La segunda es la caída hasta la posición media del gas, $e\,\delta n_s\med z/\varepsilon$. La tercera aparece porque, para alojar más electrones, $\EF-E_0$ debe crecer en $\delta n_s/g_{2D}$. En conjunto
+\begin{equation}
+\frac{\dd V_g}{\dd n_s}=e\Big[\sum_i\frac{d_i}{\varepsilon_i}+\frac{\med z}\varepsilon+\frac1{e^2g_{2D}}\Big].\label{eq:cap}
+\end{equation}
+El último término se llama \key{capacidad cuántica} y equivale a alejar el gas otros 2,5 nm.
+
+\propiedades{Tres regímenes}
+Por debajo de $V_g=-0.36$ V, la \key{tensión umbral}, $E_0$ está por encima de $\EF$ y no hay gas. Entre $-0.36$ y $0.04$ V la densidad crece linealmente. La pendiente calculada es $1.01\times10^{12}$ cm$^{-2}$V$^{-1}$, y la fórmula \eqref{eq:cap} con $\med z=7.4$ nm da $0.97\times10^{12}$, un 4\porc{} menos.
+
+Por encima de $0.04$ V la densidad se detiene en $4.06\times10^{11}$ cm$^{-2}$. El mínimo de la banda en la capa dopada ha bajado hasta que el nivel de los donadores alcanza $\EF$. Los nuevos electrones ocupan los donadores en lugar del pozo, y su carga oculta al gas la acción de la puerta.
+
+\conexiones
+La capacidad cuántica es una medida directa de la \verc{dos} del gas. La saturación es la congelación de \verc{neutralidad} limitada a la capa dopada. Los otros parámetros que fijan $n_s$ no pueden cambiarse después de crecer la muestra, y se estudian por separado.
+
+\preguntas
+\preg{¿Por qué no ocurre lo mismo en un metal?}{En un metal el término $1/e^2g$ es despreciable y la carga añadida es ínfima frente a la existente. La densidad cambia, pero en una proporción inapreciable.}
+
+\concepto{r_diseno}{Parámetros de diseño}
+\definicion
+Los \key{parámetros de diseño} son las magnitudes que se eligen al crecer la estructura. En cada cálculo se modifica una y las demás conservan el valor de \verc{r_estr}.
+
+
+\elementos{Espaciador, capa dopada y aluminio}
+\ejemplo{Espaciador}
+Al pasar de 0 a 40 nm, $n_s$ disminuye de 5,7 a $2.0\times10^{11}$ cm$^{-2}$. En el espaciador la caída de potencial es proporcional a su anchura y al campo, y el campo es proporcional a la carga transferida. Con una caída disponible limitada, más anchura implica menos carga. A cambio los iones quedan más lejos y la movilidad aumenta. Hay que decidir entre densidad y movilidad.
+
+\grafica{r_diseno}{Densidad del gas frente a cada parámetro, a 4,2 K y sin tensión de puerta. En el último panel se separan la primera sub-banda y las restantes.}
+
+\ejemplo{Capa dopada}
+Por debajo de unos 23 nm todos los electrones quedan capturados en la superficie y no hay gas. A partir de ahí $n_s$ crece $0.52\times10^{11}$ cm$^{-2}$ por nanómetro, la mitad de lo que aporta cada nanómetro de donadores. Desde 31 nm aparecen donadores neutros y la densidad se detiene en $4.06\times10^{11}$ cm$^{-2}$.
+
+\ejemplo{Aluminio}
+Con poco aluminio el escalón $\Delta\EC$ es pequeño y es el que limita la transferencia. Desde $x\approx0.28$ todos los donadores están ya ionizados, y una barrera más alta casi no cambia el resultado.
+
+\propiedades{Efecto de la temperatura}
+La densidad total del pozo apenas varía, de $3.63\times10^{11}$ cm$^{-2}$ a 4,2 K a $3.39\times10^{11}$ a 300 K. Cambia su reparto. Las sub-bandas superiores contienen el 6\porc{} de los electrones a 77 K y el 41\porc{} a 300 K. A temperatura ambiente $\kT=26$ meV es comparable a la separación entre niveles, y el gas no es estrictamente bidimensional.
+
+En la capa dopada aparecen a 300 K otros $0.37\times10^{11}$ electrones por cm$^2$. Forman un \key{canal paralelo} de baja movilidad que perjudica al transistor.
+
+\begin{cuidado}
+Estos valores dependen de la energía fijada en la superficie y de la profundidad supuesta para los donadores. Las tendencias son fiables. Los números deben compararse con medidas de cada muestra, en especial porque los centros DX reducen la carga que ceden los donadores en AlGaAs con $x\gtrsim0.2$.
+\end{cuidado}
+
+\conexiones
+Las dos saturaciones, con la puerta y con la capa dopada, tienen la misma causa y el mismo valor límite. Con este análisis se completa el recorrido iniciado en \verc{escenario}. Todas las magnitudes se han obtenido a partir de un hamiltoniano y de una lista explícita de aproximaciones.
+
+\preguntas
+\preg{¿Qué habría que cambiar para obtener más movilidad?}{Un espaciador más ancho y, por tanto, una densidad menor. Las muestras con mayor movilidad usan espaciadores de más de 50 nm y suelen enterrar el gas en un pozo con barreras a ambos lados.}
+
+\begin{cadena}[Síntesis del documento]
+$N$ electrones e iones \flecha iones fijos y campo medio \flecha electrones independientes \flecha Fermi-Dirac y densidad de estados \flecha bandas y masa efectiva \flecha portadores, dopaje y curvatura \flecha dos materiales y un pozo \flecha gas bidimensional con $n_s=3.63\times10^{11}$ cm$^{-2}$.
+\end{cadena}
+
+\anexo
+\ejer{1. Estimación de la densidad sin ordenador.} Se desprecia el campo en el sustrato. En el espaciador el campo es $en_s/\varepsilon_b$. Con la capa dopada en su límite, el mínimo de la banda está 6 meV sobre $\EF$ y el fondo del pozo está $\EF-E_0$ más la energía de confinamiento por debajo. El balance de energías entre ambos puntos es
+\[6+\frac{e^2n_s}{\varepsilon_b}\Big(d_s+\frac{n_s}{2N_D}\Big)=243-47-\frac{n_s}{g_{2D}}\ \text{(meV)},\]
+donde $n_s/2N_D$ procede de la parábola. Con $d_s=20$ nm resulta $n_s\approx5\times10^{11}$ cm$^{-2}$, el orden de magnitud correcto. El valor calculado, $4.06\times10^{11}$, es menor porque parte del campo del espaciador lo produce la carga del sustrato.
+
+\ejer{2. Tensión para vaciar el gas.} A partir de $n_s=3.63\times10^{11}$ cm$^{-2}$ con $V_g=0$ y de la pendiente $1.01\times10^{12}$ cm$^{-2}$V$^{-1}$, la tensión umbral es $-3.63/10.1=-0.36$ V, igual a la del cálculo.
+
+\ejer{3. Longitud de la capacidad cuántica.} De \eqref{eq:cap}, la distancia equivalente es $\varepsilon/e^2g_{2D}$. Al sustituir $g_{2D}=m^*/\pi\hbar^2$ se obtiene $\pi\varepsilon\hbar^2/m^*e^2=a^*/4$, la cuarta parte del radio de la impureza hidrogenoide \eqref{eq:hid}. Con $a^*=10.2$ nm son 2,5 nm.
+\end{multicols}
